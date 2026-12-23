@@ -46,12 +46,11 @@
     {
       "@id": "https://w3id.org/intend/external/tio-ref",
       "@type": "owl:Ontology",
-      "dcterms:description": "Minimal best-effort reconstruction of the TM Forum Intent Ontology (TIO, TR292 v3.6.0) terms referenced by the INTEND ontology. Not affiliated with or endorsed by TM Forum. Replace with the official TIO distribution when available.",
-      "dcterms:source": "https://www.tmforum.org/resources/introductory-guide/tr292-tm-forum-intent-ontology-tio-v3-6-0/",
+      "dcterms:description": "Minimal module based on the TM Forum Intent Ontology (TIO) concepts referenced in the INTEND ontology. Not affiliated with or endorsed by TM Forum.",
       "owl:versionInfo": "0.1.0-stub",
       "rdfs:label": {
         "@language": "en",
-        "@value": "TIO reference stub (unofficial, local reconstruction)"
+        "@value": "TIO reference stub (unofficial, local module)"
       }
     },
     {
