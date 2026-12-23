@@ -4,8 +4,10 @@
 Parses every Turtle file individually (so a syntax error names its own
 file rather than an opaque combined-graph error), then loads the
 ontology + extensions + example instance data into one data graph and
-validates it against the SHACL shapes with pyshacl. Optionally also runs
-every query in queries/ against the loaded data.
+validates it against the SHACL shapes in shapes/ and the constraints in
+rules/ with pyshacl, which also executes the SHACL rules in rules/: the
+triples they derive are printed. Optionally also runs every query in
+queries/ against the loaded data (without the derived triples).
 
 Usage:
     python scripts/validate.py
@@ -42,7 +44,9 @@ EXAMPLE_FILES = [
     "examples/gate-microservices-data.ttl",
 ]
 SHAPE_FILES = sorted(glob.glob(os.path.join(ROOT, "shapes", "*.ttl")))
+RULE_FILES = sorted(glob.glob(os.path.join(ROOT, "rules", "*.ttl")))
 QUERY_FILES = sorted(glob.glob(os.path.join(ROOT, "queries", "*.rq")))
+MAX_ROWS = 100  # rows printed per query
 
 
 def _abs(rel_or_abs_path):
@@ -71,6 +75,17 @@ def load_all(paths):
     return g
 
 
+def print_derived(before, after):
+    """Print the triples the SHACL rules added to the data graph."""
+    derived = sorted(after - before)
+    print(f"\n== Triples derived by the SHACL rules: {len(derived)} ==")
+    objects = {}
+    for s, p, o in derived:
+        objects.setdefault((s, p), []).append(o.n3(before.namespace_manager))
+    for (s, p), values in objects.items():
+        print(f"  {s.n3(before.namespace_manager)} {p.n3(before.namespace_manager)} {', '.join(values)}")
+
+
 def run_queries(data_graph):
     print("\n== Running competency-question queries ==")
     for qpath in QUERY_FILES:
@@ -85,8 +100,10 @@ def run_queries(data_graph):
             continue
         if not rows:
             print("  (no results)")
-        for row in rows:
+        for row in rows[:MAX_ROWS]:
             print("  " + " | ".join("" if v is None else str(v) for v in row))
+        if len(rows) > MAX_ROWS:
+            print(f"  ... {len(rows) - MAX_ROWS} more rows ({len(rows)} in total)")
 
 
 def main():
@@ -101,8 +118,10 @@ def main():
     ok2 = parse_each(EXAMPLE_FILES)
     print("\n== Parsing SHACL shape files ==")
     ok3 = parse_each(SHAPE_FILES)
+    print("\n== Parsing SHACL rule files ==")
+    ok4 = parse_each(RULE_FILES)
 
-    if not (ok1 and ok2 and ok3):
+    if not (ok1 and ok2 and ok3 and ok4):
         print("\nOne or more files failed to parse. Fix the errors above before continuing.")
         sys.exit(1)
 
@@ -110,17 +129,23 @@ def main():
     print(f"\nCombined data graph: {len(data_graph)} triples.")
 
     if not args.skip_shacl:
-        shapes_graph = load_all(SHAPE_FILES)
-        print(f"Combined shapes graph: {len(shapes_graph)} triples.")
+        shapes_graph = load_all(SHAPE_FILES + RULE_FILES)
+        print(f"Combined shapes graph (shapes + rules): {len(shapes_graph)} triples.")
 
         print("\n== Running SHACL validation (pyshacl) ==")
         # inference='none': every individual in examples/fill-instance-data.ttl is
         # explicitly typed with rdf:type, so sh:class checks do not need RDFS/OWL
         # entailment to fire. Keeping inference off makes failures easier to read.
+        # advanced=True executes the SHACL rules; inplace=True leaves the triples
+        # they derive in the graph passed in, a copy so that data_graph stays as is.
+        expanded_graph = Graph()
+        expanded_graph += data_graph
         conforms, _results_graph, results_text = shacl_validate(
-            data_graph=data_graph,
+            data_graph=expanded_graph,
             shacl_graph=shapes_graph,
             inference="none",
+            advanced=True,
+            inplace=True,
             abort_on_first=False,
             allow_infos=True,
             allow_warnings=True,
@@ -131,6 +156,9 @@ def main():
         else:
             print("SHACL validation: DOES NOT CONFORM (see violations above)")
             sys.exit(2)
+        for prefix, namespace in shapes_graph.namespaces():
+            data_graph.bind(prefix, namespace, override=False)
+        print_derived(data_graph, expanded_graph)
 
     if args.queries:
         run_queries(data_graph)

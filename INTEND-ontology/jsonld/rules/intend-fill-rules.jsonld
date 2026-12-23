@@ -1,0 +1,268 @@
+{
+  "@context": {
+    "fill": "https://w3id.org/intend/extensions/fill#",
+    "intend": "https://w3id.org/intend/ontology#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rule": "https://w3id.org/intend/rules/fill#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "rule:IntentRules",
+      "@type": "sh:NodeShape",
+      "sh:rule": [
+        {
+          "@id": "rule:R1a"
+        },
+        {
+          "@id": "rule:R1b"
+        },
+        {
+          "@id": "rule:R2"
+        }
+      ],
+      "sh:targetClass": {
+        "@id": "intend:Intent"
+      }
+    },
+    {
+      "@id": "rule:feasibleOn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Derived by R1a: the service requested by the intent is offered for the type of this machine."
+      },
+      "rdfs:domain": {
+        "@id": "intend:Intent"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "feasible on"
+      },
+      "rdfs:range": {
+        "@id": "fill:Machine"
+      }
+    },
+    {
+      "@id": "rule:C1",
+      "@type": "sh:SPARQLConstraint",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Without a machine and a service C2-C4 have nothing to compare with and would pass silently: C1 reports that case."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "C1 - known request"
+      },
+      "sh:message": "C1: a system intent must refer to a service and to a machine owned by the user it comes from.",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      },
+      "sh:select": "\nSELECT DISTINCT $this\nWHERE {\n    $this intend:deploys ?anyContainer .\n    ?anyContainer a fill:Container .\n    FILTER NOT EXISTS {\n        $this intend:wasDerivedFrom*/intend:deploys ?offering .\n        ?offering a fill:Service.\n        $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n              intend:hasTarget/rdfs:label ?target .\n        ?machine rdfs:label ?machineLabel .\n        FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    }\n}"
+    },
+    {
+      "@id": "rule:C2",
+      "@type": "sh:SPARQLConstraint",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "C2 - service offered"
+      },
+      "sh:message": "C2: the service is not offered for the type of the machine.",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      },
+      "sh:select": "\nSELECT DISTINCT $this (intend:deploys AS ?path) (?offering AS ?value)\nWHERE {\n    $this intend:deploys ?anyContainer .\n    ?anyContainer a fill:Container .\n    $this intend:wasDerivedFrom*/intend:deploys ?offering .\n    ?offering a fill:Service.\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    FILTER NOT EXISTS { ?type (fill:offersService) ?offering }\n}"
+    },
+    {
+      "@id": "rule:R1a",
+      "@type": "sh:SPARQLRule",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An intent is feasible on a machine if the requested service is offered for the machine type."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "R1a - feasible intent"
+      },
+      "sh:construct": "\nCONSTRUCT { $this rule:feasibleOn ?machine }\nWHERE {\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    ?offering a fill:Service;\n             rdfs:label ?offeringLabel .\n    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }\n           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))\n    ?type (fill:offersService) ?offering .\n}",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      }
+    },
+    {
+      "@id": "rule:SystemIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:sparql": [
+        {
+          "@id": "rule:C1"
+        },
+        {
+          "@id": "rule:C2"
+        },
+        {
+          "@id": "rule:C3"
+        },
+        {
+          "@id": "rule:C4"
+        }
+      ],
+      "sh:targetClass": {
+        "@id": "intend:Intent"
+      }
+    },
+    {
+      "@id": "rule:needsContainer",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Derived by R2: a container needed to fulfil the intent on its machine. Kept distinct from intend:deploys, which records what was actually deployed."
+      },
+      "rdfs:domain": {
+        "@id": "intend:Intent"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "needs container"
+      },
+      "rdfs:range": {
+        "@id": "fill:Container"
+      }
+    },
+    {
+      "@id": "rule:R2",
+      "@type": "sh:SPARQLRule",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An intent needs the containers called by the product components its service requires that are available for the machine type, provided the service is offered for that type (Listing 1(c), for every intent)."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "R2 - containers needed by an intent"
+      },
+      "sh:construct": "\nCONSTRUCT { $this rule:needsContainer ?container }\nWHERE {\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    ?offering a fill:Service;\n             rdfs:label ?offeringLabel .\n    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }\n           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))\n    ?type (fill:offersService) ?offering ;\n          fill:hasAvailableContainer ?container .\n    ?offering fill:requires/fill:calls ?container .\n}",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      }
+    },
+    {
+      "@id": "rule:C3",
+      "@type": "sh:SPARQLConstraint",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "C3 - only needed containers"
+      },
+      "sh:message": "C3: a deployed container is not needed by the service on this machine type (not called by a required product component, or not available for the type).",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      },
+      "sh:select": "\nSELECT DISTINCT $this (intend:deploys AS ?path) (?container AS ?value)\nWHERE {\n    $this intend:deploys ?container .\n    ?container a fill:Container .\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    FILTER NOT EXISTS {\n        $this intend:wasDerivedFrom*/intend:deploys ?offering .\n        ?offering fill:requires/fill:calls ?container .\n        ?type fill:hasAvailableContainer ?container .\n    }\n}"
+    },
+    {
+      "@id": "rule:C4",
+      "@type": "sh:SPARQLConstraint",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "C4 - all needed containers"
+      },
+      "sh:message": "C4: a container needed by the service on this machine type is not deployed.",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      },
+      "sh:select": "\nSELECT DISTINCT $this (intend:deploys AS ?path) (?container AS ?value)\nWHERE {\n    $this intend:deploys ?anyContainer .\n    ?anyContainer a fill:Container .\n    $this intend:wasDerivedFrom*/intend:deploys ?offering .\n    ?offering fill:requires/fill:calls ?container .\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    ?type fill:hasAvailableContainer ?container .\n    FILTER NOT EXISTS { $this intend:deploys ?container }\n}"
+    },
+    {
+      "@id": "rule:R1b",
+      "@type": "sh:SPARQLRule",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An intent is infeasible on a machine if the requested service is not offered for the machine type."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "R1b - infeasible intent"
+      },
+      "sh:construct": "\nCONSTRUCT { $this rule:infeasibleOn ?machine }\nWHERE {\n    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;\n          intend:hasTarget/rdfs:label ?target .\n    ?machine rdfs:label ?machineLabel ;\n             fill:hasMachineType ?type .\n    FILTER(REGEX(STR(?target), CONCAT(\"(^|[^0-9A-Za-z-])\", STR(?machineLabel), \"($|[^0-9A-Za-z-])\"), \"i\"))\n    ?offering a fill:Service;\n             rdfs:label ?offeringLabel .\n    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }\n           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))\n    FILTER NOT EXISTS { ?type (fill:offersService) ?offering }\n}",
+      "sh:prefixes": {
+        "@id": "https://w3id.org/intend/rules/fill"
+      }
+    },
+    {
+      "@id": "https://w3id.org/intend/rules/fill",
+      "@type": "owl:Ontology",
+      "owl:imports": {
+        "@id": "https://w3id.org/intend/extensions/fill"
+      },
+      "owl:versionInfo": "0.1.0",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "INTEND Ontology - FILL rules and constraints"
+      },
+      "sh:declare": [
+        {
+          "@id": "_:nf4c328de22584d4291b03a5821f24e8bb1"
+        },
+        {
+          "@id": "_:nf4c328de22584d4291b03a5821f24e8bb2"
+        },
+        {
+          "@id": "_:nf4c328de22584d4291b03a5821f24e8bb3"
+        },
+        {
+          "@id": "_:nf4c328de22584d4291b03a5821f24e8bb4"
+        }
+      ]
+    },
+    {
+      "@id": "_:nf4c328de22584d4291b03a5821f24e8bb1",
+      "sh:namespace": {
+        "@type": "xsd:anyURI",
+        "@value": "https://w3id.org/intend/ontology#"
+      },
+      "sh:prefix": "intend"
+    },
+    {
+      "@id": "_:nf4c328de22584d4291b03a5821f24e8bb2",
+      "sh:namespace": {
+        "@type": "xsd:anyURI",
+        "@value": "https://w3id.org/intend/extensions/fill#"
+      },
+      "sh:prefix": "fill"
+    },
+    {
+      "@id": "_:nf4c328de22584d4291b03a5821f24e8bb3",
+      "sh:namespace": {
+        "@type": "xsd:anyURI",
+        "@value": "https://w3id.org/intend/rules/fill#"
+      },
+      "sh:prefix": "rule"
+    },
+    {
+      "@id": "_:nf4c328de22584d4291b03a5821f24e8bb4",
+      "sh:namespace": {
+        "@type": "xsd:anyURI",
+        "@value": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "sh:prefix": "rdfs"
+    },
+    {
+      "@id": "rule:infeasibleOn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Derived by R1b: the service requested by the intent is not offered for the type of this machine, so no container can be deployed."
+      },
+      "rdfs:domain": {
+        "@id": "intend:Intent"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "infeasible on"
+      },
+      "rdfs:range": {
+        "@id": "fill:Machine"
+      }
+    }
+  ]
+}

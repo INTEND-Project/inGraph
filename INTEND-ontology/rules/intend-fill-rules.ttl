@@ -1,0 +1,241 @@
+@prefix intend: <https://w3id.org/intend/ontology#> .
+@prefix fill:   <https://w3id.org/intend/extensions/fill#> .
+@prefix rule:   <https://w3id.org/intend/rules/fill#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#
+#  INTEND Ontology — SHACL rules and constraints for the FILL use case
+#
+#  Answers the Intent translation competency questions of Section 3 on
+#  the FILL knowledge graph (Table 2):
+#
+#    CQ1  R2        the containers an intent needs
+#    CQ3  R1a, R1b  whether an intent is feasible on its machine
+#    C1-C4          check every system intent against the catalogue
+#
+#  The rules are SHACL Advanced Features rules (sh:SPARQLRule): they need
+#  an engine that supports them (pyshacl: advanced=True). The constraints
+#  are plain SHACL-SPARQL (sh:sparql) and do not depend on the rules, so
+#  they also run in engines without rule support.
+#  scripts/validate.py runs both.
+#
+#  How the three elements of a request are found, without adding anything
+#  to the FILL extension or to the example data:
+#   - user:    who the intent is attributed to, or who the intent it
+#              derives from is attributed to (intend:wasDerivedFrom*);
+#   - machine: a machine owned by that user whose label (e.g. "MA-01")
+#              appears in the label of the intent's Target. This is the
+#              only place where the data record which machine is meant,
+#              and it is needed because a user can own several machines;
+#   - service: the fill:Service deployed by the intent or by one it
+#              derives from. An infeasible intent deploys nothing, so for
+#              the rules a service named in the label of the Target counts
+#              as well.
+#  A raw natural-language intent that names neither a machine nor a
+#  service (e.g. data:intent1) is not resolved yet: nothing is derived.
+#
+#  Gotcha worth keeping: pyshacl (tested: 0.40) rejects a SPARQL
+#  constraint as a federated query (SERVICE keyword, forbidden by SHACL)
+#  when any name ending in "service" is followed by a space. Hence, in the
+#  queries below, the variable ?offering for a service, the parentheses in
+#  (fill:offersService) and no space after fill:Service.
+#
+#  A "system intent" is an intent that deploys at least one
+#  fill:Container.
+#
+#  The derived properties are declared here and not in
+#  extensions/intend-fill-extension.ttl: they are results of the rules,
+#  not something a FILL knowledge graph has to assert.
+#
+#################################################################
+
+<https://w3id.org/intend/rules/fill> a owl:Ontology ;
+    rdfs:label "INTEND Ontology - FILL rules and constraints"@en ;
+    owl:imports <https://w3id.org/intend/extensions/fill> ;
+    owl:versionInfo "0.1.0" ;
+    sh:declare
+        [ sh:prefix "intend" ; sh:namespace "https://w3id.org/intend/ontology#"^^xsd:anyURI ] ,
+        [ sh:prefix "fill" ;   sh:namespace "https://w3id.org/intend/extensions/fill#"^^xsd:anyURI ] ,
+        [ sh:prefix "rule" ;   sh:namespace "https://w3id.org/intend/rules/fill#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;   sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+#################################################################
+# Derived properties
+#################################################################
+
+rule:feasibleOn a owl:ObjectProperty ;
+    rdfs:domain intend:Intent ;
+    rdfs:range fill:Machine ;
+    rdfs:label "feasible on"@en ;
+    rdfs:comment "Derived by R1a: the service requested by the intent is offered for the type of this machine."@en .
+
+rule:infeasibleOn a owl:ObjectProperty ;
+    rdfs:domain intend:Intent ;
+    rdfs:range fill:Machine ;
+    rdfs:label "infeasible on"@en ;
+    rdfs:comment "Derived by R1b: the service requested by the intent is not offered for the type of this machine, so no container can be deployed."@en .
+
+rule:needsContainer a owl:ObjectProperty ;
+    rdfs:domain intend:Intent ;
+    rdfs:range fill:Container ;
+    rdfs:label "needs container"@en ;
+    rdfs:comment "Derived by R2: a container needed to fulfil the intent on its machine. Kept distinct from intend:deploys, which records what was actually deployed."@en .
+
+#################################################################
+# Rules
+#################################################################
+
+rule:IntentRules a sh:NodeShape ;
+    sh:targetClass intend:Intent ;
+    sh:rule rule:R1a , rule:R1b , rule:R2 .
+
+rule:R1a a sh:SPARQLRule ;
+    rdfs:label "R1a - feasible intent"@en ;
+    rdfs:comment "An intent is feasible on a machine if the requested service is offered for the machine type."@en ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:construct """
+CONSTRUCT { $this rule:feasibleOn ?machine }
+WHERE {
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    ?offering a fill:Service;
+             rdfs:label ?offeringLabel .
+    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }
+           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))
+    ?type (fill:offersService) ?offering .
+}""" .
+
+rule:R1b a sh:SPARQLRule ;
+    rdfs:label "R1b - infeasible intent"@en ;
+    rdfs:comment "An intent is infeasible on a machine if the requested service is not offered for the machine type."@en ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:construct """
+CONSTRUCT { $this rule:infeasibleOn ?machine }
+WHERE {
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    ?offering a fill:Service;
+             rdfs:label ?offeringLabel .
+    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }
+           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))
+    FILTER NOT EXISTS { ?type (fill:offersService) ?offering }
+}""" .
+
+rule:R2 a sh:SPARQLRule ;
+    rdfs:label "R2 - containers needed by an intent"@en ;
+    rdfs:comment "An intent needs the containers called by the product components its service requires that are available for the machine type, provided the service is offered for that type (Listing 1(c), for every intent)."@en ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:construct """
+CONSTRUCT { $this rule:needsContainer ?container }
+WHERE {
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    ?offering a fill:Service;
+             rdfs:label ?offeringLabel .
+    FILTER(EXISTS { $this intend:wasDerivedFrom*/intend:deploys ?offering }
+           || CONTAINS(LCASE(STR(?target)), LCASE(STR(?offeringLabel))))
+    ?type (fill:offersService) ?offering ;
+          fill:hasAvailableContainer ?container .
+    ?offering fill:requires/fill:calls ?container .
+}""" .
+
+#################################################################
+# Constraints on system intents
+#################################################################
+
+rule:SystemIntentShape a sh:NodeShape ;
+    sh:targetClass intend:Intent ;
+    sh:sparql rule:C1 , rule:C2 , rule:C3 , rule:C4 .
+
+rule:C1 a sh:SPARQLConstraint ;
+    rdfs:label "C1 - known request"@en ;
+    rdfs:comment "Without a machine and a service C2-C4 have nothing to compare with and would pass silently: C1 reports that case."@en ;
+    sh:message "C1: a system intent must refer to a service and to a machine owned by the user it comes from." ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:select """
+SELECT DISTINCT $this
+WHERE {
+    $this intend:deploys ?anyContainer .
+    ?anyContainer a fill:Container .
+    FILTER NOT EXISTS {
+        $this intend:wasDerivedFrom*/intend:deploys ?offering .
+        ?offering a fill:Service.
+        $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+              intend:hasTarget/rdfs:label ?target .
+        ?machine rdfs:label ?machineLabel .
+        FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    }
+}""" .
+
+rule:C2 a sh:SPARQLConstraint ;
+    rdfs:label "C2 - service offered"@en ;
+    sh:message "C2: the service is not offered for the type of the machine." ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:select """
+SELECT DISTINCT $this (intend:deploys AS ?path) (?offering AS ?value)
+WHERE {
+    $this intend:deploys ?anyContainer .
+    ?anyContainer a fill:Container .
+    $this intend:wasDerivedFrom*/intend:deploys ?offering .
+    ?offering a fill:Service.
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    FILTER NOT EXISTS { ?type (fill:offersService) ?offering }
+}""" .
+
+rule:C3 a sh:SPARQLConstraint ;
+    rdfs:label "C3 - only needed containers"@en ;
+    sh:message "C3: a deployed container is not needed by the service on this machine type (not called by a required product component, or not available for the type)." ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:select """
+SELECT DISTINCT $this (intend:deploys AS ?path) (?container AS ?value)
+WHERE {
+    $this intend:deploys ?container .
+    ?container a fill:Container .
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    FILTER NOT EXISTS {
+        $this intend:wasDerivedFrom*/intend:deploys ?offering .
+        ?offering fill:requires/fill:calls ?container .
+        ?type fill:hasAvailableContainer ?container .
+    }
+}""" .
+
+rule:C4 a sh:SPARQLConstraint ;
+    rdfs:label "C4 - all needed containers"@en ;
+    sh:message "C4: a container needed by the service on this machine type is not deployed." ;
+    sh:prefixes <https://w3id.org/intend/rules/fill> ;
+    sh:select """
+SELECT DISTINCT $this (intend:deploys AS ?path) (?container AS ?value)
+WHERE {
+    $this intend:deploys ?anyContainer .
+    ?anyContainer a fill:Container .
+    $this intend:wasDerivedFrom*/intend:deploys ?offering .
+    ?offering fill:requires/fill:calls ?container .
+    $this intend:wasDerivedFrom*/intend:wasAttributedTo/fill:owns ?machine ;
+          intend:hasTarget/rdfs:label ?target .
+    ?machine rdfs:label ?machineLabel ;
+             fill:hasMachineType ?type .
+    FILTER(REGEX(STR(?target), CONCAT("(^|[^0-9A-Za-z-])", STR(?machineLabel), "($|[^0-9A-Za-z-])"), "i"))
+    ?type fill:hasAvailableContainer ?container .
+    FILTER NOT EXISTS { $this intend:deploys ?container }
+}""" .

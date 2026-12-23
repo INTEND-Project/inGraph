@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a JSON-LD clone of every Turtle file in the project.
 
-Mirrors ontology/, extensions/, shapes/, examples/ and everything.ttl into
+Mirrors ontology/, extensions/, shapes/, rules/, examples/ and everything.ttl into
 jsonld/ with the same relative paths (.ttl -> .jsonld). Turtle remains the
 canonical source; this script is safe to re-run any time the .ttl files
 change — it always regenerates jsonld/ from scratch.
@@ -72,6 +72,7 @@ TTL_FILES = [
     "shapes/intend-shapes-fill-extension.ttl",
     "shapes/intend-shapes-telenor-extension.ttl",
     "shapes/intend-shapes-gate-extension.ttl",
+    "rules/intend-fill-rules.ttl",
     "examples/fill-catalog-data.ttl",
     "examples/fill-instance-data.ttl",
     "examples/telenor-network-data.ttl",

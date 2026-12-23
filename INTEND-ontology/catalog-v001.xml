@@ -21,6 +21,7 @@
     <uri name="https://w3id.org/intend/ontology/workflow"    uri="ontology/modules/intend-workflow.ttl"/>
     <uri name="https://w3id.org/intend/external/tio"         uri="ontology/external/tio-reference.ttl"/>
     <uri name="https://w3id.org/intend/extensions/fill"      uri="extensions/intend-fill-extension.ttl"/>
+    <uri name="https://w3id.org/intend/rules/fill"           uri="rules/intend-fill-rules.ttl"/>
     <uri name="https://w3id.org/intend/examples/fill-catalog" uri="examples/fill-catalog-data.ttl"/>
     <uri name="https://w3id.org/intend/examples/fill-data"   uri="examples/fill-instance-data.ttl"/>
     <uri name="https://w3id.org/intend/extensions/telenor"   uri="extensions/intend-telenor-extension.ttl"/>

@@ -1,0 +1,22 @@
+# Intent translation CQ #1 (Section 3), Listing 1(c): the containers
+# needed to run a service on a user's machine, i.e. those called by the
+# product components the service requires and available for the machine
+# type.
+#
+# Same query as in the paper, for user Pablo and service Prod Data. The
+# result is the set of containers deployed by data:intent3 in
+# examples/fill-instance-data.ttl.
+PREFIX fill: <https://w3id.org/intend/extensions/fill#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?machine ?container WHERE {
+  ?user foaf:name "Pablo"^^xsd:string ;
+        fill:owns ?machine .
+  ?machine fill:hasMachineType ?type .
+  ?service rdfs:label "Prod Data"@en ;
+           fill:requires ?component .
+  ?component fill:calls ?container .
+  ?type fill:hasAvailableContainer ?container .
+}
