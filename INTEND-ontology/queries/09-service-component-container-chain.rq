@@ -1,11 +1,5 @@
 # Resource/Application CQ (adapted): which product components does a
 # given service require, and which containers does each of those call
-# (Figure 4's Service -requires-> ProductComponent -calls-> Container
-# chain)?
-#
-# Runs on the real catalogue (examples/fill-catalog-data.ttl). Data
-# Xplorer and Thermo Stability do not appear: in the source they require
-# no product component.
 PREFIX fill: <https://w3id.org/intend/extensions/fill#>
 
 SELECT ?service ?component ?container WHERE {

@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
 """Validate the INTEND ontology project.
 
-Parses every Turtle file individually (so a syntax error names its own
-file rather than an opaque combined-graph error), then loads the
-ontology + extensions + example instance data into one data graph and
-validates it against the SHACL shapes in shapes/ and the constraints in
-rules/ with pyshacl, which also executes the SHACL rules in rules/: the
-triples they derive are printed. Optionally also runs every query in
-queries/ against the loaded data (without the derived triples).
-
 Usage:
     python scripts/validate.py
     python scripts/validate.py --queries

@@ -6,31 +6,6 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — GATE microservices domain extension
-#  Source: real GATE Institute Kubernetes/Helm microservices KG
-#  (JSON-LD export, https://gate-ai.eu/intend/*, supplied
-#  2026-08-25) — 16 LiDAR/traffic-analytics microservices forming a
-#  Kafka-connected processing pipeline (Sofia city deployment).
-#
-#  Third worked example of non-functional requirement #2 ("easy to
-#  extend... without modifying the core structure"), alongside
-#  extensions/intend-fill-extension.ttl and
-#  extensions/intend-telenor-extension.ttl. Unrelated to both: this KG
-#  shares no individuals with either.
-#
-#  Unlike FILL (dependsOn needed narrower Service/ProductComponent/
-#  Container sub-properties) and Telenor (bandwidth/latency needed new
-#  independent properties to avoid domain-pollution — see that
-#  extension's header), GATE's own dependsOn relation (Microservice ->
-#  Microservice) has *exactly* the same domain/range shape as the core
-#  intend:dependsOn (Application -> Application) once gate:Microservice
-#  is declared a subclass of intend:Application: it is reused directly
-#  below with no new property at all — the cleanest possible case of
-#  the core ontology's own genericity already fitting.
-#
-#################################################################
 
 <https://w3id.org/intend/extensions/gate> a owl:Ontology ;
     rdfs:label "INTEND Ontology - GATE microservices domain extension"@en ;

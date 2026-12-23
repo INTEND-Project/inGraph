@@ -1,33 +1,6 @@
 #!/usr/bin/env python3
 """Generate a JSON-LD clone of every Turtle file in the project.
 
-Mirrors ontology/, extensions/, shapes/, rules/, examples/ and everything.ttl into
-jsonld/ with the same relative paths (.ttl -> .jsonld). Turtle remains the
-canonical source; this script is safe to re-run any time the .ttl files
-change — it always regenerates jsonld/ from scratch.
-
-Each output file's @context uses exactly the prefixes declared in its own
-source .ttl file (extracted directly from the file's @prefix lines), so the
-JSON-LD comes out compact and readable instead of rdflib's default fully-
-expanded form.
-
-After generating, verifies every file round-trips: re-parses the generated
-.jsonld and checks it is graph-isomorphic to a fresh parse of the source
-.ttl (isomorphism, not raw triple-set equality, because the SHACL shape
-files use blank nodes) -- after normalizing away the one benign, spec-
-correct difference JSON-LD compaction introduces: an explicitly
-^^xsd:string-typed literal in Turtle round-trips as a plain (datatype-less)
-literal via JSON-LD, because RDF 1.1 defines a language-less, datatype-less
-"simple literal" to already BE an xsd:string (JSON-LD's compaction drops
-the now-redundant annotation when serializing such a value as a plain JSON
-string). Both forms are the same RDF term per spec; comparing them without
-normalizing first would report ~1000+ false "mismatches" on the larger
-example files purely from this cosmetic difference, so both graphs are
-normalized to the bare-literal form before the isomorphism check. Every
-other datatype (decimal, double, boolean, integer, anyURI) was verified
-during development to round-trip byte-for-byte identical with no
-normalization needed.
-
 Usage:
     python scripts/generate_jsonld.py
 """

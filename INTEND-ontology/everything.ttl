@@ -14,11 +14,6 @@
 #  no individuals — bundling them here is just Protégé convenience, not
 #  a claim that they interoperate.
 #
-#  For anything other than manual exploration (validate.py, another
-#  project's owl:imports, publishing), keep using ontology/intend.ttl
-#  and each extensions/intend-*-extension.ttl + examples/*-data.ttl
-#  pair independently — that separation (schema vs. domain extension
-#  vs. instance data) is deliberate, see README.md.
 #
 #################################################################
 

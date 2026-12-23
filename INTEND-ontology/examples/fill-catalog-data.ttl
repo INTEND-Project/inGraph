@@ -5,43 +5,6 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  FILL catalog data — migrated verbatim from a real FILL
-#  knowledge graph (JSON-LD export, https://intendproject.eu/fill/*,
-#  supplied 2026-08-25). This supersedes the earlier catalog that
-#  had been reconstructed from the paper's OCR-extracted Tables
-#  8-11 (Appendix D) — that reconstruction is no longer used.
-#
-#  KNOWN SOURCE ANOMALIES (present in the original JSON-LD, kept
-#  visible here rather than silently patched):
-#   - Component7 does not exist in the export (numbering jumps 6->8).
-#     cat:Container30's source isContainerOf pointed at itself (a
-#     Container, not a Component) - dropped as nonsensical. No
-#     fill:calls asserts cat:Container30 as a result: it is left
-#     without an asserted parent Component in this migration,
-#     rather than fabricating a Component7 with no evidence.
-#   - cat:Component9 has no fill:calls (no containers) and is never
-#     targeted by any Service's fill:requires - both preserved as-is.
-#   - cat:Service6 (Data Xplorer) and cat:Service9 (Thermo Stability)
-#     have no fill:requires target at all - preserved as-is.
-#   - cat:Component14 had neither a name nor an id in the source;
-#     defaulted to "Component14" here. It is also never targeted by
-#     any Service's fill:requires, so its container (cat:Container42)
-#     is only reachable via the MachineType-level fill:hasAvailableContainer
-#     facts below, not via the Service->Component->Container chain.
-#   - fill:hasAvailableContainer is NOT fully derivable from
-#     offersService+requires+calls+compatibleWithMachineType: verified
-#     empirically that the source's Machine.hasContainer includes
-#     containers beyond what that chain predicts for every one of the
-#     5 machine types, so it is asserted directly here rather than left
-#     to be computed.
-#   - The source's `compliesWith` annotations (Semantify.it authoring
-#     tool metadata, one fixed value per rdf:type) are not migrated:
-#     they are not domain content.
-#
-#################################################################
-
 <https://w3id.org/intend/examples/fill-catalog> a owl:Ontology ;
     rdfs:label "INTEND Ontology - FILL catalog data (from real KG)"@en ;
     owl:imports <https://w3id.org/intend/extensions/fill> .

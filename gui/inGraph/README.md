@@ -4,8 +4,6 @@
 
 inGraph is a REST API (Flask) in front of a [GraphDB](https://www.ontotext.com/products/graphdb/) triplestore, plus — in this fork — a browser-based **Knowledge Graph Visualizer** served at `/`. It builds and maintains the Knowledge Graphs (KGs) for the INTEND use cases (FILL, Telenor, GATE), lets other tools (e.g. inChat) read/write that data over HTTP, lets you explore a repository visually (SPARQL editor + D3.js graph view) without leaving the browser, and — since this update — can **load the INTEND ontology once and check every KG you upload against it**, returning a structured SHACL violations report without ever blocking the upload.
 
-This fork tracks the same `inGraphApp.py` API as the non-GUI `inGraph` project (same GraphDB backend, same endpoints); the two diverge only in the web interface and the Docker packaging around it (multi-stage `Dockerfile`, a dedicated `docker-compose.prod.yml`).
-
 ## Features
 
 - **Web interface**: browse repositories, write and run SPARQL queries with syntax highlighting, see the results as an interactive D3.js graph (force/circular/hierarchical layouts), inspect node/edge properties, export results to CSV.
@@ -170,16 +168,6 @@ curl -X POST http://localhost:5050/update \
 
 ## Ontology conformance checking
 
-### Why "soft" validation
-
-A KG that fails validation is still uploaded. The check is informational — it attaches a
-report, it never blocks. This was a deliberate choice (not the only reasonable one: the
-alternative is a hard gate that refuses non-conformant data outright) — soft validation is
-better suited to active development, where you want to *see* what is non-conformant in a
-real KG without being blocked from getting it into GraphDB to look at. If you want hard
-rejection later, the validation logic (`_run_shacl_validation` in `inGraphApp.py`) already
-computes `conforms: true/false` before `/upload` writes anything — swap the order (validate
-first, only call GraphDB if `conforms` is true) to make it a real gate.
 
 ### Loading the ontology
 
@@ -288,113 +276,12 @@ If no ontology is loaded: `/validate` returns `409` (the **Validate** button in 
 interface is disabled until `/ontology/status` reports `loaded: true`), `/upload` still
 succeeds and its `"validation"` is `{"skipped": "No ontology loaded. ..."}`.
 
-### Three things worth knowing before you read a report
-
-These are not bugs — they are how SHACL target selection actually works — but they can be
-surprising the first time you see them, so both were deliberately reproduced and confirmed
-while building this feature, not just guessed at:
-
-1. **The FILL and Telenor shapes each include one `sh:targetNode`-bound aggregate shape**
-   (`intend-shapes-fill-extension.jsonld` targets `data:FillContinuum`,
-   `intend-shapes-telenor-extension.jsonld` targets `data:TelenorNordicContinuum`). A
-   `sh:targetNode` shape checks that *exact* IRI regardless of whether your uploaded KG
-   file actually defines it. If you load the **full** ontology (all three extensions'
-   shapes) but only validate/upload the Telenor KG on its own, you will see one violation
-   on `data:FillContinuum` for having zero `intend:consistsIn` — not because your Telenor
-   data is wrong, but because `data:FillContinuum` simply is not present in that graph at
-   all. Two ways to avoid it: load only the shapes for the domain(s) you're actually
-   checking (e.g. core + `intend-shapes-telenor-extension.jsonld` only), or validate a
-   combined file that includes all the domains' instance data together.
-2. **`total_triples` in `/upload`'s response can be higher than the file you just
-   uploaded, even into an empty repository — and that's correct, not a bug.**
-   Repositories created with a reasoning ruleset (the default here is
-   `rdfsplus-optimized`, both in `createRepoScript.py` and `/repositories/create`'s
-   own default config) come pre-seeded by GraphDB with a small, fixed set of
-   RDF/RDFS/OWL axiomatic triples (e.g. "rdf:type is an rdf:Property") *before you
-   upload anything* — confirmed during development: the exact same file that lands
-   at 7711 triples in a `ruleset=empty` repository lands at 7829 in a fresh
-   `rdfsplus-optimized` one, a constant +118 contributed by the ruleset itself, not
-   by your data. `total_triples` (a live `COUNT(*)` SPARQL query, run fresh on every
-   `/upload`) is accurate for whatever ruleset the target repository actually has —
-   just don't expect it to equal your source file's own triple count unless the
-   repository was created with `ruleset=empty`. Also worth knowing: GraphDB's own
-   `/repositories/<name>/size` REST endpoint (used by this API's
-   `/repository/<name>/size`) can lag behind a live count for a few seconds after a
-   write — prefer a live `COUNT(*)` via `/query` if you need the number immediately
-   after an upload.
-3. **A KG that uses none of the ontology's classes will show *few* violations, not many.**
-   SHACL's `sh:targetClass` only checks individuals actually asserted with that class (or a
-   subclass of it) in the data — if a KG uses a completely different vocabulary (e.g. the
-   raw, pre-alignment files in `KG/`, which still use the flat `intendproject.eu/schema/*`
-   predicates rather than the INTEND ontology's classes), almost none of the shapes have
-   anything to check, so most of them simply produce zero results. `conforms: false` with a
-   low violation count on unfamiliar data usually means "barely anything here matched my
-   shapes' target classes" — not "I checked thoroughly and found only two problems."
-
-## A pre-existing bug found and fixed while porting this update
-
-This fork's `/query` already had its own, independent fix for the GraphDB content-type
-detection issue that the non-GUI `inGraph` project also hit (it parses the response as JSON
-inside a `try`/`except` instead of checking the `Content-Type` header, which sidesteps the
-problem a different way) — nothing to change there.
-
-It did **not** yet have the fix for the other one: **non-ASCII characters (an em-dash in an
-`rdfs:comment`, an accented Nordic city name like "Umeå"/"Malmö" in the Telenor data, ...)
-silently corrupted the request body sent to GraphDB**, which then rejected it outright
-("Could not parse JSONLD" for `/upload`, an equivalent SPARQL parse failure for
-`/query`/`/update`). Root cause, confirmed by minimal reproduction: `requests==2.31.0`
-(pinned in `requirements.txt`) does not reliably UTF-8-encode a plain Python `str` request
-body — the fix (in `make_graphdb_request`, the single function all endpoints funnel
-through) explicitly encodes any `str` body to UTF-8 bytes before handing it to `requests`.
-This is now ported here too. Neither bug is new code from this update — both were latent
-since before it, and only surfaced once real testing (in Docker, against real GraphDB, with
-data containing non-ASCII characters) actually exercised those endpoints rather than just
-inspecting the code.
-
-## Architecture
-
-- **GraphDB repositories are created with the `rdfsplus-optimized` ruleset by default**
-  (`createRepoScript.py`, and `/repositories/create`'s default config) — this means GraphDB
-  performs real RDFS reasoning at query time once the ontology's own triples are also
-  uploaded into a repository (via the normal `/upload` endpoint, same as any other file).
-  `rdfs:subClassOf`/`rdfs:subPropertyOf` entailment then applies automatically, unlike the
-  local `pyshacl`-based validation here (and the INTEND-ontology project's own
-  `scripts/validate.py`), which both run with `inference="none"` and rely on explicit
-  typing instead.
-- **The ontology store used for `/upload` and `/validate` validation is separate from
-  what's actually inside any given GraphDB repository.** Loading the ontology via
-  `/ontology/load` does not by itself push anything into GraphDB — if you also want the
-  ontology's own axioms queryable/reasoned-over inside a specific repository, upload the
-  same ontology files to that repository through the normal `/upload` endpoint.
-- **Validation always combines the *uploaded file's own content* with the loaded ontology
-  TBox** — not the target repository's full existing contents. "Is this KG conformant" is
-  answered per-file, not "is the whole repository conformant right now."
-- **Two Docker targets, one Dockerfile.** `development` (the default, used by
-  `docker-compose.yml`) bind-mounts the source for hot reload and keeps `FLASK_DEBUG=1`.
-  `production` (used by `docker-compose.prod.yml`, built with `target: production`) copies
-  only the files it needs, sets `FLASK_DEBUG=0`, and drops to a non-root `app` user — a
-  meaningfully better starting point for anything beyond local development, though see
-  Deployment below for what's still missing even there.
 
 ## Requirements
 
 - Docker + Docker Compose (recommended), **or** Python 3.9+ and a local GraphDB instance
   (see `requirements.txt`: `flask`, `requests`, `werkzeug`, `rdflib`, `pyshacl`).
 
-## Deployment
-
-The infrastructure is currently deployed in test mode at
-[http://notae-system.diag.uniroma1.it:5000/](http://notae-system.diag.uniroma1.it:5000/).
-
-**Before exposing this beyond local/test use**, be aware `docker-compose.yml` (the
-*development* stack) sets `FLASK_DEBUG=1` (Werkzeug's interactive debugger, which allows
-arbitrary code execution if reached on an unhandled error — fine for local development, a
-real risk on anything internet-reachable) and none of `/update`, `/repositories/create`,
-`/repository/<name>/clear`, or `/ontology/load`+`/ontology` (DELETE) require
-authentication. `docker-compose.prod.yml` already fixes the debug-mode part
-(`FLASK_DEBUG=0`, non-root user) but not the missing authentication — that part is
-pre-existing and worth addressing before treating any public deployment, test or
-otherwise, as anything but disposable.
 
 ## License
 

@@ -7,12 +7,6 @@
 #################################################################
 #  SHACL shapes — FILL domain extension
 #
-#  Gotcha worth keeping: every literal inside an sh:in ( ... ) list below
-#  is written with an explicit ^^xsd:string. pyshacl (tested: 0.40.1) can
-#  fail to match a plain Turtle string literal from an sh:in list against
-#  an explicitly ^^xsd:string-typed literal in the data graph, even
-#  though they are the same RDF term per RDF 1.1 semantics. Typing both
-#  sides explicitly sidesteps the issue.
 #################################################################
 
 fill:MachineShape a sh:NodeShape ;

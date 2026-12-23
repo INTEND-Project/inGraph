@@ -2,12 +2,6 @@
 # between any two edge clusters, and how do they impact data transfer
 # operations?" — one row per pair of clusters, fastest links first, with
 # the measured bandwidth next to the latency when there is one.
-#
-# Runs on the Telenor data (examples/telenor-network-data.ttl): FILL has
-# no network measurements (Table 2). A NetworkLink is asserted by both of
-# its endpoint clusters (see telenor:hasNeighbor), so the FILTER on the
-# cluster codes keeps each pair once. 40 links have no measured bandwidth
-# (see queries/12-telenor-links-missing-data.rq), hence the OPTIONAL.
 PREFIX telenor: <https://w3id.org/intend/extensions/telenor#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 

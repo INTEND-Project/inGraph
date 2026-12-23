@@ -10,24 +10,6 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-#################################################################
-#
-#  INTEND Ontology — main entry point
-#  ------------------------------------
-#  Concrete OWL implementation of the ontology described in:
-#  Balzotti, Firmani, Leotta, Piermartini, Rossi, Pietsch, Frascolla,
-#  Song, Roman, Dautov, Toma, Joe, Kim, Ulisses, Khalid. "The INTEND Ontology:
-#  An Ontology for Intent-based Data Operation in the Computing Continuum."
-#  Developed within the HORIZON project 101135576 INTEND.
-#
-#  This file only declares ontology-level metadata and owl:imports the
-#  five dimension modules (Intent, User, Resource, Application, Workflow),
-#  which in turn import their respective external vocabularies
-#  (TIO reference stub, PROV-O, FOAF, ORG, SOSA). Open THIS file in
-#  Protégé (with catalog-v001.xml on the classpath for offline resolution
-#  of the intend: modules) to get the whole ontology at once.
-#
-#################################################################
 
 <https://w3id.org/intend/ontology> a owl:Ontology ;
     rdfs:label "INTEND Ontology"@en ;

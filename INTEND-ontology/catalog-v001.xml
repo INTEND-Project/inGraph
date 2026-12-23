@@ -6,11 +6,6 @@
   (where it already is) — Protégé auto-discovers catalog-v001.xml next
   to the ontology file you open with File > Open.
 
-  FOAF, PROV-O, ORG, SOSA and the WGS84 Geo Positioning vocabulary are
-  NOT listed here on purpose: they are real, publicly dereferenceable
-  ontologies and this catalog lets Protégé fetch them over the network
-  as usual. If you need fully offline resolution for those too,
-  download their .ttl/.rdf files and add matching <uri> entries below.
 -->
 <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
     <uri name="https://w3id.org/intend/ontology"            uri="ontology/intend.ttl"/>

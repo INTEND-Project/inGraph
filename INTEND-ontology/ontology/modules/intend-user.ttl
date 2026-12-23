@@ -6,23 +6,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — User module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.2 and
-#  Appendix A.
-#
-#  Terms tagged {foaf}/{org} in the paper are reused directly below
-#  (foaf:name, foaf:mbox, foaf:firstName, foaf:lastName, org:Organization).
-#  Terms tagged {intend} are native intend: terms.
-#
-#  intend:User rdfs:subClassOf intend:IntentManager below implements
-#  Section 5.1: "The User, the Chatbot, and the Adapter can all act as
-#  intent managers". intend:IntentManager itself is declared in
-#  intend-intent.ttl — this module owl:imports it so the axiom resolves
-#  even when intend-user.ttl is opened on its own.
-#
-#################################################################
 
 <https://w3id.org/intend/ontology/user> a owl:Ontology ;
     rdfs:label "INTEND Ontology - User module"@en ;

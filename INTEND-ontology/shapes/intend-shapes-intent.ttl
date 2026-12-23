@@ -7,11 +7,6 @@
 #
 #  SHACL shapes — Intent module
 #
-#  This is where the "canonical" cardinalities that we deliberately did
-#  NOT hardwire into the OWL TBox live (see intend-intent.ttl comments on
-#  hasTarget/hasCondition). Validate example data against this file with
-#  scripts/validate.py.
-#
 #################################################################
 
 intend:IntentShape a sh:NodeShape ;

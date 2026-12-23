@@ -104,15 +104,8 @@ python scripts/validate.py --queries    # same, plus the 18 SPARQL queries
 The KGs aligned to the INTEND ontology are in `INTEND-ontology/`:
 
 - Turtle, the source files, in [`examples/`](INTEND-ontology/examples/);
-- JSON-LD, the files to upload to inGraph, in [`jsonld/examples/`](INTEND-ontology/jsonld/examples/).
+- JSON-LD, in [`jsonld/examples/`](INTEND-ontology/jsonld/examples/).
 
-| Use case | JSON-LD file | Triples |
-|---|---|---|
-| FILL | `fill-merged-data.jsonld`: catalog + instances in one file. They also exist separately, as `fill-catalog-data` and `fill-instance-data` | 872 |
-| Telenor | `telenor-network-data.jsonld`: 40 edge clusters, 780 network links | 7711 |
-| GATE | `gate-microservices-data.jsonld`: 16 microservices, 18 Kafka topics, 219 parameters | 2089 |
-
-[`gui/inGraph/KG/`](gui/inGraph/KG/) still holds the original KGs, built from the raw data before the ontology existed. They use the older `intendproject.eu/schema/` vocabulary.
 
 ## Repository layout
 
@@ -126,7 +119,7 @@ INTEND-ontology/
 ├── queries/             SPARQL competency queries
 ├── evaluation/          the 53 FILL validation intents and their results
 ├── scripts/             validate.py, generate_jsonld.py
-└── jsonld/              JSON-LD copy of all the .ttl files (generated)
+└── jsonld/              JSON-LD copy of all the .ttl files 
 
 gui/inGraph/
 ├── inGraphApp.py        Flask app: REST API + web interface
@@ -143,7 +136,7 @@ gui/inGraph/
 
 The infrastructure is deployed in test mode at [http://notae-system.diag.uniroma1.it:5000/](http://notae-system.diag.uniroma1.it:5000/).
 
-The API has no authentication. Read the *Deployment* section of the [app README](gui/inGraph/README.md#deployment) before exposing it beyond local or test use. For production, use `docker-compose.prod.yml`: it turns debug mode off and runs the app as a non-root user.
+Read the *Deployment* section of the [app README](gui/inGraph/README.md#deployment) before exposing it beyond local or test use. For production, use `docker-compose.prod.yml`: it turns debug mode off and runs the app as a non-root user.
 
 ## License
 

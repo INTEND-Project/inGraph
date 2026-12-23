@@ -5,31 +5,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — FILL domain extension
-#  Source: Balzotti et al., "The INTEND Ontology", Section 7.1.1 and
-#  Figure 4 ("Extension of INTEND ontology to FILL Company").
-#
-#  This module is a WORKED EXAMPLE of non-functional requirement #2
-#  ("easy to extend... without modifying the core structure"): it adds
-#  domain-specific classes and properties, all defined as subclasses/
-#  sub-properties of core intend: terms, without touching any file under
-#  ontology/modules/. Use it as a template for your own domain extension
-#  (replace Machine/MachineType/Service/ProductComponent/Container with
-#  your own equipment/service/deployment-unit hierarchy).
-#
-#  UPDATED 2026-08-25 after receiving a real FILL knowledge graph export
-#  (examples/fill-catalog-data.ttl): added fill:MachineType and four
-#  properties (hasMachineType, offersService, compatibleWithMachineType,
-#  hasAvailableContainer) to model machine TYPES as first-class catalog
-#  entries with their own service/container compatibility profile —
-#  distinct from fill:Machine, which represents a specific customer-owned
-#  unit (e.g. MA-01). The earlier fill:machineType (a plain xsd:string)
-#  is removed in favor of the object property fill:hasMachineType now
-#  that real per-type data is available to populate a proper class.
-#
-#################################################################
 
 <https://w3id.org/intend/extensions/fill> a owl:Ontology ;
     rdfs:label "INTEND Ontology - FILL domain extension"@en ;

@@ -7,27 +7,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — Telenor edge-network domain extension
-#  Source: real Telenor Nordic edge-computing KG (JSON-LD export,
-#  https://intendproject.eu/telenor/*, supplied 2026-08-25) —
-#  40 GPU/CPU edge clusters across Denmark/Finland/Sweden/Norway,
-#  fully meshed by 780 measured point-to-point network links.
-#
-#  Second worked example of non-functional requirement #2 ("easy to
-#  extend... without modifying the core structure"), alongside
-#  extensions/intend-fill-extension.ttl. This dataset happens to
-#  populate two Resource competency questions from Section 3 that the
-#  FILL example could not (no GPU/CPU or renewable-energy data in FILL):
-#  see queries/10-resource-gpu-cpu.rq and
-#  queries/11-resource-renewable-energy.rq, both now backed by
-#  real data instead of being empty templates.
-#
-#  Unrelated to the FILL extension: this KG shares no individuals with
-#  examples/fill-instance-data.ttl / examples/fill-catalog-data.ttl.
-#
-#################################################################
 
 <https://w3id.org/intend/extensions/telenor> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Telenor edge-network domain extension"@en ;
@@ -80,17 +59,7 @@ lists). A link's two endpoints are therefore recoverable as "the exactly two
 EdgeClusters that hasNeighbor this link"; no separate endpoint1/endpoint2 property
 is introduced, matching the source's own modeling choice."""@en .
 
-# NOT reused here, and deliberately not made rdfs:subPropertyOf of, any of
-# intend:hasLatency / intend:requiresBandwidth / intend:name: those properties
-# already have rdfs:domain intend:Application fixed in ontology/modules/intend-
-# application.ttl. Reusing (or sub-propertying under) them for telenor:NetworkLink
-# or telenor:EdgeCluster would let RDFS domain-entailment wrongly infer that every
-# NetworkLink/EdgeCluster individual is *also* an intend:Application — rdfs:domain
-# axioms are cumulative across the whole loaded graph, not scoped/overridable per
-# file. New, independent property IRIs are used below instead, each with its own
-# domain fixed to the relevant Telenor class — the same reasoning that keeps
-# extensions/intend-fill-extension.ttl's fill:ipAddress independent rather than
-# reusing a domain-incompatible core property.
+
 
 #################################################################
 # Datatype properties — EdgeCluster

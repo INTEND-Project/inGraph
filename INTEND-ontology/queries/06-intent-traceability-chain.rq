@@ -1,11 +1,7 @@
 # Intent lifecycle (Table 2; Section 5.1.1: "tracking across intent
 # hierarchies and... attribution of responsibility"): owner and handler
 # of each intent, and the intent it derives from.
-#
-# The refinement chain of Figure 6 (raw NL -> chatbot-clarified ->
-# adapter-resolved system intent) shows up as data:intent3 -> data:intent2
-# -> data:intent1; every other example intent goes straight from the user
-# to the Adapter and derives from no other intent.
+
 PREFIX intend: <https://w3id.org/intend/ontology#>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 

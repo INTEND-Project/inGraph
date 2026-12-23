@@ -111,19 +111,6 @@ script again whenever a `.ttl` file changes.
 and instance data in one file) are not written by the script: update them by hand
 when their sources change.
 
-## Querying the data (SPARQL)
-
-Every file in `queries/` is a complete SPARQL 1.1 query, prefixes included. It runs
-on any engine: `scripts/validate.py --queries`, `rdflib`, Apache Jena/Fuseki,
-GraphDB and so on.
-
-| Queries | Data | Topic |
-|---|---|---|
-| 01-09, 17, 18 | FILL | competency questions and intent lifecycle; 17 and 18 are Listing 1(b) and 1(c) |
-| 10, 11, 15, 16 | Telenor | Resource competency questions, which FILL has no data for |
-| 12 | Telenor | network links without a measured bandwidth or packet error rate |
-| 13, 14 | GATE | Kafka topics without a producer or a consumer; explicit `intend:dependsOn` compared with the dependencies implied by the topics |
-
 
 
 ## Evaluation results (`evaluation/`)

@@ -1,11 +1,3 @@
-# Resource CQ #4 (Section 3): "Which edge clusters can provide the
-# required bandwidth (e.g., > 20 Tbit/s) for high-volume data transfer
-# operations?" — for each cluster, how many of its links exceed
-# 20 Tbit/s and the highest bandwidth measured on them.
-#
-# Runs on the Telenor data (examples/telenor-network-data.ttl): FILL has
-# no network measurements (Table 2). Links without a measured bandwidth
-# are not counted. Change the FILTER for a different requirement.
 PREFIX telenor: <https://w3id.org/intend/extensions/telenor#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 

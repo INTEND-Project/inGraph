@@ -6,20 +6,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — Intent module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.1.
-#
-#  Modeling convention used throughout this project: the paper tags every
-#  term with the vocabulary it comes from, e.g. `hasExpectation{tio}` vs
-#  `hasIntentReport{intend}`. {tio}/{foaf}/{org}/{sosa}/{prov} tags are
-#  implemented as *direct reuse* of the external term; {intend} tags are
-#  implemented as native `intend:` terms (occasionally as
-#  rdfs:subPropertyOf/subClassOf of an external term when the paper draws
-#  an explicit parallel).
-#
-#################################################################
 
 <https://w3id.org/intend/ontology/intent> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Intent module"@en ;

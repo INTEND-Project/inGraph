@@ -6,16 +6,7 @@
 #  SHACL shapes — Resource module
 #################################################################
 
-# NOTE on consistsIn cardinality: Figure 2 shows "resource -consistsIn-> business
-# resource" as 1..* and "resource -consistsIn-> customer resource" as 0..*. This is
-# NOT a per-instance recursive requirement (an individual Machine does not itself
-# have to consist of a BusinessResource — that would be nonsensical for an atomic
-# device). It describes the *overall Resource layer of the continuum* as a
-# conceptual aggregate of >=1 BusinessResource and >=0 CustomerResource. We therefore
-# leave `consistsIn` fully optional on the generic ResourceShape below (minCount 0)
-# and express the aggregate cardinality only where a project actually models such a
-# top-level pool individual, via the qualified shape further down (targeted with
-# sh:targetNode per deployment, not sh:targetClass intend:Resource).
+
 intend:ResourceShape a sh:NodeShape ;
     sh:targetClass intend:Resource ;
     sh:property [
@@ -52,13 +43,7 @@ intend:BusinessResourceShape a sh:NodeShape ;
         sh:minCount 0 ;
     ] .
 
-# Opt-in shape for a deployment that models an explicit top-level Resource-layer
-# aggregate individual (see note above `intend:ResourceShape`). Not bound via
-# sh:targetClass on purpose — it would otherwise wrongly apply to every Resource
-# instance. Apply it explicitly to your aggregate individual, e.g. in your own
-# shapes file: `intend:MyResourcePool a intend:ResourcePoolAggregateShape .` behaves
-# as a normal class-based target once you also type the individual as needed, or
-# simply reference this shape's property constraints directly with sh:targetNode.
+
 intend:ResourcePoolAggregateShape a sh:NodeShape ;
     sh:property [
         sh:path intend:consistsIn ;

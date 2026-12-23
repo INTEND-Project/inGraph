@@ -9,48 +9,7 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  FILL GmbH instance data (ABox)
-#  Source: Balzotti et al., "The INTEND Ontology", Section 7 (Validation),
-#  for the users/machines/workflow layer; examples/fill-catalog-data.ttl
-#  (migrated from a real FILL knowledge graph, supplied 2026-08-25) for
-#  the service/component/container/machine-type catalog referenced below.
-#
-#  REVISION NOTE (2026-08-25): this file previously carried its own
-#  invented catalog (Service/ProductComponent/Container individuals named
-#  data:ProdData, data:PC1..PC13, data:C1..C42) reconstructed from the
-#  paper's OCR-extracted Tables 8-11, with an explicit GAP flagged because
-#  Tables 10/11's column layout could not be reliably recovered. That
-#  catalog is now GONE, replaced by real data in
-#  examples/fill-catalog-data.ttl (prefix cat:). Consequences:
-#   - Only 5 real machine types exist (cat:Machine1..cat:Machine5), not
-#     7. MA-02 (previously "Machine6") and MA-04 (previously "Machine7")
-#     have been reassigned to real types below — ILLUSTRATIVE, since the
-#     real KG does not include FILL's customer/ownership data, only the
-#     product catalog. Reassignment: MA-02 -> Machine3, MA-04 -> Machine5.
-#   - Component/Container/Service local names and their relationships
-#     (fill:requires/fill:calls/fill:offersService/
-#     fill:compatibleWithMachineType/fill:hasAvailableContainer) now come
-#     straight from the real KG (see examples/fill-catalog-data.ttl's
-#     header for the anomalies found in that source).
-#   - The 10 example intents below are NEWLY authored (same narrative
-#     style as the paper's Section 7.3, and Intent 1 still follows Figure
-#     6's 3-tier resolution pattern) but their expected container sets
-#     are COMPUTED and VERIFIED against the real catalog (script-checked:
-#     for each (MachineType, Service) pair, ground truth = containers
-#     reachable via Service -requires-> Component -calls-> Container,
-#     filtered to those fill:compatibleWithMachineType that MachineType —
-#     and a Service not in that MachineType's fill:offersService is
-#     treated as infeasible regardless of container compatibility, since
-#     that authorization is itself an explicit source fact). This
-#     replaces the earlier approach of copying the expected sets from a
-#     results table of the paper, which is no longer used here.
-#   - Service resolution (which cat:Service a given natural-language
-#     intent maps to) is still an ILLUSTRATIVE editorial choice on my
-#     part, not disclosed by any source — same caveat as before.
-#
-#################################################################
+
 
 <https://w3id.org/intend/examples/fill-data> a owl:Ontology ;
     rdfs:label "INTEND Ontology - FILL example instance data"@en ;
@@ -58,14 +17,7 @@
                 <https://w3id.org/intend/examples/fill-catalog> ;
     owl:versionInfo "1.0.0" .
 
-#################################################################
-# Roles and Permissions (Section 7.1.1)
-# The paper defines three personas: Machine Owner, Machine Operator and
-# Maintenance Technician (Section 7.1.2). Of the roles below, only
-# Maintenance Technician is one of them: Production Manager and Plant
-# Operator are ILLUSTRATIVE, and so is the assignment of one role to each
-# of Pablo/Mary/Amira (the paper does not say who holds which role).
-#################################################################
+
 
 data:ProductionManagerRole a intend:Role ; rdfs:label "Production Manager"@en .
 data:MaintenanceTechnicianRole a intend:Role ; rdfs:label "Maintenance Technician"@en .
@@ -84,10 +36,7 @@ data:amiraPermission a intend:Permission ;
     intend:action "manage"^^xsd:string ;
     intend:scope "maintenance-zone-1"^^xsd:string .
 
-#################################################################
-# Users and Machines (Figure 5, machine types reassigned per the
-# REVISION NOTE above — MA-01/MA-03 keep their original valid types)
-#################################################################
+
 
 data:pablo a intend:Person ;
     foaf:name "Pablo"^^xsd:string ;
@@ -132,8 +81,6 @@ data:amira fill:owns data:MA04 .
 
 #################################################################
 # Business resources + top-level Resource-layer aggregate
-# (illustrative individuals — the paper names the categories in Section
-# 7.1.1 but gives no concrete edge-server/cloud-instance data for FILL)
 #################################################################
 
 data:fillEdgeServer1 a intend:BusinessResource ; rdfs:label "FILL shop-floor edge server"@en .

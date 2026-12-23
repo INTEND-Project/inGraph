@@ -6,53 +6,6 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — SHACL rules and constraints for the FILL use case
-#
-#  Answers the Intent translation competency questions of Section 3 on
-#  the FILL knowledge graph (Table 2):
-#
-#    CQ1  R2        the containers an intent needs
-#    CQ3  R1a, R1b  whether an intent is feasible on its machine
-#    C1-C4          check every system intent against the catalogue
-#
-#  The rules are SHACL Advanced Features rules (sh:SPARQLRule): they need
-#  an engine that supports them (pyshacl: advanced=True). The constraints
-#  are plain SHACL-SPARQL (sh:sparql) and do not depend on the rules, so
-#  they also run in engines without rule support.
-#  scripts/validate.py runs both.
-#
-#  How the three elements of a request are found, without adding anything
-#  to the FILL extension or to the example data:
-#   - user:    who the intent is attributed to, or who the intent it
-#              derives from is attributed to (intend:wasDerivedFrom*);
-#   - machine: a machine owned by that user whose label (e.g. "MA-01")
-#              appears in the label of the intent's Target. This is the
-#              only place where the data record which machine is meant,
-#              and it is needed because a user can own several machines;
-#   - service: the fill:Service deployed by the intent or by one it
-#              derives from. An infeasible intent deploys nothing, so for
-#              the rules a service named in the label of the Target counts
-#              as well.
-#  A raw natural-language intent that names neither a machine nor a
-#  service (e.g. data:intent1) is not resolved yet: nothing is derived.
-#
-#  Gotcha worth keeping: pyshacl (tested: 0.40) rejects a SPARQL
-#  constraint as a federated query (SERVICE keyword, forbidden by SHACL)
-#  when any name ending in "service" is followed by a space. Hence, in the
-#  queries below, the variable ?offering for a service, the parentheses in
-#  (fill:offersService) and no space after fill:Service.
-#
-#  A "system intent" is an intent that deploys at least one
-#  fill:Container.
-#
-#  The derived properties are declared here and not in
-#  extensions/intend-fill-extension.ttl: they are results of the rules,
-#  not something a FILL knowledge graph has to assert.
-#
-#################################################################
-
 <https://w3id.org/intend/rules/fill> a owl:Ontology ;
     rdfs:label "INTEND Ontology - FILL rules and constraints"@en ;
     owl:imports <https://w3id.org/intend/extensions/fill> ;

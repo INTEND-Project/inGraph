@@ -5,20 +5,6 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-#################################################################
-#
-#  INTEND Ontology — Workflow module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.5 and
-#  Appendix B.
-#
-#  The internal sub-components described in Appendix B (dialogEngine,
-#  nlu, vectorStore, llmServices, knowledgeExtractor, systemIntentGenerator,
-#  and the Explainer's four pipeline stages) are modeled as plain owl:Class
-#  with no external alignment, because the paper does not claim any
-#  vocabulary alignment for them (only Chatbot/Adapter/Explainer/
-#  BusinessKnowledge are explicitly aligned with prov:SoftwareAgent).
-#
-#################################################################
 
 <https://w3id.org/intend/ontology/workflow> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Workflow module"@en ;
