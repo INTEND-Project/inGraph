@@ -22,7 +22,7 @@ ontology/
     intend-application.ttl         Application, Latency, Bandwidth, PacketLossRate
     intend-workflow.ttl            Workflow, Chatbot, Adapter, Explainer, BusinessKnowledge
   external/
-    tio-reference.ttl              local stub of the TM Forum TIO terms used here (see the note in the file)
+    tio-reference.ttl              local stub of the core element inspired by the TM Forum TIO terms used here (see the note in the file)
 extensions/
   intend-fill-extension.ttl        Machine, MachineType, Service, ProductComponent, Container (Figure 4)
   intend-telenor-extension.ttl     EdgeCluster, NetworkLink (Telenor Nordic edge network)
@@ -31,8 +31,8 @@ shapes/                            SHACL shapes, one file per module and per ext
 rules/
   intend-fill-rules.ttl            SHACL rules R1a, R1b, R2 and constraints C1-C4 on the FILL intents (Table 2)
 examples/
-  fill-catalog-data.ttl            real FILL catalogue: 5 machine types, 12 services, 13 product components, 42 containers
-  fill-instance-data.ttl           users, the machines they own, the workflow and 10 example intents
+  fill-catalog-data.ttl            FILL catalogue: 5 machine types, 12 services, 13 product components, 42 containers
+  fill-instance-data.ttl           users, the machines they own, the workflow
   telenor-network-data.ttl         40 edge clusters (Denmark, Finland, Sweden, Norway) and 780 measured network links
   gate-microservices-data.ttl      16 Kubernetes/Helm microservices, 18 Kafka topics, 219 configuration parameters (Sofia)
 queries/
@@ -124,51 +124,7 @@ GraphDB and so on.
 | 12 | Telenor | network links without a measured bandwidth or packet error rate |
 | 13, 14 | GATE | Kafka topics without a producer or a consumer; explicit `intend:dependsOn` compared with the dependencies implied by the topics |
 
-### Competency questions and where they are answered
 
-The numbers are those of Section 3. The FILL rows correspond to Table 2; the Telenor
-rows are additional.
-
-| Group | Competency question | Answered by | Data |
-|---|---|---|---|
-| Intents and the cloud continuum | 1. Performance requirements with cost-constrained edge and cloud resources | not covered by the example data | |
-| | 2. Adapting to changing network conditions | not covered by the example data | |
-| | 3. Deploying AI inference under time and energy constraints | not covered by the example data | |
-| Resource | Machines owned by a user and their type | query 05 | FILL |
-| | 1. Clusters with the most GPUs and CPUs | query 10 | Telenor |
-| | 2. Most energy-efficient cluster | not covered by the example data | |
-| | 3. Latency between two clusters | query 15 | Telenor |
-| | 4. Clusters with the required bandwidth (> 20 Tbit/s) | query 16 | Telenor |
-| | 5. Resources that use renewable energy | query 11 | Telenor |
-| Application | 1. Applications that can run on a resource | query 17 (Listing 1(b)), query 01 | FILL |
-| | 2. Deployments that satisfy a latency constraint | not covered by the example data | |
-| | 3. Dependencies between applications | queries 02 and 09 | FILL |
-| | 4. Energy consumption of deployment strategies | not covered by the example data | |
-| Intent translation | 1. From an intent to deployment decisions | query 18 (Listing 1(c)), query 03, rule R2 | FILL |
-| | 2. Trade-offs between performance, cost and sustainability | not covered by the example data | |
-| | 3. Feasibility of an intent | query 04, rules R1a and R1b | FILL |
-| Intent lifecycle | Owner, handler and derivation of each intent; reports; components of the Workflow | queries 06, 07 and 08; `shapes/` | FILL |
-
-## SHACL rules and constraints (`rules/`)
-
-`rules/intend-fill-rules.ttl` contains the rules and constraints listed in Table 2:
-
-| Name | Type | What it does |
-|---|---|---|
-| R1a | rule | the intent is feasible: the service is offered for the type of the machine (`rule:feasibleOn`) |
-| R1b | rule | the intent is not feasible: the service is not offered for that type (`rule:infeasibleOn`) |
-| R2 | rule | the containers the intent needs on its machine (`rule:needsContainer`) |
-| C1 | constraint | a system intent refers to a service and to a machine owned by the user it comes from |
-| C2 | constraint | the service is offered for the type of the machine |
-| C3 | constraint | no deployed container is superfluous or unavailable for the type of the machine |
-| C4 | constraint | no needed container is missing |
-
-A *system intent* is an intent that deploys (`intend:deploys`) at least one container.
-
-The rules use SHACL Advanced Features (`pyshacl` with `advanced=True`). The
-constraints are standard SHACL-SPARQL and do not depend on the rules, so they also
-work when `jsonld/rules/intend-fill-rules.jsonld` is loaded into inGraph together with
-the shapes.
 
 ## Evaluation results (`evaluation/`)
 
@@ -178,79 +134,6 @@ category, the expected and the predicted containers, and precision and recall
 (Section 7.4). The [evaluation README](evaluation/README.md) describes the columns and
 summarises the results by category.
 
-## Modelling decisions
-
-Every choice that is not obvious is explained **in the file itself**, in a comment
-next to the axiom or in the header. The main ones are:
-
-**Core ontology**
-
-- **`ontology/external/tio-reference.ttl`**: why TIO is a local stub and not an
-  `owl:imports` of the TM Forum files, which require a membership, and how to replace
-  it if you have the official files.
-- **`ontology/modules/intend-resource.ttl`** and **`intend-application.ttl`**: the
-  relation between applications and resources is described from both sides in Sections
-  5.1.3 and 5.1.4. It is encoded as a pair of inverse properties, `intend:executesOn`
-  and `intend:hosts` (Section 6.2).
-- **`ontology/modules/intend-intent.ttl`**: why `intend:hasTarget` and
-  `intend:hasCondition` have no `rdfs:domain`. They can be attached to an intent or to
-  one of its expectations (Figure 3). The cardinalities are in
-  `shapes/intend-shapes-intent.ttl`.
-- **`shapes/intend-shapes-resource.ttl`**: why the cardinality of `intend:consistsIn`
-  in Figure 2 (one or more business resources, zero or more customer resources) is not
-  checked on every `Resource`, but only on the top-level resource pool of a
-  deployment. `data:FillContinuum` in `examples/fill-instance-data.ttl` is an example.
-
-**FILL**
-
-- **`extensions/intend-fill-extension.ttl`**: why `fill:MachineType` is distinct from
-  `fill:Machine`. The first is a catalogue entry, with its own services and
-  containers; the second is a unit owned by a customer, such as MA-01.
-  `fill:hasAvailableContainer` is asserted and not derived from the other properties,
-  because the source lists containers that the chain service, product component,
-  container does not reach.
-- **`rules/intend-fill-rules.ttl`**: how the user, the machine and the service of an
-  intent are found without adding anything to the extension or to the example data.
-  The machine is recognised by its label (e.g. "MA-01") in the text of the Target,
-  which is the only place where the data record it.
-- **`examples/fill-catalog-data.ttl`**: the catalogue comes from a real FILL knowledge
-  graph. The header lists the anomalies of the source and how they were handled,
-  without inventing the missing data.
-- **`examples/fill-instance-data.ttl`**: which data come from the paper (users and
-  machines, Figure 5) and which are illustrative: the roles and permissions of Pablo,
-  Mary and Amira, and the types of MA-02 and MA-04, because the catalogue has no
-  Machine6 and Machine7. The containers of the example intents are computed from the
-  real catalogue.
-
-**Telenor**
-
-- **`extensions/intend-telenor-extension.ttl`**, classes: `telenor:EdgeCluster` is a
-  subclass of both `intend:EdgeDevice` (its position in the continuum) and
-  `intend:BusinessResource` (who provides it). `telenor:NetworkLink` is not an
-  `intend:Resource`: a link does not host other entities, as a `sosa:Platform` does,
-  and `intend:consistsIn` expresses composition, not network adjacency.
-- **`extensions/intend-telenor-extension.ttl`**, datatype properties:
-  `telenor:latencyMs`, `telenor:bandwidthTbps` and the others are independent
-  properties. `intend:hasLatency` and `intend:requiresBandwidth` have
-  `intend:Application` as their domain, so reusing them would imply that every network
-  link is an application.
-- **`examples/telenor-network-data.ttl`**: in the source, 40 links have no measured
-  bandwidth and 34 have no packet error rate. The missing values are left out, not
-  replaced with zero. Query 12 lists these links.
-
-**GATE**
-
-- **`extensions/intend-gate-extension.ttl`**: `gate:Microservice` uses
-  `intend:dependsOn` directly, because its domain and range already fit.
-  `gate:KafkaTopic` is a class, while topics are plain strings in the source, so that
-  producers and consumers can be queried (queries 13 and 14).
-- **`examples/gate-microservices-data.ttl`**: some parameters have several
-  descriptions (up to 6), because the source merges those of parameters with the same
-  name; all of them are kept. Two pairs of topic names differ only slightly
-  (`object_in_zone_detection` and `object_in_zone_detections`, `traffic_jam_detector`
-  and `traffic_jam_detections`) and are kept as distinct topics. The second pair
-  explains the only case in which the explicit dependencies and those implied by the
-  topics disagree (query 14).
 
 ## Extending the ontology
 
@@ -277,28 +160,3 @@ None of them changes the files in `ontology/modules/`. To add your own domain:
    and `queries/` by itself.
 6. Run `python scripts/validate.py` to check that everything still parses and
    conforms.
-
-## Known limitations
-
-- **TIO**: the `tio-ref:` namespace in `ontology/external/tio-reference.ttl` is a
-  best-effort local reconstruction, not the official TM Forum TIO v3.6.0, which cannot
-  be freely redistributed.
-- **Performance values**: `intend:Throughput`, `intend:Latency`, `intend:Bandwidth`
-  and the other performance classes are defined in the ontology but not used in the
-  FILL example, because the validation in Section 7 is about selecting services and
-  containers.
-- **FILL catalogue**: as in the source, Container30 has no parent product component,
-  and the services Data Xplorer and Thermo Stability require no component. The
-  queries therefore never return Container30, while the evaluation expects it for Prod
-  Data and Program History (see the [evaluation README](evaluation/README.md)).
-- **FILL users**: the catalogue is real, but the knowledge graph provided by FILL does
-  not include customers. Pablo, Mary, Amira and their machines are an illustrative
-  example based on Figure 5.
-- **Telenor**: the data describe the infrastructure only, without users, intents or
-  deployed applications. The source gives no currency or unit for
-  `telenor:costOfCompute`, so use it only to compare clusters with each other.
-- **GATE**: the data describe the microservices only, without users or intents.
-  `gate:chartRepository` is present for 8 of the 16 microservices, the same ones that
-  another microservice depends on. The Kubernetes CPU and memory requests and limits
-  are the same for all 16. `gate:dataType` contains the Python type annotation of the
-  source (e.g. `"Union[int, NoneType]"`), not an XSD datatype.
