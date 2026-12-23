@@ -8,8 +8,8 @@ variables, or a config.py next to this file (copy config.example.py; config.py
 is gitignored). Without them the script refuses to send anything.
 
 Usage:
-    python InGraphInChatComunication.py KG/gateKG_fixed.jsonld --dry-run   # show what would be sent
-    python InGraphInChatComunication.py KG/gateKG_fixed.jsonld             # send it
+    python InGraphInChatComunication.py KG/fillKG.jsonld --dry-run   # show what would be sent
+    python InGraphInChatComunication.py KG/fillKG.jsonld             # send it
 """
 
 import argparse

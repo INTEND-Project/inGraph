@@ -1,6 +1,5 @@
 {
   "@context": {
-    "data": "https://w3id.org/intend/examples/telenor-data#",
     "intend": "https://w3id.org/intend/ontology#",
     "sh": "http://www.w3.org/ns/shacl#",
     "telenor": "https://w3id.org/intend/extensions/telenor#",
@@ -72,7 +71,7 @@
         "@id": "xsd:decimal"
       },
       "sh:maxCount": 1,
-      "sh:message": "Absent (not zero) for links where the source has no measured bandwidth ('nan Tbit/s') — see examples/telenor-network-data.ttl header.",
+      "sh:message": "Absent (not zero) for links where the source has no measured bandwidth ('nan Tbit/s').",
       "sh:minCount": 0,
       "sh:minInclusive": 0,
       "sh:path": {
@@ -85,21 +84,11 @@
         "@id": "xsd:double"
       },
       "sh:maxCount": 1,
-      "sh:message": "Absent (not zero) for links where the source has no measured packet error rate ('nan packets/s') — see examples/telenor-network-data.ttl header.",
+      "sh:message": "Absent (not zero) for links where the source has no measured packet error rate ('nan packets/s').",
       "sh:minCount": 0,
       "sh:minInclusive": 0,
       "sh:path": {
         "@id": "telenor:packetErrorRatePerSecond"
-      }
-    },
-    {
-      "@id": "_:n6fd370b2c31942f09471915d8c91d859b27",
-      "@type": "sh:NodeShape",
-      "sh:node": {
-        "@id": "intend:ResourcePoolAggregateShape"
-      },
-      "sh:targetNode": {
-        "@id": "data:TelenorNordicContinuum"
       }
     },
     {

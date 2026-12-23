@@ -49,8 +49,8 @@ def upload_jsonld_file(file_path, repository="second-graph", server_url="http://
 
 if __name__ == "__main__":
     # Configuration
-    file_to_upload = "KG/gateKG_fixed.jsonld"  # Upload the fixed GATE knowledge graph
-    target_repository = "GATE1"
+    file_to_upload = "KG/fillKG.jsonld"  # Upload the FILL knowledge graph
+    target_repository = "FILL"
     
     # Upload the file
     success = upload_jsonld_file(file_to_upload, target_repository)

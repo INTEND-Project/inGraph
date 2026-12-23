@@ -48,8 +48,6 @@ TTL_FILES = [
     "rules/intend-fill-rules.ttl",
     "examples/fill-catalog-data.ttl",
     "examples/fill-instance-data.ttl",
-    "examples/telenor-network-data.ttl",
-    "examples/gate-microservices-data.ttl",
     "everything.ttl",
 ]
 

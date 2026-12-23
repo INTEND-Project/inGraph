@@ -10,6 +10,11 @@ All terminal commands assume the shell is in `gui/inGraph/` (this folder). The p
 the ontology (`../../INTEND-ontology/...`) assume `INTEND-ontology/` is a sibling folder
 of `gui/`, i.e. `INTEND/INTEND-ontology/` while this app lives at `INTEND/gui/inGraph/`.
 
+> **Note:** the Telenor KG used in this walkthrough (`telenor-network-data.jsonld`) is not
+> distributed with this repository. To follow the steps, use
+> `INTEND-ontology/jsonld/examples/fill-merged-data.jsonld` instead: the queries of step 8
+> and the numbers reported below refer to the Telenor data and will be different.
+
 ## Quick answer: ontology first, or KG first?
 
 **Ontology first, then the KG.** `/upload` only attaches a SHACL report automatically if
@@ -111,14 +116,14 @@ Expected response (really observed):
 {
   "message": "Ontology loaded successfully (replaced any previously loaded ontology)",
   "ontology_triples": 863,
-  "shapes_triples": 756,
+  "shapes_triples": 755,
   "status": "success"
 }
 ```
 
 In the interface, the status line at the top of the **Ontology & Validation** panel
 switches from "No ontology loaded" to something like *"Ontology loaded: 10 ontology
-file(s), 8 shapes file(s) — 863 ontology triples, 756 shapes triples"*.
+file(s), 8 shapes file(s) — 863 ontology triples, 755 shapes triples"*.
 
 **Say this:** "We're loading the whole ontology — the five core modules plus all three
 domain extensions (FILL, Telenor, GATE) — in one go. `/ontology/load` always
