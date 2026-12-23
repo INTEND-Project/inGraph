@@ -5,7 +5,7 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "tio": "https://w3id.org/intend/external/tio#",
+    "tio-ref": "https://w3id.org/intend/external/tio-ref#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
@@ -21,7 +21,7 @@
         "@value": "has target report"
       },
       "rdfs:range": {
-        "@id": "tio:TargetReport"
+        "@id": "tio-ref:TargetReport"
       }
     },
     {
@@ -33,7 +33,7 @@
         "@value": "has target"
       },
       "rdfs:range": {
-        "@id": "tio:Target"
+        "@id": "tio-ref:Target"
       }
     },
     {
@@ -48,7 +48,7 @@
         "@value": "Intent Manager"
       },
       "rdfs:subClassOf": {
-        "@id": "tio:IntentManager"
+        "@id": "tio-ref:IntentManager"
       }
     },
     {
@@ -96,7 +96,7 @@
         "@value": "has expectation"
       },
       "rdfs:range": {
-        "@id": "tio:Expectation"
+        "@id": "tio-ref:Expectation"
       }
     },
     {
@@ -108,7 +108,7 @@
         "@value": "has condition"
       },
       "rdfs:range": {
-        "@id": "tio:Condition"
+        "@id": "tio-ref:Condition"
       }
     },
     {
@@ -134,7 +134,7 @@
       "@type": "owl:Ontology",
       "owl:imports": [
         {
-          "@id": "https://w3id.org/intend/external/tio"
+          "@id": "https://w3id.org/intend/external/tio-ref"
         },
         {
           "@id": "prov:"
@@ -185,7 +185,7 @@
         "@value": "has expectation report"
       },
       "rdfs:range": {
-        "@id": "tio:ExpectationReport"
+        "@id": "tio-ref:ExpectationReport"
       }
     },
     {
@@ -241,7 +241,7 @@
         "@value": "has condition report"
       },
       "rdfs:range": {
-        "@id": "tio:ConditionReport"
+        "@id": "tio-ref:ConditionReport"
       }
     },
     {
@@ -249,14 +249,14 @@
       "@type": "owl:Class",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The foundational expression mechanism through which goals and requirements\nare articulated in the INTEND ontology. Intent is modeled as a specialization and\ncontextual extension of tio:Intent (TM Forum TIO), preserving the Expectation/Target/\nCondition decomposition while adding explicit links to Resources, Applications and\nWorkflow components (Section 5.1.1)."
+        "@value": "The foundational expression mechanism through which goals and requirements\nare articulated in the INTEND ontology. Intent is modeled as a specialization and\ncontextual extension of the TIO class Intent (TM Forum), preserving the Expectation/Target/\nCondition decomposition while adding explicit links to Resources, Applications and\nWorkflow components (Section 5.1.1)."
       },
       "rdfs:label": {
         "@language": "en",
         "@value": "Intent"
       },
       "rdfs:subClassOf": {
-        "@id": "tio:Intent"
+        "@id": "tio-ref:Intent"
       }
     }
   ]

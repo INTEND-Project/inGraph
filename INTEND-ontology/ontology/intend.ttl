@@ -1,5 +1,5 @@
 @prefix intend:  <https://w3id.org/intend/ontology#> .
-@prefix tio:     <https://w3id.org/intend/external/tio#> .
+@prefix tio-ref: <https://w3id.org/intend/external/tio-ref#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix org:     <http://www.w3.org/ns/org#> .

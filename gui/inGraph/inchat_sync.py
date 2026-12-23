@@ -194,7 +194,7 @@ def prepare_elements(data: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, An
     where payload is exactly what is POSTed to the import endpoint.
 
     Blank nodes that a serializer put at the top level (e.g. the Turtle
-    `[ a tio:Expectation ; ... ]` of the FILL intents) are embedded into the
+    `[ a tio-ref:Expectation ; ... ]` of the FILL intents) are embedded into the
     node that references them: blank node labels only mean something inside
     one document, so a reference to one could not survive being sent in a
     separate request. A blank node referenced by several nodes is copied into

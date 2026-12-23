@@ -2,7 +2,7 @@
 @prefix fill:   <https://w3id.org/intend/extensions/fill#> .
 @prefix cat:    <https://w3id.org/intend/examples/fill-catalog#> .
 @prefix data:   <https://w3id.org/intend/examples/fill-data#> .
-@prefix tio:    <https://w3id.org/intend/external/tio#> .
+@prefix tio-ref: <https://w3id.org/intend/external/tio-ref#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
@@ -206,8 +206,8 @@ data:explainer a intend:Explainer ;
 #################################################################
 
 # Tier 1 — raw natural-language intent (owner: Pablo, handler: Chatbot)
-data:intent1_target a tio:Target ; rdfs:label "I want to analyze possible leakages"@en .
-data:intent1_expectation a tio:Expectation ; rdfs:label "Understand and clarify the user's request"@en ;
+data:intent1_target a tio-ref:Target ; rdfs:label "I want to analyze possible leakages"@en .
+data:intent1_expectation a tio-ref:Expectation ; rdfs:label "Understand and clarify the user's request"@en ;
     intend:hasTarget data:intent1_target .
 data:intent1 a intend:Intent ;
     rdfs:label "Intent 1 (tier 1, raw NL)"@en ;
@@ -218,9 +218,9 @@ data:intent1 a intend:Intent ;
 data:pablo intend:generates data:intent1 .
 
 # Tier 2 — chatbot-clarified intent (owner: Chatbot, handler: Adapter)
-data:intent2_target a tio:Target ; rdfs:label "run service PROD DATA on machine MA-01"@en .
-data:intent2_condition a tio:Condition ; rdfs:label "must be compatible with MA-01 (Machine2)"@en .
-data:intent2_expectation a tio:Expectation ; rdfs:label "satisfy all conditions"@en ;
+data:intent2_target a tio-ref:Target ; rdfs:label "run service PROD DATA on machine MA-01"@en .
+data:intent2_condition a tio-ref:Condition ; rdfs:label "must be compatible with MA-01 (Machine2)"@en .
+data:intent2_expectation a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ;
     intend:hasTarget data:intent2_target ;
     intend:hasCondition data:intent2_condition .
 data:intent2 a intend:Intent ;
@@ -235,9 +235,9 @@ data:intent2 a intend:Intent ;
 data:chatbot intend:generates data:intent2 .
 
 # Tier 3 — adapter-resolved, machine-actionable system intent
-data:intent3_target a tio:Target ; rdfs:label "run containers Container1,2,3,4,5,11,12,17,19,29 on machine MA-01"@en .
-data:intent3_condition a tio:Condition ; rdfs:label "must be compatible with MA-01 (Machine2)"@en .
-data:intent3_expectation a tio:Expectation ; rdfs:label "satisfy all conditions"@en ;
+data:intent3_target a tio-ref:Target ; rdfs:label "run containers Container1,2,3,4,5,11,12,17,19,29 on machine MA-01"@en .
+data:intent3_condition a tio-ref:Condition ; rdfs:label "must be compatible with MA-01 (Machine2)"@en .
+data:intent3_expectation a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ;
     intend:hasTarget data:intent3_target ;
     intend:hasCondition data:intent3_condition .
 data:intent3 a intend:Intent ;
@@ -259,9 +259,9 @@ cat:Container19 fill:runsOn data:MA01 . cat:Container29 fill:runsOn data:MA01 .
 
 data:intent1Report a intend:IntentReport ;
     prov:wasGeneratedBy data:explainer ;
-    intend:hasExpectationReport [ a tio:ExpectationReport ; rdfs:label "all conditions satisfied"@en ] ;
-    intend:hasConditionReport [ a tio:ConditionReport ; rdfs:label "MA-01 (Machine2) compatibility check passed"@en ] ;
-    intend:hasTargetReport [ a tio:TargetReport ; rdfs:label "10/10 containers deployed on MA-01 (verified against the real FILL catalog)"@en ] .
+    intend:hasExpectationReport [ a tio-ref:ExpectationReport ; rdfs:label "all conditions satisfied"@en ] ;
+    intend:hasConditionReport [ a tio-ref:ConditionReport ; rdfs:label "MA-01 (Machine2) compatibility check passed"@en ] ;
+    intend:hasTargetReport [ a tio-ref:TargetReport ; rdfs:label "10/10 containers deployed on MA-01 (verified against the real FILL catalog)"@en ] .
 data:explainer intend:sendsReport data:pablo .
 
 #################################################################
@@ -275,8 +275,8 @@ data:explainer intend:sendsReport data:pablo .
 # Pablo/MA-01 (Machine2): deploy Machine State -> 1 container
 data:intent4 a intend:Intent ;
     rdfs:label "I want to deploy service MACHINE STATE."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container23 on machine MA-01"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container23 on machine MA-01"@en ] ;
     intend:wasAttributedTo data:pablo ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service2, cat:Container23 .
@@ -289,8 +289,8 @@ cat:Container23 fill:runsOn data:MA01 .
 # longer an infeasible case, see Intent 6 for the new infeasible one)
 data:intent5 a intend:Intent ;
     rdfs:label "I want to optimize the G-Code."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container31,32,33,34,39 on machine MA-01"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container31,32,33,34,39 on machine MA-01"@en ] ;
     intend:wasAttributedTo data:pablo ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service8, cat:Container31, cat:Container32, cat:Container33, cat:Container34, cat:Container39 .
@@ -302,8 +302,8 @@ cat:Container39 fill:runsOn data:MA01 .
 # Mary/MA-02 (Machine3): leakage -> Energy Tracker, 8 containers
 data:intent6 a intend:Intent ;
     rdfs:label "I fear I have some leakage in my machine MA-02 and want to analyse the process."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container1,2,3,4,5,23,25,27 on machine MA-02"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container1,2,3,4,5,23,25,27 on machine MA-02"@en ] ;
     intend:wasAttributedTo data:mary ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service3, cat:Container1, cat:Container2, cat:Container3, cat:Container4, cat:Container5,
@@ -320,8 +320,8 @@ cat:Container25 fill:runsOn data:MA02 . cat:Container27 fill:runsOn data:MA02 .
 # compatible containers exist for it in the abstract.
 data:intent7 a intend:Intent ;
     rdfs:label "Tools should be replaced based on their condition for MA-02."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "Tool Performance requested for MA-02, but Machine3 does not offer this service"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "Tool Performance requested for MA-02, but Machine3 does not offer this service"@en ] ;
     intend:wasAttributedTo data:mary ;
     intend:isSentTo data:adapter ;
     rdfs:comment "No intend:deploys asserted on purpose: cat:Machine3.fill:offersService does not include cat:Service10 (verified against examples/fill-catalog-data.ttl) — an authorization-level infeasibility, distinct from Intent 9's capability-level infeasibility below." .
@@ -331,8 +331,8 @@ data:mary intend:generates data:intent7 .
 # same service as the infeasible Intent 7 above, different machine)
 data:intent8 a intend:Intent ;
     rdfs:label "Tools should be replaced based on their condition for MA-03."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container11,12,17,21 on machine MA-03"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container11,12,17,21 on machine MA-03"@en ] ;
     intend:wasAttributedTo data:mary ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service10, cat:Container11, cat:Container12, cat:Container17, cat:Container21 .
@@ -343,8 +343,8 @@ cat:Container17 fill:runsOn data:MA03 . cat:Container21 fill:runsOn data:MA03 .
 # Mary/MA-03 (Machine1): G-Code -> 5 containers
 data:intent9 a intend:Intent ;
     rdfs:label "I want to optimize the G-Code on my machine MA-03."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container31,32,33,34,39 on machine MA-03"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container31,32,33,34,39 on machine MA-03"@en ] ;
     intend:wasAttributedTo data:mary ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service8, cat:Container31, cat:Container32, cat:Container33, cat:Container34, cat:Container39 .
@@ -356,8 +356,8 @@ cat:Container39 fill:runsOn data:MA03 .
 # Amira/MA-04 (Machine5): alarms -> Alarm Analyzer, 1 container
 data:intent10 a intend:Intent ;
     rdfs:label "There are a lot of alarms on my machine, I want to analyze them."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container29 on machine MA-04"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container29 on machine MA-04"@en ] ;
     intend:wasAttributedTo data:amira ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service5, cat:Container29 .
@@ -368,8 +368,8 @@ cat:Container29 fill:runsOn data:MA04 .
 # Service9 nor has any container that would be compatible with it anyway)
 data:intent11 a intend:Intent ;
     rdfs:label "I want to detect the optimal temperature range for production."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "Thermo Stability requested for MA-04, but Machine5 does not offer this service"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "Thermo Stability requested for MA-04, but Machine5 does not offer this service"@en ] ;
     intend:wasAttributedTo data:amira ;
     intend:isSentTo data:adapter ;
     rdfs:comment "No intend:deploys asserted: cat:Machine5.fill:offersService does not include cat:Service9, AND Service9 has no fill:requires target in the real catalog at all (Component9 is targeted by no Service, and Service9 targets no Component) — infeasible for two independent reasons." .
@@ -378,8 +378,8 @@ data:amira intend:generates data:intent11 .
 # Amira/MA-04 (Machine5): logbook -> 2 containers
 data:intent12 a intend:Intent ;
     rdfs:label "I want to keep track of component changes and machine crashes."@en ;
-    intend:hasExpectation [ a tio:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
-    intend:hasTarget [ a tio:Target ; rdfs:label "run containers Container23,24 on machine MA-04"@en ] ;
+    intend:hasExpectation [ a tio-ref:Expectation ; rdfs:label "satisfy all conditions"@en ] ;
+    intend:hasTarget [ a tio-ref:Target ; rdfs:label "run containers Container23,24 on machine MA-04"@en ] ;
     intend:wasAttributedTo data:amira ;
     intend:isSentTo data:adapter ;
     intend:deploys cat:Service11, cat:Container23, cat:Container24 .

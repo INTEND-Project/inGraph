@@ -280,7 +280,7 @@ None of them changes the files in `ontology/modules/`. To add your own domain:
 
 ## Known limitations
 
-- **TIO**: the `tio:` namespace in `ontology/external/tio-reference.ttl` is a
+- **TIO**: the `tio-ref:` namespace in `ontology/external/tio-reference.ttl` is a
   best-effort local reconstruction, not the official TM Forum TIO v3.6.0, which cannot
   be freely redistributed.
 - **Performance values**: `intend:Throughput`, `intend:Latency`, `intend:Bandwidth`

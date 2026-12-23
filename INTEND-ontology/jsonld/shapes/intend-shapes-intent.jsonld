@@ -2,7 +2,7 @@
   "@context": {
     "intend": "https://w3id.org/intend/ontology#",
     "sh": "http://www.w3.org/ns/shacl#",
-    "tio": "https://w3id.org/intend/external/tio#",
+    "tio-ref": "https://w3id.org/intend/external/tio-ref#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
@@ -39,7 +39,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b1",
       "sh:class": {
-        "@id": "tio:Expectation"
+        "@id": "tio-ref:Expectation"
       },
       "sh:message": "An Intent must express at least one Expectation.",
       "sh:minCount": 1,
@@ -50,7 +50,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b2",
       "sh:class": {
-        "@id": "tio:Target"
+        "@id": "tio-ref:Target"
       },
       "sh:message": "An Intent must have at least one Target (canonical Intent -> Target reading, Section 5.1.1 prose).",
       "sh:minCount": 1,
@@ -61,7 +61,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b3",
       "sh:class": {
-        "@id": "tio:Condition"
+        "@id": "tio-ref:Condition"
       },
       "sh:message": "Conditions are optional constraints on an Intent.",
       "sh:minCount": 0,
@@ -125,13 +125,13 @@
         }
       ],
       "sh:targetClass": {
-        "@id": "tio:Expectation"
+        "@id": "tio-ref:Expectation"
       }
     },
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b12",
       "sh:class": {
-        "@id": "tio:Target"
+        "@id": "tio-ref:Target"
       },
       "sh:minCount": 0,
       "sh:path": {
@@ -141,7 +141,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b13",
       "sh:class": {
-        "@id": "tio:Condition"
+        "@id": "tio-ref:Condition"
       },
       "sh:minCount": 0,
       "sh:path": {
@@ -189,7 +189,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b9",
       "sh:class": {
-        "@id": "tio:ExpectationReport"
+        "@id": "tio-ref:ExpectationReport"
       },
       "sh:message": "An IntentReport must trace the fulfillment of at least one Expectation.",
       "sh:minCount": 1,
@@ -200,7 +200,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b10",
       "sh:class": {
-        "@id": "tio:ConditionReport"
+        "@id": "tio-ref:ConditionReport"
       },
       "sh:minCount": 0,
       "sh:path": {
@@ -210,7 +210,7 @@
     {
       "@id": "_:n64d0094399a1459da7d17f9cc54976e7b11",
       "sh:class": {
-        "@id": "tio:TargetReport"
+        "@id": "tio-ref:TargetReport"
       },
       "sh:message": "An IntentReport must trace the resolution of at least one Target.",
       "sh:minCount": 1,

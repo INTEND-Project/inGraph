@@ -1,5 +1,5 @@
 @prefix intend:  <https://w3id.org/intend/ontology#> .
-@prefix tio:     <https://w3id.org/intend/external/tio#> .
+@prefix tio-ref: <https://w3id.org/intend/external/tio-ref#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -23,7 +23,7 @@
 
 <https://w3id.org/intend/ontology/intent> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Intent module"@en ;
-    owl:imports <https://w3id.org/intend/external/tio> ,
+    owl:imports <https://w3id.org/intend/external/tio-ref> ,
                 <http://www.w3.org/ns/prov#> ;
     owl:versionInfo "1.0.0" .
 
@@ -32,16 +32,16 @@
 #################################################################
 
 intend:Intent a owl:Class ;
-    rdfs:subClassOf tio:Intent ;
+    rdfs:subClassOf tio-ref:Intent ;
     rdfs:label "Intent"@en ;
     rdfs:comment """The foundational expression mechanism through which goals and requirements
 are articulated in the INTEND ontology. Intent is modeled as a specialization and
-contextual extension of tio:Intent (TM Forum TIO), preserving the Expectation/Target/
+contextual extension of the TIO class Intent (TM Forum), preserving the Expectation/Target/
 Condition decomposition while adding explicit links to Resources, Applications and
 Workflow components (Section 5.1.1)."""@en .
 
 intend:IntentManager a owl:Class ;
-    rdfs:subClassOf tio:IntentManager ;
+    rdfs:subClassOf tio-ref:IntentManager ;
     rdfs:label "Intent Manager"@en ;
     rdfs:comment """An entity that creates or modifies an Intent. Every intent manager acts either
 as owner (it `intend:generates` the Intent) or as handler (the Intent `intend:isSentTo`
@@ -71,12 +71,12 @@ exposed functions (dataUpload, sparqlQuerying, automaticInsightGeneration)."""@e
 
 intend:hasExpectation a owl:ObjectProperty ;
     rdfs:domain intend:Intent ;
-    rdfs:range tio:Expectation ;
+    rdfs:range tio-ref:Expectation ;
     rdfs:label "has expectation"@en ;
     rdfs:comment "The desired outcomes or states that should be achieved by the intent (e.g. \"data must be processed with high accuracy\")." .
 
 intend:hasTarget a owl:ObjectProperty ;
-    rdfs:range tio:Target ;
+    rdfs:range tio-ref:Target ;
     rdfs:label "has target"@en ;
     rdfs:comment """The subjects of the intent, ranging from specific data objects to computational
 processes or infrastructure components. Canonically used as Intent -> Target; no
@@ -87,7 +87,7 @@ not here, precisely to keep this choice a validation-time policy rather than a
 hardwired OWL commitment.""" .
 
 intend:hasCondition a owl:ObjectProperty ;
-    rdfs:range tio:Condition ;
+    rdfs:range tio-ref:Condition ;
     rdfs:label "has condition"@en ;
     rdfs:comment """The constraints within which the intent must be fulfilled (temporal limits,
 resource boundaries, contextual requirements). Same modeling note as hasTarget above:
@@ -101,19 +101,19 @@ intend:hasIntentReport a owl:ObjectProperty ;
 
 intend:hasExpectationReport a owl:ObjectProperty ;
     rdfs:domain intend:IntentReport ;
-    rdfs:range tio:ExpectationReport ;
+    rdfs:range tio-ref:ExpectationReport ;
     rdfs:label "has expectation report"@en ;
     rdfs:comment "Traces the fulfillment of each expectation." .
 
 intend:hasConditionReport a owl:ObjectProperty ;
     rdfs:domain intend:IntentReport ;
-    rdfs:range tio:ConditionReport ;
+    rdfs:range tio-ref:ConditionReport ;
     rdfs:label "has condition report"@en ;
     rdfs:comment "Traces the satisfaction of each condition." .
 
 intend:hasTargetReport a owl:ObjectProperty ;
     rdfs:domain intend:IntentReport ;
-    rdfs:range tio:TargetReport ;
+    rdfs:range tio-ref:TargetReport ;
     rdfs:label "has target report"@en ;
     rdfs:comment "Traces the resolution of each target." .
 

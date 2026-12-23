@@ -8,7 +8,7 @@
     "owl": "http://www.w3.org/2002/07/owl#",
     "prov": "http://www.w3.org/ns/prov#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "tio": "https://w3id.org/intend/external/tio#",
+    "tio-ref": "https://w3id.org/intend/external/tio-ref#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
@@ -53,7 +53,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b4",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -61,7 +61,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b5",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container23 on machine MA-01"
@@ -90,7 +90,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b10",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -98,7 +98,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b11",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "Tool Performance requested for MA-02, but Machine3 does not offer this service"
@@ -175,7 +175,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b6",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -183,7 +183,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b7",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container31,32,33,34,39 on machine MA-01"
@@ -293,7 +293,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b18",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -301,7 +301,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b19",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "Thermo Stability requested for MA-04, but Machine5 does not offer this service"
@@ -384,7 +384,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b14",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -392,7 +392,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b15",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container31,32,33,34,39 on machine MA-03"
@@ -476,7 +476,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b8",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -484,7 +484,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b9",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container1,2,3,4,5,23,25,27 on machine MA-02"
@@ -492,7 +492,7 @@
     },
     {
       "@id": "data:intent2_target",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run service PROD DATA on machine MA-01"
@@ -500,7 +500,7 @@
     },
     {
       "@id": "data:intent3_condition",
-      "@type": "tio:Condition",
+      "@type": "tio-ref:Condition",
       "rdfs:label": {
         "@language": "en",
         "@value": "must be compatible with MA-01 (Machine2)"
@@ -508,7 +508,7 @@
     },
     {
       "@id": "data:intent1_target",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "I want to analyze possible leakages"
@@ -600,7 +600,7 @@
     },
     {
       "@id": "data:intent1_expectation",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "intend:hasTarget": {
         "@id": "data:intent1_target"
       },
@@ -704,7 +704,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b20",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -712,7 +712,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b21",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container23,24 on machine MA-04"
@@ -827,7 +827,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b1",
-      "@type": "tio:ExpectationReport",
+      "@type": "tio-ref:ExpectationReport",
       "rdfs:label": {
         "@language": "en",
         "@value": "all conditions satisfied"
@@ -835,7 +835,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b2",
-      "@type": "tio:ConditionReport",
+      "@type": "tio-ref:ConditionReport",
       "rdfs:label": {
         "@language": "en",
         "@value": "MA-01 (Machine2) compatibility check passed"
@@ -843,7 +843,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b3",
-      "@type": "tio:TargetReport",
+      "@type": "tio-ref:TargetReport",
       "rdfs:label": {
         "@language": "en",
         "@value": "10/10 containers deployed on MA-01 (verified against the real FILL catalog)"
@@ -925,7 +925,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b12",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -933,7 +933,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b13",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container11,12,17,21 on machine MA-03"
@@ -1003,7 +1003,7 @@
     },
     {
       "@id": "data:intent3_expectation",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "intend:hasCondition": {
         "@id": "data:intent3_condition"
       },
@@ -1017,7 +1017,7 @@
     },
     {
       "@id": "data:intent3_target",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container1,2,3,4,5,11,12,17,19,29 on machine MA-01"
@@ -1053,7 +1053,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b16",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "rdfs:label": {
         "@language": "en",
         "@value": "satisfy all conditions"
@@ -1061,7 +1061,7 @@
     },
     {
       "@id": "_:n0555be84fb1243a8913ac5fcf1cbcd48b17",
-      "@type": "tio:Target",
+      "@type": "tio-ref:Target",
       "rdfs:label": {
         "@language": "en",
         "@value": "run containers Container29 on machine MA-04"
@@ -1116,7 +1116,7 @@
     },
     {
       "@id": "data:intent2_condition",
-      "@type": "tio:Condition",
+      "@type": "tio-ref:Condition",
       "rdfs:label": {
         "@language": "en",
         "@value": "must be compatible with MA-01 (Machine2)"
@@ -1170,7 +1170,7 @@
     },
     {
       "@id": "data:intent2_expectation",
-      "@type": "tio:Expectation",
+      "@type": "tio-ref:Expectation",
       "intend:hasCondition": {
         "@id": "data:intent2_condition"
       },
