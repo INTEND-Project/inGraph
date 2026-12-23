@@ -9,19 +9,37 @@ Section 7.4.
 
 | Column | Content |
 |---|---|
-| `id` | number of the intent, 1-53 |
+| `#` | number of the intent, 1-53 |
 | `intent` | text of the user's request |
-| `category` | category of the intent, 1-5 (see below) |
-| `test_focus` | what the intent tests, e.g. `Paraphrase` or `Unsupported service` |
-| `precision`, `recall` | metrics defined in Section 7.4.1 |
-| `expected_containers` | ground truth: the containers needed to fulfil the intent |
-| `predicted_containers` | the containers selected by the workflow |
+| `Category` | category of the intent, 1-5 (see below) |
+| `Test Focus` | what the intent tests, e.g. `Paraphrase` or `Unsupported service` |
+| `validate_service` | 1.0 if the workflow identified the right service, 0.0 otherwise |
+| `precision`, `recall` | metrics on the containers, defined in Section 7.4.1 |
+| `expected` | ground truth: the containers needed to fulfil the intent |
+| `predicted` | the containers selected by the workflow |
 
-Containers are named `C1` to `C42`, as in Table 11. They correspond to
-`cat:Container1` to `cat:Container42` in
-[`fill-catalog-data.ttl`](../examples/fill-catalog-data.ttl). An empty cell means that
-no container has to be deployed (or was selected). When the ground truth is empty,
-recall is 1, and precision is 1 only if no container was selected.
+`expected` and `predicted` are strings of 42 digits, one for each container from C1 to
+C42 of Table 11: 1 means that the container is deployed, 0 that it is not. They
+correspond to `cat:Container1` to `cat:Container42` in
+[`fill-catalog-data.ttl`](../examples/fill-catalog-data.ttl). When the ground truth is
+empty, recall is 1, and precision is 1 only if no container was selected.
+
+The file is a spreadsheet export, so:
+
+- decimals use a comma, and `0,062` is 1/16 rounded;
+- leading zeros are missing: pad the value with zeros on the left to 42 digits. For
+  example, `10000000000000` is C29, and `0` means no container;
+- some values are shortened to scientific notation. They stand for these containers:
+
+| Intent | Value in the file | Containers |
+|---|---|---|
+| 5 | `1,10E+31` | C11, C12, C15, C16, C17, C18, C21, C22 |
+| 6, 43 | `1,10E+31` | C11, C12, C17, C21 |
+| 11, 23 | `1,10E+19` | C23, C24 |
+| 12, 21, 22, 49 (predicted) | `1,00E+19` | C23 |
+
+For intents 5, 6 and 43 the export lost some digits: their containers are derived from
+the requested service and the machine type.
 
 ## Results by category
 
@@ -36,13 +54,16 @@ Averages computed from the file (see Table 7):
 | 5. Split consistency | 2 | 1 | 1 |
 | **All intents** | **53** | **0.962** | **0.982** |
 
-The prediction differs from the ground truth for three intents:
+The predicted containers differ from the ground truth for three intents:
 
 | Intent | Precision | Recall | What happened |
 |---:|---:|---:|---|
 | 46 | 1 | 0.0625 | Alarm Analyzer selected instead of Prod Data |
 | 49 | 0 | 1 | Machine State selected, no service expected |
 | 53 | 0 | 1 | Program History selected, no service expected |
+
+`validate_service` is 0.0 for these three and for intents 14, 15, 51 and 52. In those four
+no container is expected and none was selected, so precision and recall are 1.
 
 ## Relation to the example knowledge graph
 
