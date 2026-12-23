@@ -11,7 +11,7 @@
 #  knowledge graph (JSON-LD export, https://intendproject.eu/fill/*,
 #  supplied 2026-08-25). This supersedes the earlier catalog that
 #  had been reconstructed from the paper's OCR-extracted Tables
-#  1-4 (Section 6.1) — that reconstruction is no longer used.
+#  8-11 (Appendix D) — that reconstruction is no longer used.
 #
 #  KNOWN SOURCE ANOMALIES (present in the original JSON-LD, kept
 #  visible here rather than silently patched):

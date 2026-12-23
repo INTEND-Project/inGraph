@@ -52,7 +52,7 @@
     {
       "@id": "intend:ConnectionDensity",
       "@type": "owl:Class",
-      "rdfs:comment": "The number of simultaneous connections the resource can support, expressed as a min/max range (Figure 4).",
+      "rdfs:comment": "The number of simultaneous connections the resource can support, expressed as a min/max range (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Connection Density"
@@ -216,7 +216,7 @@
     {
       "@id": "intend:Availability",
       "@type": "owl:Class",
-      "rdfs:comment": "The percentage of the resource that is available, expressed as a min/max range (Figure 4).",
+      "rdfs:comment": "The percentage of the resource that is available, expressed as a min/max range (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Availability"
@@ -248,7 +248,7 @@
       "owl:inverseOf": {
         "@id": "intend:executesOn"
       },
-      "rdfs:comment": "Links a Resource to the Application(s) executed on it, connecting the\ninfrastructure layer to the application layer (Section 5.1.3 wording). Formal inverse\nof intend:executesOn (Application -> Resource, defined in intend-application.ttl,\nSection 5.1.4 wording) — see the module header note on how the paper's two opposite\ndefinitions of \"executesOn\" are reconciled.",
+      "rdfs:comment": "Links a Resource to the Application(s) executed on it, connecting the\ninfrastructure layer to the application layer (Appendix A wording). Formal inverse\nof intend:executesOn (Application -> Resource, defined in intend-application.ttl):\nsee Section 6.2 and the module header note.",
       "rdfs:domain": {
         "@id": "intend:Resource"
       },
@@ -275,7 +275,7 @@
     {
       "@id": "intend:Throughput",
       "@type": "owl:Class",
-      "rdfs:comment": "The amount of data a resource can process or transmit, expressed as uplink/downlink values (Figure 4).",
+      "rdfs:comment": "The amount of data a resource can process or transmit, expressed as uplink/downlink values (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Throughput"

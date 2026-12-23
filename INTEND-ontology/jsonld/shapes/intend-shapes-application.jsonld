@@ -65,7 +65,7 @@
         "@id": "xsd:string"
       },
       "sh:maxCount": 1,
-      "sh:message": "Status must state a lifecycle state, e.g. \"deployed\", \"running\", \"stopped\" (non-exhaustive per Section 5.1.4).",
+      "sh:message": "Status must state a lifecycle state, e.g. \"deployed\", \"running\", \"stopped\" (non-exhaustive, see Appendix A).",
       "sh:minCount": 1,
       "sh:path": {
         "@id": "intend:lifecycleState"

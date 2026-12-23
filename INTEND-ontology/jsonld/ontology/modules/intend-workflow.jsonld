@@ -239,7 +239,7 @@
       "@type": "owl:Class",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The user-facing component of the Workflow: understands the User's natural\nlanguage request and maps it into a structured format, resolving ambiguities and\nidentifying missing information through dialogue. Aligned with prov:SoftwareAgent;\nthe relationship to the User it acts for is captured via prov:actedOnBehalfOf.\nSubclass of IntentManager (it can act as intent owner/handler, Section 5.1.1)."
+        "@value": "The user-facing component of the Workflow: understands the User's natural\nlanguage request and maps it into a structured format, resolving ambiguities and\nidentifying missing information through dialogue. Aligned with prov:SoftwareAgent;\nthe relationship to the User it acts for is captured via prov:actedOnBehalfOf.\nSubclass of IntentManager (it can act as intent owner/handler, Section 5.1)."
       },
       "rdfs:label": {
         "@language": "en",

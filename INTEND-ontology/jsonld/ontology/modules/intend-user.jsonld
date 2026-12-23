@@ -29,7 +29,7 @@
     {
       "@id": "intend:Permission",
       "@type": "owl:Class",
-      "rdfs:comment": "The permissions conferred by a user's role, establishing the boundaries within\nwhich users can formulate intents and request operations: what data can be accessed,\nwhat operations can be requested, what resources can be used (Section 5.1.2). Kept\nminimal (action/scope) as an extension point, same rationale as UserInformation.",
+      "rdfs:comment": "The permissions conferred by a user's role, establishing the boundaries within\nwhich users can formulate intents and request operations: what data can be accessed,\nwhat operations can be requested, what resources can be used (Appendix A). Kept\nminimal (action/scope) as an extension point, same rationale as UserInformation.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Permission"
@@ -72,7 +72,7 @@
     {
       "@id": "intend:UserInformation",
       "@type": "owl:Class",
-      "rdfs:comment": "Rich descriptive information about a user (demographic data, preference\nsettings) used to personalize intent interpretation and fulfillment; subject to\nprivacy regulations and access controls (Section 5.1.2). The paper does not specify\nits internal structure beyond this description: this class is deliberately kept\nminimal (two illustrative properties) as an EXTENSION POINT — add domain-specific\ndatatype/object properties here rather than modifying the core User class, in line\nwith non-functional requirement #2 (easy to extend without touching core structure).",
+      "rdfs:comment": "Rich descriptive information about a user (demographic data, preference\nsettings) used to personalize intent interpretation and fulfillment; subject to\nprivacy regulations and access controls (Appendix A). The paper does not specify\nits internal structure beyond this description: this class is deliberately kept\nminimal (two illustrative properties) as an EXTENSION POINT — add domain-specific\ndatatype/object properties here rather than modifying the core User class, in line\nwith non-functional requirement #2 (easy to extend without touching core structure).",
       "rdfs:label": {
         "@language": "en",
         "@value": "User Information"

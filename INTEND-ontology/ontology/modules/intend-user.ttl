@@ -9,14 +9,15 @@
 #################################################################
 #
 #  INTEND Ontology — User module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.2.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.2 and
+#  Appendix A.
 #
 #  Terms tagged {foaf}/{org} in the paper are reused directly below
 #  (foaf:name, foaf:mbox, foaf:firstName, foaf:lastName, org:Organization).
 #  Terms tagged {intend} are native intend: terms.
 #
 #  intend:User rdfs:subClassOf intend:IntentManager below implements
-#  Section 5.1.1: "The User, the Chatbot, and the Adapter can all act as
+#  Section 5.1: "The User, the Chatbot, and the Adapter can all act as
 #  intent managers". intend:IntentManager itself is declared in
 #  intend-intent.ttl — this module owl:imports it so the axiom resolves
 #  even when intend-user.ttl is opened on its own.
@@ -54,14 +55,14 @@ intend:Organization a owl:Class ;
     rdfs:comment "Specialization used when the user represents an organizational actor (company, institution, or other collective entity), aligned with org:Organization." .
 
 intend:Person owl:disjointWith intend:Organization .
-# Section 5.1.2 introduces Person "when the user represents a human individual" and
+# Appendix A introduces Person "when the user represents a human individual" and
 # Organization "when the user represents an organizational actor": mutually exclusive readings.
 
 intend:UserInformation a owl:Class ;
     rdfs:label "User Information"@en ;
     rdfs:comment """Rich descriptive information about a user (demographic data, preference
 settings) used to personalize intent interpretation and fulfillment; subject to
-privacy regulations and access controls (Section 5.1.2). The paper does not specify
+privacy regulations and access controls (Appendix A). The paper does not specify
 its internal structure beyond this description: this class is deliberately kept
 minimal (two illustrative properties) as an EXTENSION POINT — add domain-specific
 datatype/object properties here rather than modifying the core User class, in line
@@ -80,7 +81,7 @@ intend:Permission a owl:Class ;
     rdfs:label "Permission"@en ;
     rdfs:comment """The permissions conferred by a user's role, establishing the boundaries within
 which users can formulate intents and request operations: what data can be accessed,
-what operations can be requested, what resources can be used (Section 5.1.2). Kept
+what operations can be requested, what resources can be used (Appendix A). Kept
 minimal (action/scope) as an extension point, same rationale as UserInformation.""" .
 
 #################################################################

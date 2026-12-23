@@ -4,9 +4,9 @@
 
 #################################################################
 #  SHACL shapes — Workflow module
-#  Cardinalities "exactly 1" follow Figure 2, which shows hasChatbot/
-#  hasAdapter/hasExplainer/hasBusinessKnowledge and each internal
-#  sub-component wiring with cardinality 1 on both ends.
+#  Cardinalities "exactly 1" follow Figure 2 for hasChatbot/hasAdapter/
+#  hasExplainer/hasBusinessKnowledge, and Section 6.3 for the internal
+#  sub-components of each agent.
 #################################################################
 
 intend:WorkflowShape a sh:NodeShape ;

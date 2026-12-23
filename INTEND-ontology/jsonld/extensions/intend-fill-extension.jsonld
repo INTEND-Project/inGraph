@@ -100,7 +100,7 @@
     {
       "@id": "fill:owns",
       "@type": "owl:ObjectProperty",
-      "rdfs:comment": "Figure 6: user --owns--> machine.",
+      "rdfs:comment": "Figure 5: user --owns--> machine.",
       "rdfs:domain": {
         "@id": "intend:User"
       },
@@ -197,7 +197,7 @@
     {
       "@id": "fill:Machine",
       "@type": "owl:Class",
-      "rdfs:comment": "A specific industrial machine unit owned/managed by a FILL customer (Section 6.2: \"Customer resource: machines owned/managed by specific users\"; Figure 6). An individual, concrete piece of equipment (e.g. \"MA-01\") — contrast with fill:MachineType, its catalog model.",
+      "rdfs:comment": "A specific industrial machine unit owned/managed by a FILL customer (Section 7.1.1: \"Customer resource: machines owned/managed by specific users\"; Figure 5). An individual, concrete piece of equipment (e.g. \"MA-01\") — contrast with fill:MachineType, its catalog model.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Machine"

@@ -8,8 +8,8 @@
 #################################################################
 #
 #  INTEND Ontology — FILL domain extension
-#  Source: Balzotti et al., "The INTEND Ontology", Section 6.2 and
-#  Figure 5 ("Extension of INTEND ontology to FILL Company").
+#  Source: Balzotti et al., "The INTEND Ontology", Section 7.1.1 and
+#  Figure 4 ("Extension of INTEND ontology to FILL Company").
 #
 #  This module is a WORKED EXAMPLE of non-functional requirement #2
 #  ("easy to extend... without modifying the core structure"): it adds
@@ -43,7 +43,7 @@
 fill:Machine a owl:Class ;
     rdfs:subClassOf intend:CustomerResource ;
     rdfs:label "Machine"@en ;
-    rdfs:comment "A specific industrial machine unit owned/managed by a FILL customer (Section 6.2: \"Customer resource: machines owned/managed by specific users\"; Figure 6). An individual, concrete piece of equipment (e.g. \"MA-01\") — contrast with fill:MachineType, its catalog model." .
+    rdfs:comment "A specific industrial machine unit owned/managed by a FILL customer (Section 7.1.1: \"Customer resource: machines owned/managed by specific users\"; Figure 5). An individual, concrete piece of equipment (e.g. \"MA-01\") — contrast with fill:MachineType, its catalog model." .
 
 fill:MachineType a owl:Class ;
     rdfs:label "Machine Type"@en ;
@@ -75,7 +75,7 @@ fill:ipAddress a owl:DatatypeProperty ;
 
 #################################################################
 # Object properties — all specializations of core intend: properties,
-# demonstrating extension without core-file modification (Figure 5):
+# demonstrating extension without core-file modification (Figure 4):
 #   service --requires--> product component --calls--> container --runs on--> machine
 #   user    --owns------> machine
 #   machine --has machine type--> machine type --offers service--> service
@@ -107,7 +107,7 @@ fill:owns a owl:ObjectProperty ;
     rdfs:domain intend:User ;
     rdfs:range fill:Machine ;
     rdfs:label "owns"@en ;
-    rdfs:comment "Figure 6: user --owns--> machine." .
+    rdfs:comment "Figure 5: user --owns--> machine." .
 
 fill:hasMachineType a owl:ObjectProperty ;
     rdfs:domain fill:Machine ;

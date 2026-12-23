@@ -8,12 +8,13 @@
 #################################################################
 #
 #  INTEND Ontology — Application module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.4 + Figure 4.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.4,
+#  Appendix A and Figure 7.
 #
 #  See ontology/modules/intend-resource.ttl header for the note on how
 #  `executesOn` (defined here, Application -> Resource) and `hosts`
-#  (defined there, Resource -> Application) reconcile the paper's two
-#  opposite definitions of "executesOn" as a single owl:inverseOf pair.
+#  (defined there, Resource -> Application) form a single owl:inverseOf
+#  pair (Section 6.2).
 #
 #################################################################
 
@@ -31,7 +32,7 @@ intend:Application a owl:Class ;
     rdfs:label "Application"@en ;
     rdfs:comment """Defines how the objectives of an Intent are achieved through sequences of
 executable operations: development, deployment, execution, monitoring, and eventual
-decommissioning (Section 5.1.4). Aligned with prov:Activity, reflecting the dynamic
+decommissioning (Section 5.1.4 and Appendix A). Aligned with prov:Activity, reflecting the dynamic
 nature of applications: they are deployed, executed, monitored, scaled and
 terminated."""@en .
 
@@ -39,21 +40,21 @@ intend:Status a owl:Class ;
     rdfs:label "Status"@en ;
     rdfs:comment """The current lifecycle status of an Application (e.g. deployed, running,
 stopped), including performance metrics and resource consumption indicators such as
-energy consumption per hour (Section 5.1.4). Modeled as its own class, rather than a
+energy consumption per hour (Appendix A). Modeled as its own class, rather than a
 plain string, because the paper explicitly describes it as bundling a lifecycle state
 together with numeric consumption indicators.""" .
 
 intend:Latency a owl:Class ;
     rdfs:label "Latency"@en ;
-    rdfs:comment "The uplink and downlink latency of an application, in milliseconds (Figure 4)." .
+    rdfs:comment "The uplink and downlink latency of an application, in milliseconds (Figure 7)." .
 
 intend:Bandwidth a owl:Class ;
     rdfs:label "Bandwidth"@en ;
-    rdfs:comment "The minimum and maximum bandwidth required by an application, in bits per second (Figure 4)." .
+    rdfs:comment "The minimum and maximum bandwidth required by an application, in bits per second (Figure 7)." .
 
 intend:PacketLossRate a owl:Class ;
     rdfs:label "Packet Loss Rate"@en ;
-    rdfs:comment "The acceptable range of packet loss rate for an application, as a percentage (Figure 4)." .
+    rdfs:comment "The acceptable range of packet loss rate for an application, as a percentage (Figure 7)." .
 
 #################################################################
 # Datatype properties
@@ -120,7 +121,7 @@ intend:executesOn a owl:ObjectProperty ;
     rdfs:domain intend:Application ;
     rdfs:range intend:Resource ;
     rdfs:label "executes on"@en ;
-    rdfs:comment "Links the application to the resource(s) on which it is executed (Section 5.1.4 wording). Formal inverse of intend:hosts (Resource -> Application, defined in intend-resource.ttl)." .
+    rdfs:comment "Links the application to the resource(s) on which it is executed (Appendix A wording). Formal inverse of intend:hosts (Resource -> Application, defined in intend-resource.ttl; Section 6.2)." .
 
 intend:deploys a owl:ObjectProperty ;
     rdfs:domain intend:Intent ;
@@ -148,11 +149,9 @@ intend:dependsOn a owl:ObjectProperty ;
     rdfs:range intend:Application ;
     rdfs:label "depends on"@en ;
     rdfs:comment """Generic dependency relationship between two Applications, needed to represent
-"complex workflows and alternative execution strategies" and multi-step data
-processing pipelines (Section 5.1.4 prose; Application competency question #3). The
-paper does not give this relation an explicit {intend}-tagged name of its own — domain
-extensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`) should
-declare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.""" .
+multi-step data processing pipelines (Appendix A; Application competency question #3).
+Domain extensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`)
+should declare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.""" .
 
 #################################################################
 # Direct reuse of PROV-O (no wrapper properties — paper tags these {prov}):

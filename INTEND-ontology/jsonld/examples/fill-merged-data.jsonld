@@ -361,7 +361,7 @@
       "@type": "intend:LLMService",
       "rdfs:label": {
         "@language": "en",
-        "@value": "GPT-5 mini (via DSPy ReAct agent, Section 6.4.2)"
+        "@value": "GPT-6 Luna (via DSPy ChainOfThought module, Section 7.4.2)"
       }
     },
     {
@@ -2719,7 +2719,7 @@
       "@type": "intend:Permission",
       "intend:action": "deploy",
       "intend:scope": "production-line-1",
-      "rdfs:comment": "Illustrative: Section 6.2 states permissions scope deployment to assigned production lines/zones; the specific zone name is not given in the paper."
+      "rdfs:comment": "Illustrative: Section 7.1.1 states permissions scope deployment to assigned production lines/zones; the specific zone name is not given in the paper."
     },
     {
       "@id": "data:intentParsingStage",

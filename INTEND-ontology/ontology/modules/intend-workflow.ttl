@@ -8,9 +8,10 @@
 #################################################################
 #
 #  INTEND Ontology — Workflow module
-#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.5.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.5 and
+#  Appendix B.
 #
-#  The internal sub-components described in Section 5.1.5 (dialogEngine,
+#  The internal sub-components described in Appendix B (dialogEngine,
 #  nlu, vectorStore, llmServices, knowledgeExtractor, systemIntentGenerator,
 #  and the Explainer's four pipeline stages) are modeled as plain owl:Class
 #  with no external alignment, because the paper does not claim any
@@ -42,7 +43,7 @@ intend:Chatbot a owl:Class ;
 language request and maps it into a structured format, resolving ambiguities and
 identifying missing information through dialogue. Aligned with prov:SoftwareAgent;
 the relationship to the User it acts for is captured via prov:actedOnBehalfOf.
-Subclass of IntentManager (it can act as intent owner/handler, Section 5.1.1)."""@en .
+Subclass of IntentManager (it can act as intent owner/handler, Section 5.1)."""@en .
 
 intend:Adapter a owl:Class ;
     rdfs:subClassOf intend:IntentManager , prov:SoftwareAgent ;
@@ -73,7 +74,7 @@ store than an active agent — a reasonable target for refinement if this ontolo
 extended."""@en .
 
 #################################################################
-# Classes — internal sub-components (Section 5.1.5)
+# Classes — internal sub-components (Appendix B)
 #################################################################
 
 intend:DialogEngine a owl:Class ;

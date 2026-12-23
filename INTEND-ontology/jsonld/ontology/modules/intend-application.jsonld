@@ -26,7 +26,7 @@
     {
       "@id": "intend:dependsOn",
       "@type": "owl:ObjectProperty",
-      "rdfs:comment": "Generic dependency relationship between two Applications, needed to represent\n\"complex workflows and alternative execution strategies\" and multi-step data\nprocessing pipelines (Section 5.1.4 prose; Application competency question #3). The\npaper does not give this relation an explicit {intend}-tagged name of its own — domain\nextensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`) should\ndeclare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.",
+      "rdfs:comment": "Generic dependency relationship between two Applications, needed to represent\nmulti-step data processing pipelines (Appendix A; Application competency question #3).\nDomain extensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`)\nshould declare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.",
       "rdfs:domain": {
         "@id": "intend:Application"
       },
@@ -67,7 +67,7 @@
     {
       "@id": "intend:PacketLossRate",
       "@type": "owl:Class",
-      "rdfs:comment": "The acceptable range of packet loss rate for an application, as a percentage (Figure 4).",
+      "rdfs:comment": "The acceptable range of packet loss rate for an application, as a percentage (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Packet Loss Rate"
@@ -119,7 +119,7 @@
     {
       "@id": "intend:Bandwidth",
       "@type": "owl:Class",
-      "rdfs:comment": "The minimum and maximum bandwidth required by an application, in bits per second (Figure 4).",
+      "rdfs:comment": "The minimum and maximum bandwidth required by an application, in bits per second (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Bandwidth"
@@ -160,7 +160,7 @@
       "@type": "owl:Class",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "Defines how the objectives of an Intent are achieved through sequences of\nexecutable operations: development, deployment, execution, monitoring, and eventual\ndecommissioning (Section 5.1.4). Aligned with prov:Activity, reflecting the dynamic\nnature of applications: they are deployed, executed, monitored, scaled and\nterminated."
+        "@value": "Defines how the objectives of an Intent are achieved through sequences of\nexecutable operations: development, deployment, execution, monitoring, and eventual\ndecommissioning (Section 5.1.4 and Appendix A). Aligned with prov:Activity, reflecting the dynamic\nnature of applications: they are deployed, executed, monitored, scaled and\nterminated."
       },
       "rdfs:label": {
         "@language": "en",
@@ -258,7 +258,7 @@
     {
       "@id": "intend:Latency",
       "@type": "owl:Class",
-      "rdfs:comment": "The uplink and downlink latency of an application, in milliseconds (Figure 4).",
+      "rdfs:comment": "The uplink and downlink latency of an application, in milliseconds (Figure 7).",
       "rdfs:label": {
         "@language": "en",
         "@value": "Latency"
@@ -296,7 +296,7 @@
     {
       "@id": "intend:Status",
       "@type": "owl:Class",
-      "rdfs:comment": "The current lifecycle status of an Application (e.g. deployed, running,\nstopped), including performance metrics and resource consumption indicators such as\nenergy consumption per hour (Section 5.1.4). Modeled as its own class, rather than a\nplain string, because the paper explicitly describes it as bundling a lifecycle state\ntogether with numeric consumption indicators.",
+      "rdfs:comment": "The current lifecycle status of an Application (e.g. deployed, running,\nstopped), including performance metrics and resource consumption indicators such as\nenergy consumption per hour (Appendix A). Modeled as its own class, rather than a\nplain string, because the paper explicitly describes it as bundling a lifecycle state\ntogether with numeric consumption indicators.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Status"
@@ -350,7 +350,7 @@
       "owl:inverseOf": {
         "@id": "intend:hosts"
       },
-      "rdfs:comment": "Links the application to the resource(s) on which it is executed (Section 5.1.4 wording). Formal inverse of intend:hosts (Resource -> Application, defined in intend-resource.ttl).",
+      "rdfs:comment": "Links the application to the resource(s) on which it is executed (Appendix A wording). Formal inverse of intend:hosts (Resource -> Application, defined in intend-resource.ttl; Section 6.2).",
       "rdfs:domain": {
         "@id": "intend:Application"
       },

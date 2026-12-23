@@ -46,7 +46,7 @@ gate:Microservice a owl:Class ;
     rdfs:label "Microservice"@en ;
     rdfs:comment """A containerized, independently deployable processing unit in the
 GATE LiDAR/traffic-analytics pipeline, packaged as a Helm chart. Aligned as an
-intend:Application (development/deployment/execution lifecycle, Section 5.1.4) —
+intend:Application (development/deployment/execution lifecycle, Appendix A) —
 this lets gate:Microservice reuse intend:name, intend:description and
 intend:dependsOn directly, safely, with no domain-pollution risk (see the
 extension header note and extensions/intend-telenor-extension.ttl for the

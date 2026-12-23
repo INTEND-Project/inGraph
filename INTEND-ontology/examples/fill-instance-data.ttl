@@ -12,7 +12,7 @@
 #################################################################
 #
 #  FILL GmbH instance data (ABox)
-#  Source: Balzotti et al., "The INTEND Ontology", Section 6 (Validation),
+#  Source: Balzotti et al., "The INTEND Ontology", Section 7 (Validation),
 #  for the users/machines/workflow layer; examples/fill-catalog-data.ttl
 #  (migrated from a real FILL knowledge graph, supplied 2026-08-25) for
 #  the service/component/container/machine-type catalog referenced below.
@@ -20,8 +20,8 @@
 #  REVISION NOTE (2026-08-25): this file previously carried its own
 #  invented catalog (Service/ProductComponent/Container individuals named
 #  data:ProdData, data:PC1..PC13, data:C1..C42) reconstructed from the
-#  paper's OCR-extracted Tables 1-4, with an explicit GAP flagged because
-#  Tables 3/4's column layout could not be reliably recovered. That
+#  paper's OCR-extracted Tables 8-11, with an explicit GAP flagged because
+#  Tables 10/11's column layout could not be reliably recovered. That
 #  catalog is now GONE, replaced by real data in
 #  examples/fill-catalog-data.ttl (prefix cat:). Consequences:
 #   - Only 5 real machine types exist (cat:Machine1..cat:Machine5), not
@@ -35,8 +35,8 @@
 #     straight from the real KG (see examples/fill-catalog-data.ttl's
 #     header for the anomalies found in that source).
 #   - The 10 example intents below are NEWLY authored (same narrative
-#     style as the paper's Section 6.3, and Intent 1 still follows Figure
-#     7's 3-tier resolution pattern) but their expected container sets
+#     style as the paper's Section 7.3, and Intent 1 still follows Figure
+#     6's 3-tier resolution pattern) but their expected container sets
 #     are COMPUTED and VERIFIED against the real catalog (script-checked:
 #     for each (MachineType, Service) pair, ground truth = containers
 #     reachable via Service -requires-> Component -calls-> Container,
@@ -44,8 +44,8 @@
 #     and a Service not in that MachineType's fill:offersService is
 #     treated as infeasible regardless of container compatibility, since
 #     that authorization is itself an explicit source fact). This
-#     replaces the earlier approach of copying numbers from the paper's
-#     Table 5, which is no longer used here.
+#     replaces the earlier approach of copying the expected sets from a
+#     results table of the paper, which is no longer used here.
 #   - Service resolution (which cat:Service a given natural-language
 #     intent maps to) is still an ILLUSTRATIVE editorial choice on my
 #     part, not disclosed by any source — same caveat as before.
@@ -59,10 +59,12 @@
     owl:versionInfo "0.2.0" .
 
 #################################################################
-# Roles and Permissions (Section 6.2)
-# Role VOCABULARY is grounded in Section 6.2's explicit text; the
-# assignment of one specific role to each of Pablo/Mary/Amira below is
-# ILLUSTRATIVE (the paper does not say who holds which role).
+# Roles and Permissions (Section 7.1.1)
+# The paper defines three personas: Machine Owner, Machine Operator and
+# Maintenance Technician (Section 7.1.2). Of the roles below, only
+# Maintenance Technician is one of them: Production Manager and Plant
+# Operator are ILLUSTRATIVE, and so is the assignment of one role to each
+# of Pablo/Mary/Amira (the paper does not say who holds which role).
 #################################################################
 
 data:ProductionManagerRole a intend:Role ; rdfs:label "Production Manager"@en .
@@ -72,7 +74,7 @@ data:PlantOperatorRole a intend:Role ; rdfs:label "Plant Operator"@en .
 data:pabloPermission a intend:Permission ;
     intend:action "deploy"^^xsd:string ;
     intend:scope "production-line-1"^^xsd:string ;
-    rdfs:comment "Illustrative: Section 6.2 states permissions scope deployment to assigned production lines/zones; the specific zone name is not given in the paper." .
+    rdfs:comment "Illustrative: Section 7.1.1 states permissions scope deployment to assigned production lines/zones; the specific zone name is not given in the paper." .
 
 data:maryPermission a intend:Permission ;
     intend:action "deploy"^^xsd:string ;
@@ -83,7 +85,7 @@ data:amiraPermission a intend:Permission ;
     intend:scope "maintenance-zone-1"^^xsd:string .
 
 #################################################################
-# Users and Machines (Figure 6, machine types reassigned per the
+# Users and Machines (Figure 5, machine types reassigned per the
 # REVISION NOTE above — MA-01/MA-03 keep their original valid types)
 #################################################################
 
@@ -131,7 +133,7 @@ data:amira fill:owns data:MA04 .
 #################################################################
 # Business resources + top-level Resource-layer aggregate
 # (illustrative individuals — the paper names the categories in Section
-# 6.2 but gives no concrete edge-server/cloud-instance data for FILL)
+# 7.1.1 but gives no concrete edge-server/cloud-instance data for FILL)
 #################################################################
 
 data:fillEdgeServer1 a intend:BusinessResource ; rdfs:label "FILL shop-floor edge server"@en .
@@ -144,7 +146,7 @@ data:FillContinuum a intend:Resource ;
                        data:MA01 , data:MA02 , data:MA03 , data:MA04 .
 
 #################################################################
-# Workflow — shared across all use cases (Section 6.2: "Chatbot, Adapter,
+# Workflow — shared across all use cases (Section 7.1.1: "Chatbot, Adapter,
 # Explainer: These components remain consistent across all use cases.")
 #################################################################
 
@@ -161,7 +163,7 @@ data:businessKnowledge a intend:BusinessKnowledge ;
 data:dialogEngine a intend:DialogEngine .
 data:nlu a intend:NLU .
 data:vectorStore a intend:VectorStore .
-data:llmService a intend:LLMService ; rdfs:label "GPT-5 mini (via DSPy ReAct agent, Section 6.4.2)"@en .
+data:llmService a intend:LLMService ; rdfs:label "GPT-6 Luna (via DSPy ChainOfThought module, Section 7.4.2)"@en .
 
 data:chatbot a intend:Chatbot ;
     intend:accessesTo data:businessKnowledge ;
@@ -192,10 +194,10 @@ data:explainer a intend:Explainer ;
 
 #################################################################
 # INTENT 1 — Pablo / MA-01 (Machine2): "I want to analyze possible
-# leakages." Full 3-tier resolution chain, in the style of Figure 7 (raw
+# leakages." Full 3-tier resolution chain, in the style of Figure 6 (raw
 # NL -> chatbot-clarified -> adapter-resolved system intent), resolving
 # to Prod Data (cat:Service1) — the same non-obvious resolution the
-# paper's own Figure 7 uses (NOT Energy Tracker, despite Energy
+# paper's own Figure 6 uses (NOT Energy Tracker, despite Energy
 # Tracker's description literally mentioning "leaks" — kept as the same
 # cautionary example as before: service resolution is a judgment call,
 # not keyword matching). Container set VERIFIED against the real
@@ -282,7 +284,7 @@ data:pablo intend:generates data:intent4 .
 cat:Container23 fill:runsOn data:MA01 .
 
 # Pablo/MA-01 (Machine2): optimize G-Code -> 5 containers (Machine2 DOES
-# offer Service8 in the real catalog, unlike the paper's Table 2 where
+# offer Service8 in the real catalog, unlike the paper's Table 9 where
 # G-Code Analyzer excluded Pablo's machine type — this scenario is no
 # longer an infeasible case, see Intent 6 for the new infeasible one)
 data:intent5 a intend:Intent ;

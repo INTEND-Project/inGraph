@@ -16,7 +16,7 @@
 #  ------------------------------------
 #  Concrete OWL implementation of the ontology described in:
 #  Balzotti, Firmani, Leotta, Piermartini, Rossi, Pietsch, Frascolla,
-#  Song, Roman, Dautov, Toma, Joe, Kim, Ulisses. "The INTEND Ontology:
+#  Song, Roman, Dautov, Toma, Joe, Kim, Ulisses, Khalid. "The INTEND Ontology:
 #  An Ontology for Intent-based Data Operation in the Computing Continuum."
 #  Developed within the HORIZON project 101135576 INTEND.
 #
@@ -40,7 +40,8 @@ TIO, W3C PROV-O, FOAF and SOSA."""@en ;
     dcterms:creator "Lorenzo Balzotti", "Donatella Firmani", "Francesco Leotta",
                      "Andrea Piermartini", "Jacopo Rossi", "Verena Pietsch",
                      "Valerio Frascolla", "Hui Song", "Dumitru Roman", "Rustem Dautov",
-                     "Ioan Toma", "Hyunwhan Joe", "Hong-Gee Kim", "Alexandre Ulisses" ;
+                     "Ioan Toma", "Hyunwhan Joe", "Hong-Gee Kim", "Alexandre Ulisses",
+                     "Ahmed Khalid" ;
     dcterms:source "INTEND HORIZON Research and Innovation Action 101135576" ;
     owl:versionInfo "0.1.0" ;
     owl:imports <https://w3id.org/intend/ontology/intent> ,

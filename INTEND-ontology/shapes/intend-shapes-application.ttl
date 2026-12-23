@@ -24,7 +24,7 @@ intend:ApplicationShape a sh:NodeShape ;
 intend:StatusShape a sh:NodeShape ;
     sh:targetClass intend:Status ;
     sh:property [ sh:path intend:lifecycleState ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
-                  sh:message "Status must state a lifecycle state, e.g. \"deployed\", \"running\", \"stopped\" (non-exhaustive per Section 5.1.4)." ] ;
+                  sh:message "Status must state a lifecycle state, e.g. \"deployed\", \"running\", \"stopped\" (non-exhaustive, see Appendix A)." ] ;
     sh:property [ sh:path intend:energyConsumptionPerHour ; sh:datatype xsd:float ; sh:maxCount 1 ; sh:minInclusive 0 ] .
 
 intend:LatencyShape a sh:NodeShape ;
