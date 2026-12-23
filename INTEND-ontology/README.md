@@ -1,58 +1,70 @@
 # INTEND Ontology
 
+The INTEND ontology describes intent-based data operations in the computing
+continuum: who expresses an intent, what the intent asks for, and which
+applications and resources fulfil it. It is written in OWL 2 (Turtle) and comes
+with SHACL shapes, SHACL rules, SPARQL queries and example knowledge graphs from
+three use cases: FILL, Telenor and GATE.
 
-## Struttura del progetto
+It implements the paper *The INTEND Ontology: An Ontology for Intent-based Data
+Operation in the Computing Continuum*. Section, figure and table numbers in this
+README refer to that paper.
+
+## Project structure
 
 ```
 ontology/
-  intend.ttl                       entry point: importa tutti i moduli
+  intend.ttl                       entry point: imports all the modules
   modules/
     intend-intent.ttl              Intent, IntentManager, IntentReport, Capability
     intend-user.ttl                User, Person, Organization, Role, Permission
-    intend-resource.ttl            Resource, BusinessResource/CustomerResource, ...
-    intend-application.ttl         Application, Latency/Bandwidth/PacketLossRate
+    intend-resource.ttl            Resource, BusinessResource, CustomerResource, ...
+    intend-application.ttl         Application, Latency, Bandwidth, PacketLossRate
     intend-workflow.ttl            Workflow, Chatbot, Adapter, Explainer, BusinessKnowledge
   external/
-    tio-reference.ttl              stub locale dei termini TM Forum TIO citati (leggi la nota nel file)
+    tio-reference.ttl              local stub of the TM Forum TIO terms used here (see the note in the file)
 extensions/
-  intend-fill-extension.ttl        Machine, MachineType, Service, ProductComponent, Container (Fig. 5 del paper + KG reale)
-  intend-telenor-extension.ttl     EdgeCluster, NetworkLink (rete edge Telenor Nordic, da KG reale)
-  intend-gate-extension.ttl        Microservice, KafkaTopic, Parameter (pipeline LiDAR/traffico GATE Institute, da KG reale)
-shapes/                            vincoli SHACL, un file per modulo (stesso partizionamento sopra)
+  intend-fill-extension.ttl        Machine, MachineType, Service, ProductComponent, Container (Figure 4)
+  intend-telenor-extension.ttl     EdgeCluster, NetworkLink (Telenor Nordic edge network)
+  intend-gate-extension.ttl        Microservice, KafkaTopic, Parameter (GATE Institute LiDAR/traffic pipeline)
+shapes/                            SHACL shapes, one file per module and per extension
+rules/
+  intend-fill-rules.ttl            SHACL rules R1a, R1b, R2 and constraints C1-C4 on the FILL intents (Table 2)
 examples/
-  fill-catalog-data.ttl            catalogo FILL reale (5 MachineType, 12 Service, 13 Component, 42 Container) — migrato da un KG JSON-LD fornito dall'utente
-  fill-instance-data.ttl           utenti, macchine possedute, workflow, 10 intent d'esempio (container attesi ricalcolati sul catalogo reale)
-  telenor-network-data.ttl         40 edge cluster (Danimarca/Finlandia/Svezia/Norvegia) + 780 collegamenti di rete misurati — da KG JSON-LD reale, non collegato a FILL
-  gate-microservices-data.ttl      16 microservizi Kubernetes/Helm, 18 topic Kafka, 219 parametri di configurazione — pipeline LiDAR/traffico reale (Sofia), non collegata a FILL/Telenor
+  fill-catalog-data.ttl            real FILL catalogue: 5 machine types, 12 services, 13 product components, 42 containers
+  fill-instance-data.ttl           users, the machines they own, the workflow and 10 example intents
+  telenor-network-data.ttl         40 edge clusters (Denmark, Finland, Sweden, Norway) and 780 measured network links
+  gate-microservices-data.ttl      16 Kubernetes/Helm microservices, 18 Kafka topics, 219 configuration parameters (Sofia)
 queries/
-  NN-*.rq                          14 competency question eseguibili (11 dalla Sez. 3 del paper + 3 specifiche di dominio per verificare le anomalie dei KG reali), una per file
+  NN-*.rq                          18 SPARQL queries, one per file
 scripts/
-  validate.py                      validazione automatica (parsing + SHACL + query)
-  generate_jsonld.py               rigenera jsonld/ da tutti i file .ttl del progetto
+  validate.py                      parses every file, runs SHACL validation, rules and queries
+  generate_jsonld.py               regenerates jsonld/ from the .ttl files
   requirements.txt
-catalog-v001.xml                   catalogo Protégé per risoluzione offline degli import
-everything.ttl                     bundle di comodo per Protégé: importa ontologia + tutte e tre le estensioni + tutti e tre i dataset d'esempio in un colpo solo
-jsonld/                            clone JSON-LD generato (stessa struttura di ontology/, extensions/, shapes/, examples/, con estensione .jsonld) — vedi sotto
+catalog-v001.xml                   Protégé catalogue, resolves the imports offline
+everything.ttl                     convenience bundle for Protégé: ontology, extensions and example data
+jsonld/                            generated JSON-LD copy of all the .ttl files
 ```
 
-Namespace dell'ontologia: `https://w3id.org/intend/ontology#` (prefisso `intend:`) — è un
-placeholder in stile w3id, facilmente sostituibile con un dominio reale (basta un
-find&replace su tutti i file `.ttl`) quando/se il progetto verrà pubblicato.
+The three use cases are independent and share no individuals.
 
-## Come aprire il progetto (Protégé)
+The namespace of the ontology is `https://w3id.org/intend/ontology#`, with prefix
+`intend:`. It is a w3id-style placeholder: to use another domain, find and replace
+it in all the `.ttl` files.
 
-1. Installa [Protégé](https://protege.stanford.edu/) (desktop).
-2. `File > Open...` → seleziona `ontology/intend.ttl`. Protégé trova automaticamente
-   `catalog-v001.xml` nella cartella del progetto e risolve offline tutti gli
-   `owl:imports` verso i moduli `intend:` e verso `tio-reference.ttl`. FOAF, PROV-O,
-   ORG e SOSA vengono invece scaricati dai loro namespace ufficiali (serve
-   connessione a Internet la prima volta; sono cache-abili in Protégé).
-3. Per esplorare in un colpo solo ontologia + tutte e tre le estensioni (FILL,
-   Telenor, GATE) + tutti e tre i dataset d'esempio, apri invece `everything.ttl`
-   (bundle di comodo, non fa parte dell'ontologia modulare — vedi il commento in
-   testa al file). I tre domini sono indipendenti e non condividono individui.
+## Opening the ontology in Protégé
 
-## Come validare (SHACL + parsing)
+1. Install [Protégé](https://protege.stanford.edu/) (desktop).
+2. Choose `File > Open...` and select `ontology/intend.ttl`. Protégé finds
+   `catalog-v001.xml` in the project folder and uses it to resolve the imports of
+   the `intend:` modules and of `tio-reference.ttl` offline. FOAF, PROV-O, ORG and
+   SOSA are downloaded from their official namespaces, so you need an Internet
+   connection the first time.
+3. To explore the ontology together with the three extensions and all the example
+   data, open `everything.ttl` instead. It is only a convenience file and not part
+   of the modular ontology.
+
+## Validating
 
 ```bash
 cd INTEND-ontology
@@ -60,203 +72,221 @@ python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r scripts/requirements.txt
 
-python scripts/validate.py           # parsing di tutti i .ttl + validazione SHACL
-python scripts/validate.py --queries # come sopra, più l'esecuzione delle 14 competency question
+python scripts/validate.py           # parse all the .ttl files + SHACL validation and rules
+python scripts/validate.py --queries # same, plus the 18 SPARQL queries
 ```
 
-Lo script (`scripts/validate.py`) fa tre cose, in ordine:
-1. Parsa **ogni** file `.ttl` singolarmente (così un errore di sintassi indica
-   subito il file responsabile, invece di un errore generico sul grafo unito).
-2. Carica ontologia + tutte e tre le estensioni + tutti e tre i dataset d'esempio
-   in un unico grafo (~11.500 triple) e lo valida con `pyshacl` contro tutte le
-   shape in `shapes/`.
-3. Con `--queries`, esegue ognuna delle query in `queries/` e stampa i risultati.
+`scripts/validate.py` does three things, in this order:
 
-## Clone JSON-LD
+1. It parses **every** `.ttl` file on its own, so that a syntax error points to the
+   file that contains it.
+2. It loads the ontology, the three extensions and all the example data into one
+   graph (about 11,500 triples) and validates it with `pyshacl` against the shapes in
+   `shapes/` and the constraints in `rules/`. It also runs the SHACL rules in
+   `rules/` and prints the triples they derive.
+3. With `--queries`, it runs every query in `queries/` and prints the results, up to
+   100 rows per query.
+
+## JSON-LD copy
 
 ```bash
-python scripts/generate_jsonld.py    # rigenera jsonld/ da zero a partire dai .ttl
+python scripts/generate_jsonld.py    # regenerate jsonld/ from the .ttl files
 ```
 
-`jsonld/` è un clone completo del progetto (ontologia, le tre estensioni, tutte
-le shape SHACL, tutti e quattro i dataset d'esempio, `everything.ttl`) nella
-stessa sintassi JSON-LD in cui sono arrivati i tre KG originali — stessa
-struttura di cartelle di `ontology/`/`extensions/`/`shapes/`/`examples/`, un
-`.jsonld` per ogni `.ttl`. Il Turtle resta la fonte canonica: `jsonld/` è
-generato, non va editato a mano, e va rigenerato con lo script sopra ogni
-volta che cambi un file `.ttl`.
+`jsonld/` mirrors `ontology/`, `extensions/`, `shapes/`, `rules/`, `examples/` and
+`everything.ttl`, with one `.jsonld` file per `.ttl` file. These are the files to
+load into inGraph. Turtle is the source: do not edit `jsonld/` by hand, and run the
+script again whenever a `.ttl` file changes.
 
-Ogni `.jsonld` usa come `@context` esattamente gli stessi prefissi dichiarati
-nel file `.ttl` sorgente (estratti automaticamente), non l'elenco di default
-di rdflib — l'output è quindi compatto e leggibile (`fill:Machine`,
-`telenor:hasNeighbor`, ...) invece che la forma espansa con URI completi che
-si otterrebbe altrimenti. Lo script verifica anche, per ogni file, che il
-grafo RDF ottenuto ri-parsando il `.jsonld` generato sia isomorfo al grafo
-del `.ttl` originale (non solo che il JSON-LD sia sintatticamente valido) —
-confermato per tutti e 23 i file, e confermato separatamente eseguendo
-l'intera validazione SHACL usando **solo** i file in `jsonld/` (stesso
-conteggio di triple, stesso esito `CONFORMS`) come prova di equivalenza
-funzionale, non solo sintattica, col Turtle.
+- The `@context` of each file contains exactly the prefixes declared in its Turtle
+  source, so the output stays compact (`fill:Machine` instead of the full IRI).
+- For each of the 24 files, the script parses the JSON-LD back and checks that the
+  graph is isomorphic to the Turtle one.
+- Running the SHACL validation on the JSON-LD files alone gives the same number of
+  triples and the same result as on the Turtle files.
 
-## Come interrogare i dati (SPARQL)
+`jsonld/ontology/up/` and `jsonld/examples/fill-merged-data.jsonld` (FILL catalogue
+and instance data in one file) are not written by the script: update them by hand
+when their sources change.
 
-Ogni file in `queries/` è una query SPARQL 1.1 completa e autonoma (prefissi
-inclusi), eseguibile con qualunque motore — `scripts/validate.py --queries`,
-`rdflib`, Apache Jena/Fuseki, GraphDB, ecc. Le query 1-9 girano sui dati FILL; le
-query 10-11 sono le Resource CQ su GPU/CPU ed energia rinnovabile (Sez. 3 del
-paper) — originariamente template vuoti perché FILL non porta questo tipo di
-dato, ora popolate dai 40 edge cluster Telenor; la query 12 è specifica di
-Telenor (collegamenti senza dati di banda/errore misurati); le query 13-14 sono
-specifiche di GATE (topic Kafka senza produttore/consumatore; confronto tra
-`intend:dependsOn` esplicito e la dipendenza implicita dal flusso dei topic).
+## Querying the data (SPARQL)
 
-## Decisioni di modellazione — dove leggerle
+Every file in `queries/` is a complete SPARQL 1.1 query, prefixes included. It runs
+on any engine: `scripts/validate.py --queries`, `rdflib`, Apache Jena/Fuseki,
+GraphDB and so on.
 
-Ogni scelta non ovvia è documentata **nel file stesso**, come commento accanto
-all'assioma rilevante (non in un documento separato, per restare sempre
-sincronizzata col codice). I punti principali:
+| Queries | Data | Topic |
+|---|---|---|
+| 01-09, 17, 18 | FILL | competency questions and intent lifecycle; 17 and 18 are Listing 1(b) and 1(c) |
+| 10, 11, 15, 16 | Telenor | Resource competency questions, which FILL has no data for |
+| 12 | Telenor | network links without a measured bandwidth or packet error rate |
+| 13, 14 | GATE | Kafka topics without a producer or a consumer; explicit `intend:dependsOn` compared with the dependencies implied by the topics |
 
-- **`ontology/external/tio-reference.ttl`**: perché esiste uno stub locale di TIO
-  invece di un `owl:imports` reale verso TM Forum (che richiede membership), e come
-  sostituirlo se ottieni i file ufficiali.
-- **`ontology/modules/intend-resource.ttl` e `intend-application.ttl`**: come si
-  risolve l'incoerenza del paper su `executesOn` (definito con domain/range opposti
-  in Sez. 5.1.3 e 5.1.4) tramite una coppia `owl:inverseOf` (`executesOn`/`hosts`).
-- **`ontology/modules/intend-intent.ttl`**: perché `hasTarget`/`hasCondition` non
-  hanno un `rdfs:domain` fisso (per supportare sia la lettura "piatta" del testo
-  che quella annidata sotto `Expectation` della Fig. 3), e come la cardinalità
-  canonica viva invece in `shapes/intend-shapes-intent.ttl`.
-- **`shapes/intend-shapes-resource.ttl`**: perché la cardinalità `consistsIn` di
-  Fig. 2 (1..* business, 0..* customer) NON è un vincolo per-istanza su ogni
-  `Resource`, ma si applica solo a un eventuale individuo-aggregato di primo
-  livello (vedi `data:FillContinuum` in `examples/fill-instance-data.ttl` per
-  l'esempio d'uso).
-- **`extensions/intend-fill-extension.ttl`**: perché esiste `fill:MachineType`
-  distinta da `fill:Machine` — la prima è un modello/catalogo (con il proprio
-  profilo di servizi/container), la seconda un'unità specifica di proprietà di
-  un cliente (es. MA-01). `fill:hasAvailableContainer` (MachineType → Container)
-  non è ridondante rispetto alle altre quattro proprietà (offersService/
-  requires/calls/compatibleWithMachineType): verificato empiricamente che il KG
-  reale include container aggiuntivi non derivabili da quella catena.
-- **`examples/fill-catalog-data.ttl`** (intestazione del file): catalogo migrato
-  da un KG JSON-LD reale fornito dall'utente (non più ricostruito dall'OCR del
-  paper) — elenca le anomalie trovate nella fonte (un Component7 mancante, un
-  riferimento circolare su Container30, due Service senza componenti, ecc.) e
-  come sono state gestite (senza inventare dati mancanti).
-- **`examples/fill-instance-data.ttl`** (intestazione del file): quali dati sono
-  affidabilmente estratti dal paper (Fig. 6 per utenti/macchine) e quali sono
-  dichiaratamente illustrativi (i ruoli/permessi specifici di Pablo/Mary/Amira;
-  la riassegnazione di MA-02/MA-04 a tipi macchina reali, dato che il KG non
-  copriva "Machine6"/"Machine7" del paper). I container attesi dei 10 intent
-  d'esempio sono ricalcolati e verificati contro il catalogo reale, non più
-  copiati dalla Tabella 5 del paper.
-- **`extensions/intend-telenor-extension.ttl`**: perché `telenor:EdgeCluster` è
-  dichiarata sottoclasse SIA di `intend:EdgeDevice` SIA di `intend:BusinessResource`
-  (nessun conflitto: solo `BusinessResource`/`CustomerResource` sono
-  `owl:disjointWith`, non `EdgeDevice`) — cattura sia la posizione nel continuum
-  sia la proprietà lato-provider, e rende `telenor:EdgeCluster` immediatamente
-  compatibile con le query 10/11 che filtrano su `intend:BusinessResource`.
-  `telenor:NetworkLink` invece NON è una sottoclasse di `intend:Resource`: la
-  semantica di `sosa:Platform` ("ospita altre entità") non si adatta a un
-  collegamento, e `intend:consistsIn` (l'unica relazione Resource→Resource
-  esistente) è compositiva/gerarchica, non di adiacenza di rete — un caso reale
-  in cui NON forzare un fit esistente è stata la scelta più onesta.
-- **`extensions/intend-telenor-extension.ttl`** (commento sopra le datatype
-  properties): perché `telenor:hasLatency`/`telenor:bandwidthTbps` ecc. sono
-  proprietà nuove e indipendenti invece di riusare/sottoproprietà di
-  `intend:hasLatency`/`intend:requiresBandwidth` (già con `rdfs:domain
-  intend:Application` in `intend-application.ttl`): un `rdfs:domain` già fissato
-  su una proprietà si applica cumulativamente a ogni suo riuso nel grafo caricato
-  — riusarla per `telenor:NetworkLink` avrebbe fatto inferire (erroneamente) che
-  ogni NetworkLink è anche un'Application. Non è un problema teorico: è la stessa
-  ragione per cui `fill:ipAddress` (estensione FILL) è una proprietà indipendente
-  invece di una sotto-proprietà di qualcosa con dominio incompatibile.
-- **`examples/telenor-network-data.ttl`** (intestazione del file): 40 collegamenti
-  senza banda misurata e 34 senza tasso di errore pacchetti nella fonte reale
-  ("nan Tbit/s"/"nan packets/s") — omessi (non asserito il dato, non fabbricato
-  uno zero), non gli stessi 40≠34 collegamenti (verificato via script); vedi
-  `queries/12-telenor-links-missing-data.rq` per renderlo interrogabile invece di
-  solo documentato in un commento.
-- **`extensions/intend-gate-extension.ttl`**: perché `gate:Microservice` NON
-  introduce una propria proprietà di dipendenza — usa direttamente
-  `intend:dependsOn` (Application→Application) invece di dichiarare una
-  sotto-proprietà come `fill:requires`/`fill:calls`. A differenza di FILL
-  (dominio/range più stretti di quelli generici) e di Telenor (`hasLatency`
-  ecc. avevano bisogno di proprietà indipendenti per evitare inquinamento del
-  dominio), qui il dominio/range di `intend:dependsOn` combacia esattamente una
-  volta che `gate:Microservice` è sottoclasse di `intend:Application` — nessuna
-  proprietà nuova serve. `gate:KafkaTopic` è promossa a individuo di prima classe
-  invece di restare una stringa (come nella fonte), per rendere interrogabile il
-  grafo produttore/consumatore (query 13-14).
-- **`examples/gate-microservices-data.ttl`** (intestazione del file): diversi
-  `gate:Parameter` hanno più di un valore `gate:description` (fino a 6) — lo
-  stesso nome di parametro ricorre in più microservizi e la fonte sembra fondere
-  la descrizione di ogni occorrenza in ogni altra occorrenza dello stesso nome;
-  tutte le descrizioni sono state preservate, nessuna scartata o scelta come
-  "quella giusta". Due apparenti disallineamenti singolare/plurale nei nomi dei
-  topic (`object_in_zone_detection` vs `...detections`, `traffic_jam_detector`
-  vs `...detections`) sono stati mantenuti come topic distinti, non uniti — sono
-  esattamente la causa dell'unico caso in cui `intend:dependsOn` esplicito e il
-  grafo di flusso implicito via topic Kafka non coincidono (verificato via
-  `queries/14-gate-dependson-vs-topic-flow.rq`).
+### Competency questions and where they are answered
 
-## Come estendere l'ontologia
+The numbers are those of Section 3. The FILL rows correspond to Table 2; the Telenor
+rows are additional.
 
-`extensions/intend-fill-extension.ttl`, `intend-telenor-extension.ttl` e
-`intend-gate-extension.ttl` sono tre esempi completi di estensione di dominio,
-ciascuno con un problema di modellazione diverso già risolto e documentato nel
-file stesso: sotto-proprietà con dominio/range più stretti (FILL), proprietà
-nuove e indipendenti per evitare di inquinare il dominio di proprietà core già
-vincolate (Telenor), riuso diretto di una proprietà core quando dominio/range
-combaciano già (GATE, `intend:dependsOn`). Tutte e tre aggiungono classi e
-proprietà definite come sottoclassi/sotto-proprietà (o riusi diretti) di
-termini `intend:` core, senza toccare nulla sotto `ontology/modules/`. Per il
-tuo dominio:
-1. Crea un nuovo file in `extensions/` con `owl:imports <https://w3id.org/intend/ontology>`.
-2. Aggiungi le tue classi come `rdfs:subClassOf` della classe INTEND pertinente
+| Group | Competency question | Answered by | Data |
+|---|---|---|---|
+| Intents and the cloud continuum | 1. Performance requirements with cost-constrained edge and cloud resources | not covered by the example data | |
+| | 2. Adapting to changing network conditions | not covered by the example data | |
+| | 3. Deploying AI inference under time and energy constraints | not covered by the example data | |
+| Resource | Machines owned by a user and their type | query 05 | FILL |
+| | 1. Clusters with the most GPUs and CPUs | query 10 | Telenor |
+| | 2. Most energy-efficient cluster | not covered by the example data | |
+| | 3. Latency between two clusters | query 15 | Telenor |
+| | 4. Clusters with the required bandwidth (> 20 Tbit/s) | query 16 | Telenor |
+| | 5. Resources that use renewable energy | query 11 | Telenor |
+| Application | 1. Applications that can run on a resource | query 17 (Listing 1(b)), query 01 | FILL |
+| | 2. Deployments that satisfy a latency constraint | not covered by the example data | |
+| | 3. Dependencies between applications | queries 02 and 09 | FILL |
+| | 4. Energy consumption of deployment strategies | not covered by the example data | |
+| Intent translation | 1. From an intent to deployment decisions | query 18 (Listing 1(c)), query 03, rule R2 | FILL |
+| | 2. Trade-offs between performance, cost and sustainability | not covered by the example data | |
+| | 3. Feasibility of an intent | query 04, rules R1a and R1b | FILL |
+| Intent lifecycle | Owner, handler and derivation of each intent; reports; components of the Workflow | queries 06, 07 and 08; `shapes/` | FILL |
+
+## SHACL rules and constraints (`rules/`)
+
+`rules/intend-fill-rules.ttl` contains the rules and constraints listed in Table 2:
+
+| Name | Type | What it does |
+|---|---|---|
+| R1a | rule | the intent is feasible: the service is offered for the type of the machine (`rule:feasibleOn`) |
+| R1b | rule | the intent is not feasible: the service is not offered for that type (`rule:infeasibleOn`) |
+| R2 | rule | the containers the intent needs on its machine (`rule:needsContainer`) |
+| C1 | constraint | a system intent refers to a service and to a machine owned by the user it comes from |
+| C2 | constraint | the service is offered for the type of the machine |
+| C3 | constraint | no deployed container is superfluous or unavailable for the type of the machine |
+| C4 | constraint | no needed container is missing |
+
+A *system intent* is an intent that deploys (`intend:deploys`) at least one container.
+
+The rules use SHACL Advanced Features (`pyshacl` with `advanced=True`). The
+constraints are standard SHACL-SPARQL and do not depend on the rules, so they also
+work when `jsonld/rules/intend-fill-rules.jsonld` is loaded into inGraph together with
+the shapes.
+
+## Modelling decisions
+
+Every choice that is not obvious is explained **in the file itself**, in a comment
+next to the axiom or in the header. The main ones are:
+
+**Core ontology**
+
+- **`ontology/external/tio-reference.ttl`**: why TIO is a local stub and not an
+  `owl:imports` of the TM Forum files, which require a membership, and how to replace
+  it if you have the official files.
+- **`ontology/modules/intend-resource.ttl`** and **`intend-application.ttl`**: the
+  relation between applications and resources is described from both sides in Sections
+  5.1.3 and 5.1.4. It is encoded as a pair of inverse properties, `intend:executesOn`
+  and `intend:hosts` (Section 6.2).
+- **`ontology/modules/intend-intent.ttl`**: why `intend:hasTarget` and
+  `intend:hasCondition` have no `rdfs:domain`. They can be attached to an intent or to
+  one of its expectations (Figure 3). The cardinalities are in
+  `shapes/intend-shapes-intent.ttl`.
+- **`shapes/intend-shapes-resource.ttl`**: why the cardinality of `intend:consistsIn`
+  in Figure 2 (one or more business resources, zero or more customer resources) is not
+  checked on every `Resource`, but only on the top-level resource pool of a
+  deployment. `data:FillContinuum` in `examples/fill-instance-data.ttl` is an example.
+
+**FILL**
+
+- **`extensions/intend-fill-extension.ttl`**: why `fill:MachineType` is distinct from
+  `fill:Machine`. The first is a catalogue entry, with its own services and
+  containers; the second is a unit owned by a customer, such as MA-01.
+  `fill:hasAvailableContainer` is asserted and not derived from the other properties,
+  because the source lists containers that the chain service, product component,
+  container does not reach.
+- **`rules/intend-fill-rules.ttl`**: how the user, the machine and the service of an
+  intent are found without adding anything to the extension or to the example data.
+  The machine is recognised by its label (e.g. "MA-01") in the text of the Target,
+  which is the only place where the data record it.
+- **`examples/fill-catalog-data.ttl`**: the catalogue comes from a real FILL knowledge
+  graph. The header lists the anomalies of the source and how they were handled,
+  without inventing the missing data.
+- **`examples/fill-instance-data.ttl`**: which data come from the paper (users and
+  machines, Figure 5) and which are illustrative: the roles and permissions of Pablo,
+  Mary and Amira, and the types of MA-02 and MA-04, because the catalogue has no
+  Machine6 and Machine7. The containers of the example intents are computed from the
+  real catalogue.
+
+**Telenor**
+
+- **`extensions/intend-telenor-extension.ttl`**, classes: `telenor:EdgeCluster` is a
+  subclass of both `intend:EdgeDevice` (its position in the continuum) and
+  `intend:BusinessResource` (who provides it). `telenor:NetworkLink` is not an
+  `intend:Resource`: a link does not host other entities, as a `sosa:Platform` does,
+  and `intend:consistsIn` expresses composition, not network adjacency.
+- **`extensions/intend-telenor-extension.ttl`**, datatype properties:
+  `telenor:latencyMs`, `telenor:bandwidthTbps` and the others are independent
+  properties. `intend:hasLatency` and `intend:requiresBandwidth` have
+  `intend:Application` as their domain, so reusing them would imply that every network
+  link is an application.
+- **`examples/telenor-network-data.ttl`**: in the source, 40 links have no measured
+  bandwidth and 34 have no packet error rate. The missing values are left out, not
+  replaced with zero. Query 12 lists these links.
+
+**GATE**
+
+- **`extensions/intend-gate-extension.ttl`**: `gate:Microservice` uses
+  `intend:dependsOn` directly, because its domain and range already fit.
+  `gate:KafkaTopic` is a class, while topics are plain strings in the source, so that
+  producers and consumers can be queried (queries 13 and 14).
+- **`examples/gate-microservices-data.ttl`**: some parameters have several
+  descriptions (up to 6), because the source merges those of parameters with the same
+  name; all of them are kept. Two pairs of topic names differ only slightly
+  (`object_in_zone_detection` and `object_in_zone_detections`, `traffic_jam_detector`
+  and `traffic_jam_detections`) and are kept as distinct topics. The second pair
+  explains the only case in which the explicit dependencies and those implied by the
+  topics disagree (query 14).
+
+## Extending the ontology
+
+The three extensions are complete examples, and each one solves a different modelling
+problem:
+
+- **FILL**: sub-properties with a narrower domain and range than the core ones;
+- **Telenor**: new independent properties, where the domain of the core ones does not
+  fit;
+- **GATE**: direct reuse of a core property that already fits.
+
+None of them changes the files in `ontology/modules/`. To add your own domain:
+
+1. Create a new file in `extensions/` with
+   `owl:imports <https://w3id.org/intend/ontology>`.
+2. Declare your classes as `rdfs:subClassOf` the relevant INTEND class
    (`intend:Resource`, `intend:Application`, `intend:User`, ...).
-3. Aggiungi le tue proprietà come `rdfs:subPropertyOf` della proprietà INTEND
-   pertinente quando esiste un parallelo semantico (vedi `fill:runsOn
-   rdfs:subPropertyOf intend:executesOn` come modello).
-4. Scrivi le shape SHACL corrispondenti in un nuovo file sotto `shapes/`.
-5. Rilancia `python scripts/validate.py` per verificare che tutto continui a essere
-   sintatticamente corretto e conforme.
+3. Declare your properties as `rdfs:subPropertyOf` the relevant INTEND property when
+   the meaning matches and the domain and range are narrower. `fill:runsOn`, a
+   sub-property of `intend:executesOn`, is a model to follow.
+4. Write the SHACL shapes in a new file in `shapes/`.
+5. Add the new files to the lists at the top of `scripts/validate.py` and
+   `scripts/generate_jsonld.py`. `validate.py` finds the files in `shapes/`, `rules/`
+   and `queries/` by itself.
+6. Run `python scripts/validate.py` to check that everything still parses and
+   conforms.
 
-## Limiti noti
+## Known limitations
 
-- Il namespace `tio:` in `ontology/external/tio-reference.ttl` è una ricostruzione
-  locale best-effort, non il file ufficiale TM Forum TIO v3.6.0 (non liberamente
-  distribuibile). Sostituiscilo se hai accesso alla membership TM Forum.
-- Le proprietà osservabili (`Throughput`, `Latency`, `Bandwidth`, ...) sono
-  modellate nella TBox ma non popolate nell'esempio FILL, perché la validazione
-  del paper (Sez. 6) verte su selezione di servizi/container, non su vincoli di
-  performance quantitativi.
-- `examples/fill-catalog-data.ttl` contiene un `Container30` senza componente
-  padre assegnato (nella fonte il suo `isContainerOf` puntava a se stesso — un
-  bug della fonte, non corretto inventando dati) e due Service (Data Xplorer,
-  Thermo Stability) senza componenti collegati — così come nella fonte.
-- Il catalogo FILL (`fill:requires`/`fill:calls`/`fill:offersService`/
-  `fill:compatibleWithMachineType`/`fill:hasAvailableContainer`) è ora popolato
-  con dati reali (era il gap principale segnalato nelle revisioni precedenti);
-  manca ancora un livello "cliente" reale nel KG fornito (utenti, macchine
-  possedute) — quello resta l'esempio illustrativo Pablo/Mary/Amira basato sulla
-  Fig. 6 del paper, con i tipi macchina riassegnati a valori realmente esistenti
-  nel catalogo (vedi header di `examples/fill-instance-data.ttl`).
-- `examples/telenor-network-data.ttl` non ha dati né di utenti/intent né di
-  applicazioni deployate — è puro livello Resource (catalogo infrastrutturale),
-  a differenza di FILL che copre anche Intent/Workflow. Il costo (`aeros:
-  costOfCompute`, migrato come `telenor:costOfCompute`) non specifica valuta o
-  unità nella fonte: preservato come numero grezzo, utilizzabile solo per
-  confronti relativi tra cluster, non come costo assoluto.
-- `examples/gate-microservices-data.ttl`, come Telenor, non ha dati di
-  utenti/intent — è puro livello Application (catalogo di microservizi). Nella
-  fonte, `gate:chartRepository` è presente solo per 8 dei 16 microservizi
-  (esattamente quelli che sono target di almeno un `intend:dependsOn` di un
-  altro microservizio — correlazione verificata via script, non imposta come
-  regola di validazione). Le richieste/limiti CPU/memoria Kubernetes sono
-  identici per tutti e 16 i microservizi in questo snapshot (0.1/1 core,
-  512Mi/4Gi) — il modello (`gate:requestsCpuCores`/`gate:limitsCpuCores`/
-  `gate:requestsMemoryMiB`/`gate:limitsMemoryMiB`) supporta valori diversi per
-  future evoluzioni della pipeline, anche se i dati attuali non li mostrano.
-  `gate:dataType` sui parametri è l'annotazione di tipo Python della fonte
-  (es. `"Union[int, NoneType]"`), non un tipo XSD.
+- **TIO**: the `tio:` namespace in `ontology/external/tio-reference.ttl` is a
+  best-effort local reconstruction, not the official TM Forum TIO v3.6.0, which cannot
+  be freely redistributed.
+- **Performance values**: `intend:Throughput`, `intend:Latency`, `intend:Bandwidth`
+  and the other performance classes are defined in the ontology but not used in the
+  FILL example, because the validation in Section 7 is about selecting services and
+  containers.
+- **FILL catalogue**: as in the source, Container30 has no parent product component,
+  and the services Data Xplorer and Thermo Stability require no component.
+- **FILL users**: the catalogue is real, but the knowledge graph provided by FILL does
+  not include customers. Pablo, Mary, Amira and their machines are an illustrative
+  example based on Figure 5.
+- **Telenor**: the data describe the infrastructure only, without users, intents or
+  deployed applications. The source gives no currency or unit for
+  `telenor:costOfCompute`, so use it only to compare clusters with each other.
+- **GATE**: the data describe the microservices only, without users or intents.
+  `gate:chartRepository` is present for 8 of the 16 microservices, the same ones that
+  another microservice depends on. The Kubernetes CPU and memory requests and limits
+  are the same for all 16. `gate:dataType` contains the Python type annotation of the
+  source (e.g. `"Union[int, NoneType]"`), not an XSD datatype.

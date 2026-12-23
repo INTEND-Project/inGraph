@@ -11,7 +11,7 @@ inGraph builds and maintains the Knowledge Graphs (KGs) of the INTEND use cases.
 
 | Folder | What it is | Docs |
 |---|---|---|
-| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes<br>• example KGs aligned to the ontology<br>• SPARQL competency queries<br>• a JSON-LD copy | [README](INTEND-ontology/README.md) (Italian) |
+| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes, rules and constraints<br>• example KGs aligned to the ontology<br>• SPARQL competency queries<br>• a JSON-LD copy | [README](INTEND-ontology/README.md) |
 | [`gui/inGraph/`](gui/inGraph/) | The inGraph application: Flask REST API + web interface + Docker setup | [README](gui/inGraph/README.md), [API reference](gui/inGraph/API.md), [OpenAPI / Swagger](gui/inGraph/openapi.yaml) |
 
 ## Features
@@ -96,7 +96,7 @@ cd INTEND-ontology
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r scripts/requirements.txt
 python scripts/validate.py              # parse every .ttl file + SHACL validation
-python scripts/validate.py --queries    # same, plus the 14 competency queries
+python scripts/validate.py --queries    # same, plus the 18 SPARQL queries
 ```
 
 ## Knowledge graphs
@@ -121,6 +121,7 @@ INTEND-ontology/
 ├── ontology/            core ontology (intend.ttl) and its modules
 ├── extensions/          FILL, Telenor and GATE extensions
 ├── shapes/              SHACL shapes, one file per module / extension
+├── rules/               SHACL rules and constraints on the FILL intents
 ├── examples/            KGs aligned to the ontology (Turtle)
 ├── queries/             SPARQL competency queries
 ├── scripts/             validate.py, generate_jsonld.py
