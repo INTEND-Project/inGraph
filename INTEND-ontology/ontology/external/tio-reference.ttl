@@ -17,8 +17,7 @@
 #
 #  To keep the INTEND ontology self-contained and usable offline, this
 #  file declares a MINIMAL, BEST-EFFORT reconstruction of the handful of
-#  TIO terms that the INTEND paper explicitly names and relies on
-#  (Sections 5.1.1 and Figure 3): Intent, IntentManager, Expectation,
+#  TIO terms: Intent, IntentManager, Expectation,
 #  Target, Condition, and their three report counterparts.
 #
 #  THIS IS NOT THE OFFICIAL TM FORUM NAMESPACE. The namespace below
