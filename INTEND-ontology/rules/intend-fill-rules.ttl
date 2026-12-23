@@ -56,7 +56,7 @@
 <https://w3id.org/intend/rules/fill> a owl:Ontology ;
     rdfs:label "INTEND Ontology - FILL rules and constraints"@en ;
     owl:imports <https://w3id.org/intend/extensions/fill> ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "1.0.0" ;
     sh:declare
         [ sh:prefix "intend" ; sh:namespace "https://w3id.org/intend/ontology#"^^xsd:anyURI ] ,
         [ sh:prefix "fill" ;   sh:namespace "https://w3id.org/intend/extensions/fill#"^^xsd:anyURI ] ,

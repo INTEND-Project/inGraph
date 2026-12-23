@@ -56,7 +56,7 @@
     rdfs:label "INTEND Ontology - FILL example instance data"@en ;
     owl:imports <https://w3id.org/intend/extensions/fill> ,
                 <https://w3id.org/intend/examples/fill-catalog> ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Roles and Permissions (Section 7.1.1)

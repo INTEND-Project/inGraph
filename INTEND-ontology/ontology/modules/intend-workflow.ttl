@@ -23,7 +23,7 @@
 <https://w3id.org/intend/ontology/workflow> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Workflow module"@en ;
     owl:imports <http://www.w3.org/ns/prov#> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Classes — top level

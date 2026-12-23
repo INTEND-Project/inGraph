@@ -154,7 +154,7 @@
       "owl:imports": {
         "@id": "sosa:"
       },
-      "owl:versionInfo": "0.1.0",
+      "owl:versionInfo": "1.0.0",
       "rdfs:label": {
         "@language": "en",
         "@value": "INTEND Ontology - Resource module"

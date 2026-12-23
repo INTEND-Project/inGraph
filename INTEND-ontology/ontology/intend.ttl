@@ -43,7 +43,7 @@ TIO, W3C PROV-O, FOAF and SOSA."""@en ;
                      "Ioan Toma", "Hyunwhan Joe", "Hong-Gee Kim", "Alexandre Ulisses",
                      "Ahmed Khalid" ;
     dcterms:source "INTEND HORIZON Research and Innovation Action 101135576" ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "1.0.0" ;
     owl:imports <https://w3id.org/intend/ontology/intent> ,
                 <https://w3id.org/intend/ontology/user> ,
                 <https://w3id.org/intend/ontology/resource> ,

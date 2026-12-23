@@ -179,7 +179,7 @@
           "@id": "https://w3id.org/intend/ontology/intent"
         }
       ],
-      "owl:versionInfo": "0.1.0",
+      "owl:versionInfo": "1.0.0",
       "rdfs:label": {
         "@language": "en",
         "@value": "INTEND Ontology - User module"

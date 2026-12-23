@@ -35,7 +35,7 @@
 <https://w3id.org/intend/extensions/gate> a owl:Ontology ;
     rdfs:label "INTEND Ontology - GATE microservices domain extension"@en ;
     owl:imports <https://w3id.org/intend/ontology> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Classes

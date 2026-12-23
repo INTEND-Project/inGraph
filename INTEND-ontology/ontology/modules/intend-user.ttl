@@ -29,7 +29,7 @@
     owl:imports <http://xmlns.com/foaf/0.1/> ,
                 <http://www.w3.org/ns/org#> ,
                 <https://w3id.org/intend/ontology/intent> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Classes

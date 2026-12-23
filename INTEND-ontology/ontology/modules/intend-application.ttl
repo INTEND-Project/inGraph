@@ -21,7 +21,7 @@
 <https://w3id.org/intend/ontology/application> a owl:Ontology ;
     rdfs:label "INTEND Ontology - Application module"@en ;
     owl:imports <http://www.w3.org/ns/prov#> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Classes

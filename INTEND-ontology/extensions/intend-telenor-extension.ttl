@@ -33,7 +33,7 @@
     rdfs:label "INTEND Ontology - Telenor edge-network domain extension"@en ;
     owl:imports <https://w3id.org/intend/ontology> ,
                 <http://www.w3.org/2003/01/geo/wgs84_pos#> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "1.0.0" .
 
 #################################################################
 # Classes
