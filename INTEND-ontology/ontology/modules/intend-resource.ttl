@@ -8,7 +8,7 @@
 #################################################################
 #
 #  INTEND Ontology — Resource module
-#  Source: Balzotti et al., "The INTENT Ontology", Section 5.1.3 + Figure 4.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.3 + Figure 4.
 #
 #  NOTE on `executesOn`: the paper defines this property twice with
 #  *opposite* domain/range — Resource -> Application in Section 5.1.3,

@@ -9,12 +9,12 @@
 #################################################################
 #
 #  INTEND Ontology — Intent module
-#  Source: Balzotti et al., "The INTENT Ontology", Section 5.1.1.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.1.
 #
 #  Modeling convention used throughout this project: the paper tags every
 #  term with the vocabulary it comes from, e.g. `hasExpectation{tio}` vs
-#  `hasIntentReport{intent}`. {tio}/{foaf}/{org}/{sosa}/{prov} tags are
-#  implemented as *direct reuse* of the external term; {intent} tags are
+#  `hasIntentReport{intend}`. {tio}/{foaf}/{org}/{sosa}/{prov} tags are
+#  implemented as *direct reuse* of the external term; {intend} tags are
 #  implemented as native `intend:` terms (occasionally as
 #  rdfs:subPropertyOf/subClassOf of an external term when the paper draws
 #  an explicit parallel).

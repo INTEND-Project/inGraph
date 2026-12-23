@@ -16,7 +16,7 @@
 #  ------------------------------------
 #  Concrete OWL implementation of the ontology described in:
 #  Balzotti, Firmani, Leotta, Piermartini, Rossi, Pietsch, Frascolla,
-#  Song, Roman, Dautov, Toma, Joe, Kim, Ulisses. "The INTENT Ontology:
+#  Song, Roman, Dautov, Toma, Joe, Kim, Ulisses. "The INTEND Ontology:
 #  An Ontology for Intent-based Data Operation in the Computing Continuum."
 #  Developed within the HORIZON project 101135576 INTEND.
 #

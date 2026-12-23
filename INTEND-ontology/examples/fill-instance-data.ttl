@@ -12,7 +12,7 @@
 #################################################################
 #
 #  FILL GmbH instance data (ABox)
-#  Source: Balzotti et al., "The INTENT Ontology", Section 6 (Validation),
+#  Source: Balzotti et al., "The INTEND Ontology", Section 6 (Validation),
 #  for the users/machines/workflow layer; examples/fill-catalog-data.ttl
 #  (migrated from a real FILL knowledge graph, supplied 2026-08-25) for
 #  the service/component/container/machine-type catalog referenced below.

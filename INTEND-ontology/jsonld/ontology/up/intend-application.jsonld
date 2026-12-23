@@ -26,7 +26,7 @@
     {
       "@id": "intend:dependsOn",
       "@type": "owl:ObjectProperty",
-      "rdfs:comment": "Generic dependency relationship between two Applications, needed to represent\n\"complex workflows and alternative execution strategies\" and multi-step data\nprocessing pipelines (Section 5.1.4 prose; Application competency question #3). The\npaper does not give this relation an explicit {intent}-tagged name of its own — domain\nextensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`) should\ndeclare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.",
+      "rdfs:comment": "Generic dependency relationship between two Applications, needed to represent\n\"complex workflows and alternative execution strategies\" and multi-step data\nprocessing pipelines (Section 5.1.4 prose; Application competency question #3). The\npaper does not give this relation an explicit {intend}-tagged name of its own — domain\nextensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`) should\ndeclare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.",
       "rdfs:domain": {
         "@id": "intend:Application"
       },
@@ -173,7 +173,7 @@
     {
       "@id": "intend:name",
       "@type": "owl:DatatypeProperty",
-      "rdfs:comment": "The name or identifier of the application. Native intend: property (tagged {intent} in the paper), distinct from foaf:name used on User.",
+      "rdfs:comment": "The name or identifier of the application. Native intend: property (tagged {intend} in the paper), distinct from foaf:name used on User.",
       "rdfs:domain": {
         "@id": "intend:Application"
       },

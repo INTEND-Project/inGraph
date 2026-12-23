@@ -8,8 +8,8 @@
 #################################################################
 #
 #  INTEND Ontology — FILL domain extension
-#  Source: Balzotti et al., "The INTENT Ontology", Section 6.2 and
-#  Figure 5 ("Extension of INTENT ontology to FILL Company").
+#  Source: Balzotti et al., "The INTEND Ontology", Section 6.2 and
+#  Figure 5 ("Extension of INTEND ontology to FILL Company").
 #
 #  This module is a WORKED EXAMPLE of non-functional requirement #2
 #  ("easy to extend... without modifying the core structure"): it adds

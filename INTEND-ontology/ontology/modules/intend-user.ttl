@@ -9,11 +9,11 @@
 #################################################################
 #
 #  INTEND Ontology — User module
-#  Source: Balzotti et al., "The INTENT Ontology", Section 5.1.2.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.2.
 #
 #  Terms tagged {foaf}/{org} in the paper are reused directly below
 #  (foaf:name, foaf:mbox, foaf:firstName, foaf:lastName, org:Organization).
-#  Terms tagged {intent} are native intend: terms.
+#  Terms tagged {intend} are native intend: terms.
 #
 #  intend:User rdfs:subClassOf intend:IntentManager below implements
 #  Section 5.1.1: "The User, the Chatbot, and the Adapter can all act as

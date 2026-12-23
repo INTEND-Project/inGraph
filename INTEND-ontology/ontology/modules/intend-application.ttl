@@ -8,7 +8,7 @@
 #################################################################
 #
 #  INTEND Ontology — Application module
-#  Source: Balzotti et al., "The INTENT Ontology", Section 5.1.4 + Figure 4.
+#  Source: Balzotti et al., "The INTEND Ontology", Section 5.1.4 + Figure 4.
 #
 #  See ontology/modules/intend-resource.ttl header for the note on how
 #  `executesOn` (defined here, Application -> Resource) and `hosts`
@@ -63,7 +63,7 @@ intend:name a owl:DatatypeProperty ;
     rdfs:domain intend:Application ;
     rdfs:range xsd:string ;
     rdfs:label "name"@en ;
-    rdfs:comment "The name or identifier of the application. Native intend: property (tagged {intent} in the paper), distinct from foaf:name used on User." .
+    rdfs:comment "The name or identifier of the application. Native intend: property (tagged {intend} in the paper), distinct from foaf:name used on User." .
 
 intend:description a owl:DatatypeProperty ;
     rdfs:domain intend:Application ;
@@ -150,7 +150,7 @@ intend:dependsOn a owl:ObjectProperty ;
     rdfs:comment """Generic dependency relationship between two Applications, needed to represent
 "complex workflows and alternative execution strategies" and multi-step data
 processing pipelines (Section 5.1.4 prose; Application competency question #3). The
-paper does not give this relation an explicit {intent}-tagged name of its own — domain
+paper does not give this relation an explicit {intend}-tagged name of its own — domain
 extensions (e.g. extensions/intend-fill-extension.ttl, with `requires`/`calls`) should
 declare their specific dependency kinds as rdfs:subPropertyOf intend:dependsOn.""" .
 
