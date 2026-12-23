@@ -33,7 +33,7 @@ gui/inGraph/
 ├── docker-compose.yml            dev stack (GraphDB + hot-reloading web app)
 ├── docker-compose.prod.yml       production stack (built `production` image, no bind mounts)
 ├── docker-dev.ps1                Windows PowerShell helper for the commands below
-├── DOCKER_README.md, TUTORIAL.md more detail on Docker usage and on using the web interface (Italian)
+├── DOCKER_README.md              more detail on Docker usage (Italian)
 └── ontology_store/               created at runtime by /ontology/load (gitignored, see below)
 ```
 
@@ -77,8 +77,7 @@ For a production-like run (`docker-compose.prod.yml`: the Dockerfile's `producti
 that stack maps the web app to host port **80**, not 5050.
 
 See `DOCKER_README.md` for more Docker-specific detail (Windows PowerShell helper script,
-volume internals, troubleshooting container issues) and `TUTORIAL.md` for a walkthrough of
-the web interface itself.
+volume internals, troubleshooting container issues).
 
 ### Without Docker
 

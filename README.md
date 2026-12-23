@@ -136,7 +136,7 @@ gui/inGraph/
 
 The infrastructure is deployed in test mode at [http://notae-system.diag.uniroma1.it:5000/](http://notae-system.diag.uniroma1.it:5000/).
 
-Read the *Deployment* section of the [app README](gui/inGraph/README.md#deployment) before exposing it beyond local or test use. For production, use `docker-compose.prod.yml`: it turns debug mode off and runs the app as a non-root user.
+Read the *Conventions* section of the [API reference](gui/inGraph/API.md#conventions) before exposing it beyond local or test use. For production, use `docker-compose.prod.yml`: it turns debug mode off and runs the app as a non-root user.
 
 ## License
 
