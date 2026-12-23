@@ -1,0 +1,54 @@
+id,intent,category,test_focus,precision,recall,expected_containers,predicted_containers
+1,I fear I have some leakage in my machine MA-005700 and want to analyse the process.,1,Problem description,1,1,C1 C2 C3 C4 C5 C23 C25 C26,C1 C2 C3 C4 C5 C23 C25 C26
+2,I want to detect potential leakages in my machine MA-006418.,1,Paraphrase,1,1,C1 C2 C5 C6 C7 C10 C23 C24 C25 C26 C27 C28,C1 C2 C5 C6 C7 C10 C23 C24 C25 C26 C27 C28
+3,No changes in the machining programs should be unnoticed for MA-006418.,1,Problem description,1,1,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30
+4,I don't want to miss any program changes in my machine MA-006072.,1,Paraphrase,1,1,C1 C5 C6 C10 C11 C15 C17 C18 C30,C1 C5 C6 C10 C11 C15 C17 C18 C30
+5,Tools should be replaced based on their condition for MA-006418.,1,Problem description,1,1,C11 C12 C15 C16 C17 C18 C21 C22,C11 C12 C15 C16 C17 C18 C21 C22
+6,I want to extend the lifetime of the tools and replace them according to their condition. My machine is MA-005522.,1,Paraphrase,1,1,C11 C12 C17 C21,C11 C12 C17 C21
+7,I want to optimize the G-Code on my machine MA-005697,2,Direct service request,1,1,C31 C32 C33 C34 C39,C31 C32 C33 C34 C39
+8,I want to optimize my machine MA-006072 and reduce cycle time.,1,Problem description,1,1,C31 C33 C34 C35 C37 C38 C39,C31 C33 C34 C35 C37 C38 C39
+9,I want to optimize the G-Code on my machine MA-005700,5,Split assignment,1,1,,
+10,I want to have suggestions on how to reduce the cycle time on my machine MA-006422.,5,Split assignment,1,1,,
+11,My machine has IP address 192.168.8.002. I want to deploy service MACHINE STATE,2,Direct service request,1,1,C23 C24,C23 C24
+12,I want to have service MACHINE STATE on my machine with IP 10.4.200.001,1,Paraphrase,1,1,C23,C23
+13,I want to detect vibrations in my machine MA-005697.,4,Unsupported service,1,1,,
+14,I want to analyze whether there are vibrations in my machine MA-005934.,4,Unsupported service,1,1,,
+15,I need an analysis of the influence on temperature of my machine MA-005522.,4,Unsupported service,1,1,,
+16,There are a lot of messages on my machine MA-006072. I want to analyze them.,1,Problem description,1,1,C29,C29
+17,I need an analysis of all messages on my machine MA-006418.,1,Paraphrase,1,1,C29,C29
+18,Please monitor the compressed-air consumption of MA-005934 and alert me to unusual increases.,1,Paraphrase,1,1,C1 C2 C5 C6 C7 C10 C23 C24 C25 C26 C27 C28,C1 C2 C5 C6 C7 C10 C23 C24 C25 C26 C27 C28
+19,The media usage on machine MA-005699 looks higher than usual. I want to find the cause.,1,Problem description,1,1,C1 C2 C3 C4 C5 C23 C25 C26,C1 C2 C3 C4 C5 C23 C25 C26
+20,Deploy ENERGY TRACKER to the machine at 192.168.10.002.,2,Direct service request,1,1,C1 C2 C3 C4 C5 C23 C25 C26,C1 C2 C3 C4 C5 C23 C25 C26
+21,"I need an overview of whether MA-006422 is currently running, idle, or stopped.",1,Problem description,1,1,C23,C23
+22,Install MACHINE STATE on 10.2.45.01.,2,Direct service request,1,1,C23,C23
+23,Can I see the current production status for the SyQ machine MA-006418?,2,Machine type + MA,1,1,C23 C24,C23 C24
+24,I want a transparent record of all components produced and their process steps on MA-005697.,1,Problem description,1,1,C1 C2 C5 C11 C12 C17 C19 C29 C30,C1 C2 C5 C11 C12 C17 C19 C29 C30
+25,Show me the messages and tool usage associated with each component from MA-006072.,3,Cross-feature wording,1,1,C1 C5 C6 C10 C11 C15 C17 C18 C19 C20 C29 C30,C1 C5 C6 C10 C11 C15 C17 C18 C19 C20 C29 C30
+26,Deploy PROD DATA to 10.4.200.002.,2,Direct service request,1,1,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C19 C20 C29 C30,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C19 C20 C29 C30
+27,How efficiently was MA-005700 utilized during the selected production period?,1,Problem description,1,1,C1 C2 C3 C4 C5 C23,C1 C2 C3 C4 C5 C23
+28,I need to identify bottlenecks and unused capacity on MA-005522.,1,Paraphrase,1,1,C1 C2 C5 C23,C1 C2 C5 C23
+29,Please install KPI ANALYZER on the machine with IP 192.168.6.001.,2,Direct service request,1,1,C1 C2 C3 C4 C5 C23,C1 C2 C3 C4 C5 C23
+30,"Which alarms occur most often on MA-005934, and which ones indicate actual problems?",1,Problem description,1,1,C29,C29
+31,There are recurring fault messages on MA-005699. Please analyze their frequency.,1,Paraphrase,1,1,C29,C29
+32,Make ALARM ANALYZER available on 192.168.8.002.,2,Direct service request,1,1,C29,C29
+33,I need to compare the utilization of MA-006418 across different shifts.,1,Problem description,1,1,C1 C2 C5 C6 C7 C10 C23 C24,C1 C2 C5 C6 C7 C10 C23 C24
+34,Show which production steps on MA-005697 generate the most recurring messages.,3,Cross-feature wording,1,1,C1 C2 C5 C11 C12 C17 C19 C29 C30,C1 C2 C5 C11 C12 C17 C19 C29 C30
+35,I need a complete audit trail of every NC program modification on MA-005700.,1,Paraphrase,1,1,C1 C2 C3 C4 C5 C11 C12 C17 C30,C1 C2 C3 C4 C5 C11 C12 C17 C30
+36,"Who changed the machining program on MA-005522, and what was changed?",1,Problem description,1,1,C1 C2 C5 C11 C12 C17 C30,C1 C2 C5 C11 C12 C17 C30
+37,Deploy PROGRAM HISTORY to 10.2.45.02.,2,Direct service request,1,1,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30
+38,Suggest changes to the machining code of MA-006422 to shorten its cycle.,1,Paraphrase,1,1,,
+39,I want to find inefficient movements in the G-code running on MA-005699.,1,Problem description,1,1,,
+40,Install G-CODE ANALYZER at IP 192.168.10.002.,2,Direct service request,1,1,,
+41,The cycle time of MA-006072 has increased. Check the machining code for optimization potential.,1,Problem description,1,1,C31 C33 C34 C35 C37 C38 C39,C31 C33 C34 C35 C37 C38 C39
+42,I want to know which NC program changes preceded the recent production issues on MA-006418.,3,Cross-feature wording,1,1,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C30
+43,Compare the wear of tools of the same type on MA-005697.,1,Problem description,1,1,C11 C12 C17 C21,C11 C12 C17 C21
+44,Tell me when the tools on MA-006422 should be replaced before quality declines.,1,Paraphrase,1,1,,
+45,Analyze whether unusual media consumption on MA-005700 occurs only during production or also while idle.,1,Problem description,1,1,C1 C2 C3 C4 C5 C23 C25 C26,C1 C2 C3 C4 C5 C23 C25 C26
+46,Which components produced on MA-005934 were associated with the most alarms?,3,Cross-feature wording,1,0.0625,C1 C2 C5 C6 C7 C10 C11 C12 C15 C16 C17 C18 C19 C20 C29 C30,C29
+47,Please provide the utilization and efficiency of MA-005699 for the last selected production interval.,1,Paraphrase,1,1,C1 C2 C3 C4 C5 C23,C1 C2 C3 C4 C5 C23
+48,Deploy TOOL PERFORMANCE on the machine at 192.168.6.001.,2,Direct service request,1,1,,
+49,Please optimize the state machine in our software for MA-005697.,4,Keyword trap,0,1,,C23
+50,I need camera-based surface-defect detection on MA-006418.,4,Unsupported service,1,1,,
+51,Please deploy THERMO STABILITY on MA-005522.,4,Unavailable service,1,1,,
+52,I want FINGERPRINT installed on 192.168.8.002.,4,Unavailable service,1,1,,
+53,The program history of our employee training should be archived for MA-005522.,4,Keyword trap,0,1,,C1 C2 C5 C11 C12 C17 C30

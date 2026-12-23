@@ -37,6 +37,8 @@ examples/
   gate-microservices-data.ttl      16 Kubernetes/Helm microservices, 18 Kafka topics, 219 configuration parameters (Sofia)
 queries/
   NN-*.rq                          18 SPARQL queries, one per file
+evaluation/
+  fill-intents-results.csv         the 53 validation intents of the FILL use case, with the results of the evaluation
 scripts/
   validate.py                      parses every file, runs SHACL validation, rules and queries
   generate_jsonld.py               regenerates jsonld/ from the .ttl files
@@ -168,6 +170,14 @@ constraints are standard SHACL-SPARQL and do not depend on the rules, so they al
 work when `jsonld/rules/intend-fill-rules.jsonld` is loaded into inGraph together with
 the shapes.
 
+## Evaluation results (`evaluation/`)
+
+[`evaluation/fill-intents-results.csv`](evaluation/fill-intents-results.csv) lists the 53
+validation intents of the FILL use case (Section 7.3). For each one it gives the
+category, the expected and the predicted containers, and precision and recall
+(Section 7.4). The [evaluation README](evaluation/README.md) describes the columns and
+summarises the results by category.
+
 ## Modelling decisions
 
 Every choice that is not obvious is explained **in the file itself**, in a comment
@@ -278,7 +288,9 @@ None of them changes the files in `ontology/modules/`. To add your own domain:
   FILL example, because the validation in Section 7 is about selecting services and
   containers.
 - **FILL catalogue**: as in the source, Container30 has no parent product component,
-  and the services Data Xplorer and Thermo Stability require no component.
+  and the services Data Xplorer and Thermo Stability require no component. The
+  queries therefore never return Container30, while the evaluation expects it for Prod
+  Data and Program History (see the [evaluation README](evaluation/README.md)).
 - **FILL users**: the catalogue is real, but the knowledge graph provided by FILL does
   not include customers. Pablo, Mary, Amira and their machines are an illustrative
   example based on Figure 5.

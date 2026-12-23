@@ -11,7 +11,7 @@ inGraph builds and maintains the Knowledge Graphs (KGs) of the INTEND use cases.
 
 | Folder | What it is | Docs |
 |---|---|---|
-| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes, rules and constraints<br>• example KGs aligned to the ontology<br>• SPARQL competency queries<br>• a JSON-LD copy | [README](INTEND-ontology/README.md) |
+| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes, rules and constraints<br>• example KGs aligned to the ontology<br>• SPARQL competency queries<br>• the 53 FILL validation intents and their results<br>• a JSON-LD copy | [README](INTEND-ontology/README.md), [evaluation results](INTEND-ontology/evaluation/README.md) |
 | [`gui/inGraph/`](gui/inGraph/) | The inGraph application: Flask REST API + web interface + Docker setup | [README](gui/inGraph/README.md), [API reference](gui/inGraph/API.md), [OpenAPI / Swagger](gui/inGraph/openapi.yaml) |
 
 ## Features
@@ -124,8 +124,9 @@ INTEND-ontology/
 ├── rules/               SHACL rules and constraints on the FILL intents
 ├── examples/            KGs aligned to the ontology (Turtle)
 ├── queries/             SPARQL competency queries
+├── evaluation/          the 53 FILL validation intents and their results
 ├── scripts/             validate.py, generate_jsonld.py
-└── jsonld/              JSON-LD copy of all of the above (generated)
+└── jsonld/              JSON-LD copy of all the .ttl files (generated)
 
 gui/inGraph/
 ├── inGraphApp.py        Flask app: REST API + web interface
