@@ -105,8 +105,6 @@ The FILL and Telenor KGs aligned to the INTEND ontology are in `INTEND-ontology/
 - Turtle, the source files, in [`examples/`](INTEND-ontology/examples/);
 - JSON-LD, in [`jsonld/examples/`](INTEND-ontology/jsonld/examples/).
 
-The Telenor data is synthetic and comes from [INTEND-Project/5G4Data-public](https://github.com/INTEND-Project/5G4Data-public/tree/main/Synthetic-Infrastructure-Data-Generation).
-
 
 ## Repository layout
 

@@ -463,9 +463,6 @@ paths:
         so names must be unique within each field. The ontology is kept on disk
         (`ontology_store/`) and survives restarts; it is not written into GraphDB.
 
-        Note: if you load all three domains' shapes and validate a single-domain KG, the FILL /
-        Telenor aggregate shapes (which target one fixed node each) report a violation on the
-        other domain's node. Load only the shapes of the domain you are checking to avoid it.
       operationId: loadOntology
       requestBody:
         required: true
@@ -547,9 +544,6 @@ paths:
         Validates the file together with the loaded TBox, not the repository's content.
         Runs without RDFS inference, so data must state its rdf:types explicitly.
 
-        With all three domains' shapes loaded, each example KG gets a violation on the other
-        domain's fixed node (FILL: TelenorNordicContinuum; Telenor: FillContinuum).
-        With only the core + Telenor shapes, the Telenor file conforms.
       operationId: validateKg
       requestBody:
         required: true

@@ -139,15 +139,7 @@ curl -X POST http://localhost:5050/validate \
   -F "file=@../../INTEND-ontology/jsonld/examples/telenor-network-data.jsonld"
 ```
 
-Observed result: **`conforms: false`, 1 violation**, on the node
-`fill-data#FillContinuum` — nothing about Telenor itself.
 
-**Say this (this is the teaching moment of the demo):** "This isn't a bug in the Telenor
-data — we also loaded FILL's shapes, and one of them checks one specific node
-(`data:FillContinuum`) regardless of whether the file we're validating defines it or not.
-We're only validating Telenor, so that node simply isn't there: the violation flags an
-absence, not a modeling error. We fix it in step 9 by scoping the loaded ontology down to
-just the domain we actually care about."
 
 ### 6. Upload the KG into the repository
 

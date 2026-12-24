@@ -35,7 +35,7 @@ examples/
   fill-instance-data.ttl           users, the machines they own, the workflow
   telenor-network-data.ttl         40 edge clusters (Denmark, Finland, Sweden, Norway) and 780 network links (synthetic data)
 queries/
-  NN-*.rq                          18 SPARQL queries, one per file (13 and 14 need GATE data, which is not distributed here)
+  NN-*.rq                          18 SPARQL queries, one per file 
 evaluation/
   fill-intents-results.csv         the 53 validation intents of the FILL use case, with the results of the evaluation
 scripts/
@@ -47,11 +47,7 @@ everything.ttl                     convenience bundle for Protégé: ontology, e
 jsonld/                            generated JSON-LD copy of all the .ttl files
 ```
 
-The three use cases are independent and share no individuals.
-
-The Telenor data is synthetic: it was generated for the INTEND 5G4DATA use case and is
-published in [INTEND-Project/5G4Data-public](https://github.com/INTEND-Project/5G4Data-public/tree/main/Synthetic-Infrastructure-Data-Generation).
-It contains no real data about Telenor's infrastructure.
+The three use cases are independent.
 
 The namespace of the ontology is `https://w3id.org/intend/ontology#`, with prefix
 `intend:`. It is a w3id-style placeholder: to use another domain, find and replace

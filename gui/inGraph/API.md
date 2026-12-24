@@ -289,9 +289,9 @@ This response is for an empty repository created with `ruleset=empty`, and an on
 ```
 
 - `total_triples` is a **string**. It is a live `COUNT(*)` over the whole repository after the upload, not the size of the file.
-  - It includes data already in the repository: uploading the Telenor file (7711 triples) next gives `"8583"`.
+  - It includes data already in the repository
   - It includes the triples the ruleset adds: the same FILL file in a fresh `rdfsplus-optimized` repository gives `"1044"`.
-- Non-ASCII text (e.g. "Umeå", "Malmö" in the Telenor data) is stored and returned correctly.
+- Non-ASCII text is stored and returned correctly.
 - Both `{"@context", "@graph"}` documents and bare arrays of nodes are accepted.
 - `validation` takes one of three forms:
   - a [validation report](#validation-report);
@@ -433,12 +433,7 @@ curl -X POST http://localhost:5050/ontology/load "${args[@]}"
 | 413 | The files together are larger than 16 MB |
 | 500 | Writing to the store failed |
 
-**Load only the shapes of the domain you check.** The FILL and Telenor shapes each check one fixed node: `FillContinuum` and `TelenorNordicContinuum`. With both loaded, each of the two KGs gets a violation on the other one's node, because that node is not in the file. That violation says nothing about your data. These are the results with the full ontology above:
 
-| File validated | Triples | Result with all shapes | Violations on |
-|---|---|---|---|
-| `fill-merged-data.jsonld` | 872 | 1 violation | `TelenorNordicContinuum` |
-| `telenor-network-data.jsonld` | 7711 | 1 violation | `FillContinuum` |
 
 With only the core shapes plus `intend-shapes-telenor-extension.jsonld`, the Telenor file **conforms** (0 violations).
 
@@ -503,29 +498,7 @@ Validation is fast: about 0.2 s for the Telenor file (7711 triples) on a laptop.
 
 Only the file is validated, together with the loaded TBox. The rest of the repository's content is not taken into account. For FILL, validate [`fill-merged-data.jsonld`](../../INTEND-ontology/jsonld/examples/fill-merged-data.jsonld) (catalog + instances) rather than the two halves separately: the instance file refers to catalog entries it does not contain.
 
-### Validation report
 
-`/validate` and `/upload` return the same structure. This is the real report for `telenor-network-data.jsonld` with the full ontology loaded:
-
-```json
-{
-  "conforms": false,
-  "violation_count": 1,
-  "violations": [
-    {
-      "focusNode": "https://w3id.org/intend/examples/fill-data#FillContinuum",
-      "resultPath": null,
-      "value": "https://w3id.org/intend/examples/fill-data#FillContinuum",
-      "resultMessage": "Value does not conform to Shape intend:ResourcePoolAggregateShape. See details for more information.",
-      "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-      "sourceConstraintComponent": "http://www.w3.org/ns/shacl#NodeConstraintComponent",
-      "sourceShape": "nde8f8f5f996343278730c4d88b401c88b7",
-      "details": ["The Resource-layer aggregate must consist of at least one BusinessResource (Figure 2: cardinality 1..*)."]
-    }
-  ],
-  "report_text": "Validation Report\nConforms: False\n…"
-}
-```
 
 | Field | Meaning |
 |---|---|

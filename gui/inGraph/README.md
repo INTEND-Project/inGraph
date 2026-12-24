@@ -222,58 +222,6 @@ curl -X POST http://localhost:5050/ontology/load \
 restart (the store is re-read from disk at startup) — this is what the panel's status line
 polls. `DELETE /ontology` clears it.
 
-### Checking a KG
-
-Either as a dry run, with no GraphDB interaction at all (the **Validate a KG** card in the
-web interface, or directly):
-
-```bash
-curl -X POST http://localhost:5050/validate -F "file=@KG/telenorKG.jsonld"
-```
-
-or as a side effect of a real upload — `/upload`'s response gains a `"validation"` key
-whenever an ontology is loaded:
-
-```bash
-curl -X POST http://localhost:5050/upload \
-  -F "repository=telenor" -F "file=@KG/telenorKG.jsonld"
-```
-
-Both return the same report shape:
-
-```json
-{
-  "validation": {
-    "conforms": false,
-    "violation_count": 2,
-    "violations": [
-      {
-        "focusNode": "https://w3id.org/intend/examples/fill-data#FillContinuum",
-        "resultPath": null,
-        "value": "https://w3id.org/intend/examples/fill-data#FillContinuum",
-        "resultMessage": "Value does not conform to Shape intend:ResourcePoolAggregateShape. See details for more information.",
-        "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-        "sourceConstraintComponent": "http://www.w3.org/ns/shacl#NodeConstraintComponent",
-        "sourceShape": "n...",
-        "details": ["The Resource-layer aggregate must consist of at least one BusinessResource (Figure 2: cardinality 1..*)."]
-      }
-    ],
-    "report_text": "Validation Report\nConforms: False\n..."
-  }
-}
-```
-
-`violations` is `results_graph` parsed into plain JSON — only the SHACL report's top-level
-results (matching pyshacl's own "Results (N)" count); each result's nested `sh:detail`
-messages (used by qualified-cardinality constraints to explain *what* failed) are folded
-into that result's own `"details"` list rather than counted as separate violations.
-`report_text` is pyshacl's raw human-readable report, kept alongside for convenience. The
-web interface panel renders `conforms`/`violation_count` as a badge and each violation as a
-card with its message, severity, focus node, path and any details.
-
-If no ontology is loaded: `/validate` returns `409` (the **Validate** button in the web
-interface is disabled until `/ontology/status` reports `loaded: true`), `/upload` still
-succeeds and its `"validation"` is `{"skipped": "No ontology loaded. ..."}`.
 
 
 ## Requirements
