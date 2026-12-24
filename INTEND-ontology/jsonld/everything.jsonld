@@ -19,6 +19,9 @@
       "@id": "https://w3id.org/intend/extensions/telenor"
     },
     {
+      "@id": "https://w3id.org/intend/examples/telenor-data"
+    },
+    {
       "@id": "https://w3id.org/intend/extensions/gate"
     }
   ],

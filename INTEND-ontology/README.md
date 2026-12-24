@@ -4,7 +4,7 @@ The INTEND ontology describes intent-based data operations in the computing
 continuum: who expresses an intent, what the intent asks for, and which
 applications and resources fulfil it. It is written in OWL 2 (Turtle) and comes
 with SHACL shapes, SHACL rules, SPARQL queries, extensions for three use cases (FILL,
-Telenor and GATE) and an example knowledge graph from FILL.
+Telenor and GATE) and example knowledge graphs from FILL and Telenor.
 
 It implements the paper *The INTEND Ontology: An Ontology for Intent-based Data
 Operation in the Computing Continuum*. Section, figure and table numbers in this
@@ -33,8 +33,9 @@ rules/
 examples/
   fill-catalog-data.ttl            FILL catalogue: 5 machine types, 12 services, 13 product components, 42 containers
   fill-instance-data.ttl           users, the machines they own, the workflow
+  telenor-network-data.ttl         40 edge clusters (Denmark, Finland, Sweden, Norway) and 780 network links (synthetic data)
 queries/
-  NN-*.rq                          18 SPARQL queries, one per file (10-16 need Telenor or GATE data, which is not distributed here)
+  NN-*.rq                          18 SPARQL queries, one per file (13 and 14 need GATE data, which is not distributed here)
 evaluation/
   fill-intents-results.csv         the 53 validation intents of the FILL use case, with the results of the evaluation
 scripts/
@@ -46,7 +47,11 @@ everything.ttl                     convenience bundle for Protégé: ontology, e
 jsonld/                            generated JSON-LD copy of all the .ttl files
 ```
 
-The three use cases are independent.
+The three use cases are independent and share no individuals.
+
+The Telenor data is synthetic: it was generated for the INTEND 5G4DATA use case and is
+published in [INTEND-Project/5G4Data-public](https://github.com/INTEND-Project/5G4Data-public/tree/main/Synthetic-Infrastructure-Data-Generation).
+It contains no real data about Telenor's infrastructure.
 
 The namespace of the ontology is `https://w3id.org/intend/ontology#`, with prefix
 `intend:`. It is a w3id-style placeholder: to use another domain, find and replace
@@ -81,7 +86,7 @@ python scripts/validate.py --queries # same, plus the 18 SPARQL queries
 1. It parses **every** `.ttl` file on its own, so that a syntax error points to the
    file that contains it.
 2. It loads the ontology, the three extensions and all the example data into one
-   graph (about 1,700 triples) and validates it with `pyshacl` against the shapes in
+   graph (about 9,400 triples) and validates it with `pyshacl` against the shapes in
    `shapes/` and the constraints in `rules/`. It also runs the SHACL rules in
    `rules/` and prints the triples they derive.
 3. With `--queries`, it runs every query in `queries/` and prints the results, up to
@@ -100,7 +105,7 @@ script again whenever a `.ttl` file changes.
 
 - The `@context` of each file contains exactly the prefixes declared in its Turtle
   source, so the output stays compact (`fill:Machine` instead of the full IRI).
-- For each of the 22 files, the script parses the JSON-LD back and checks that the
+- For each of the 23 files, the script parses the JSON-LD back and checks that the
   graph is isomorphic to the Turtle one.
 - Running the SHACL validation on the JSON-LD files alone gives the same number of
   triples and the same result as on the Turtle files.

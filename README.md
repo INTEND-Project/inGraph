@@ -11,7 +11,7 @@ inGraph builds and maintains the Knowledge Graphs (KGs) of the INTEND use cases.
 
 | Folder | What it is | Docs |
 |---|---|---|
-| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes, rules and constraints<br>• an example KG (FILL) aligned to the ontology<br>• SPARQL competency queries<br>• the 53 FILL validation intents and their results<br>• a JSON-LD copy | [README](INTEND-ontology/README.md), [evaluation results](INTEND-ontology/evaluation/README.md) |
+| [`INTEND-ontology/`](INTEND-ontology/) | The INTEND ontology:<br>• modular OWL in Turtle, with FILL / Telenor / GATE extensions<br>• SHACL shapes, rules and constraints<br>• example KGs (FILL and Telenor) aligned to the ontology<br>• SPARQL competency queries<br>• the 53 FILL validation intents and their results<br>• a JSON-LD copy | [README](INTEND-ontology/README.md), [evaluation results](INTEND-ontology/evaluation/README.md) |
 | [`gui/inGraph/`](gui/inGraph/) | The inGraph application: Flask REST API + web interface + Docker setup | [README](gui/inGraph/README.md), [API reference](gui/inGraph/API.md), [OpenAPI / Swagger](gui/inGraph/openapi.yaml) |
 
 ## Features
@@ -57,7 +57,7 @@ curl http://localhost:5050/health
 # {"graphdb": "connected", "status": "healthy"}
 ```
 
-### First run: create the repository and load the KG
+### First run: create the repositories and load the KGs
 
 GraphDB starts empty. From `gui/inGraph/`:
 
@@ -65,8 +65,10 @@ GraphDB starts empty. From `gui/inGraph/`:
 API=http://localhost:5050
 E=../../INTEND-ontology/jsonld/examples
 
-curl -X POST $API/repositories/create -F id=FILL
-curl -X POST $API/upload -F repository=FILL -F file=@$E/fill-merged-data.jsonld
+for r in FILL TELENOR; do curl -X POST $API/repositories/create -F id=$r; done
+
+curl -X POST $API/upload -F repository=FILL    -F file=@$E/fill-merged-data.jsonld
+curl -X POST $API/upload -F repository=TELENOR -F file=@$E/telenor-network-data.jsonld
 ```
 
 Then open http://localhost:5050, pick a repository and run a query. GraphDB data is kept in Docker volumes, so you only do this once.
@@ -98,10 +100,12 @@ python scripts/validate.py --queries    # same, plus the 18 SPARQL queries
 
 ## Knowledge graphs
 
-The FILL KG aligned to the INTEND ontology is in `INTEND-ontology/`:
+The FILL and Telenor KGs aligned to the INTEND ontology are in `INTEND-ontology/`:
 
-- Turtle, the source files (catalogue and instances), in [`examples/`](INTEND-ontology/examples/);
+- Turtle, the source files, in [`examples/`](INTEND-ontology/examples/);
 - JSON-LD, in [`jsonld/examples/`](INTEND-ontology/jsonld/examples/).
+
+The Telenor data is synthetic and comes from [INTEND-Project/5G4Data-public](https://github.com/INTEND-Project/5G4Data-public/tree/main/Synthetic-Infrastructure-Data-Generation).
 
 
 ## Repository layout
@@ -112,7 +116,7 @@ INTEND-ontology/
 ├── extensions/          FILL, Telenor and GATE extensions
 ├── shapes/              SHACL shapes, one file per module / extension
 ├── rules/               SHACL rules and constraints on the FILL intents
-├── examples/            FILL KG aligned to the ontology (Turtle)
+├── examples/            FILL and Telenor KGs aligned to the ontology (Turtle)
 ├── queries/             SPARQL competency queries
 ├── evaluation/          the 53 FILL validation intents and their results
 ├── scripts/             validate.py, generate_jsonld.py
@@ -122,7 +126,7 @@ gui/inGraph/
 ├── inGraphApp.py        Flask app: REST API + web interface
 ├── inchat_sync.py       sync of a KG to inChat (used by /inchat/* and by InGraphInChatComunication.py)
 ├── templates/, static/  web interface
-├── KG/                  original (pre-ontology) FILL KG
+├── KG/                  original (pre-ontology) FILL and Telenor KGs
 ├── query_test/          example SPARQL queries and updates
 ├── API.md, openapi.yaml API reference (Markdown and OpenAPI 3)
 ├── Dockerfile, docker-compose.yml, docker-compose.prod.yml

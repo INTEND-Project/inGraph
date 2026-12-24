@@ -26,7 +26,7 @@ gui/inGraph/
 ├── config.example.py             template for config.py (inChat credentials, gitignored)
 ├── createRepoScript.py, createRepoAndUpload.py, uploadScript.py   example scripts using the API
 ├── test_api.py                   scripted smoke test against a running instance
-├── KG/                           original (pre-ontology) FILL knowledge graph
+├── KG/                           original (pre-ontology) FILL and Telenor knowledge graphs
 ├── query_test/                   example SPARQL query/update files
 ├── requirements.txt
 ├── Dockerfile                    multi-stage: `development` and `production` targets
@@ -144,15 +144,15 @@ Repository** has anywhere to send a file to.
 
 ```bash
 curl -X POST http://localhost:5050/upload \
-  -F "repository=fill" \
-  -F "file=@KG/fillKG.jsonld"
+  -F "repository=telenor" \
+  -F "file=@KG/telenorKG.jsonld"
 ```
 
 ### Run a SPARQL query
 
 ```bash
 curl -X POST http://localhost:5050/query \
-  -F "repository=fill" \
+  -F "repository=telenor" \
   -F "file=@query_test/machine5-query.sparql" \
   -F "format=json"
 ```
@@ -161,7 +161,7 @@ curl -X POST http://localhost:5050/query \
 
 ```bash
 curl -X POST http://localhost:5050/update \
-  -F "repository=fill" \
+  -F "repository=telenor" \
   -F "file=@query_test/query_delete.sparql"
 ```
 
@@ -213,7 +213,7 @@ curl -X POST http://localhost:5050/ontology/load \
   "ontology_files": ["intend-application.jsonld", "...", "tio-reference.jsonld"],
   "shapes_files": ["intend-shapes-application.jsonld", "...", "intend-shapes-workflow.jsonld"],
   "ontology_triples": 863,
-  "shapes_triples": 755,
+  "shapes_triples": 756,
   "status": "success"
 }
 ```
@@ -228,7 +228,7 @@ Either as a dry run, with no GraphDB interaction at all (the **Validate a KG** c
 web interface, or directly):
 
 ```bash
-curl -X POST http://localhost:5050/validate -F "file=@KG/fillKG.jsonld"
+curl -X POST http://localhost:5050/validate -F "file=@KG/telenorKG.jsonld"
 ```
 
 or as a side effect of a real upload — `/upload`'s response gains a `"validation"` key
@@ -236,7 +236,7 @@ whenever an ontology is loaded:
 
 ```bash
 curl -X POST http://localhost:5050/upload \
-  -F "repository=fill" -F "file=@KG/fillKG.jsonld"
+  -F "repository=telenor" -F "file=@KG/telenorKG.jsonld"
 ```
 
 Both return the same report shape:
@@ -245,7 +245,7 @@ Both return the same report shape:
 {
   "validation": {
     "conforms": false,
-    "violation_count": 1,
+    "violation_count": 2,
     "violations": [
       {
         "focusNode": "https://w3id.org/intend/examples/fill-data#FillContinuum",

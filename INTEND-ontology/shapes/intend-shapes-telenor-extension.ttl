@@ -1,5 +1,6 @@
 @prefix intend:  <https://w3id.org/intend/ontology#> .
 @prefix telenor: <https://w3id.org/intend/extensions/telenor#> .
+@prefix data:    <https://w3id.org/intend/examples/telenor-data#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
@@ -49,9 +50,17 @@ telenor:NetworkLinkShape a sh:NodeShape ;
     sh:property [ sh:path telenor:latencyMs ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
     sh:property [
         sh:path telenor:bandwidthTbps ; sh:datatype xsd:decimal ; sh:minCount 0 ; sh:maxCount 1 ; sh:minInclusive 0 ;
-        sh:message "Absent (not zero) for links where the source has no measured bandwidth ('nan Tbit/s')." ;
+        sh:message "Absent (not zero) for links where the source has no measured bandwidth ('nan Tbit/s') — see examples/telenor-network-data.ttl header." ;
     ] ;
     sh:property [
         sh:path telenor:packetErrorRatePerSecond ; sh:datatype xsd:double ; sh:minCount 0 ; sh:maxCount 1 ; sh:minInclusive 0 ;
-        sh:message "Absent (not zero) for links where the source has no measured packet error rate ('nan packets/s')." ;
+        sh:message "Absent (not zero) for links where the source has no measured packet error rate ('nan packets/s') — see examples/telenor-network-data.ttl header." ;
     ] .
+
+# Opt-in aggregate binding — same reusable pattern as
+# shapes/intend-shapes-fill-extension.ttl's data:FillContinuum block: reuses
+# intend:ResourcePoolAggregateShape (shapes/intend-shapes-resource.ttl) against the
+# Telenor Nordic continuum aggregate individual instead of applying it globally.
+[] a sh:NodeShape ;
+    sh:targetNode data:TelenorNordicContinuum ;
+    sh:node intend:ResourcePoolAggregateShape .

@@ -32,6 +32,7 @@ ONTOLOGY_FILES = [
 EXAMPLE_FILES = [
     "examples/fill-catalog-data.ttl",
     "examples/fill-instance-data.ttl",
+    "examples/telenor-network-data.ttl",
 ]
 SHAPE_FILES = sorted(glob.glob(os.path.join(ROOT, "shapes", "*.ttl")))
 RULE_FILES = sorted(glob.glob(os.path.join(ROOT, "rules", "*.ttl")))

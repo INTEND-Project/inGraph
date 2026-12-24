@@ -289,9 +289,9 @@ This response is for an empty repository created with `ruleset=empty`, and an on
 ```
 
 - `total_triples` is a **string**. It is a live `COUNT(*)` over the whole repository after the upload, not the size of the file.
-  - It includes data already in the repository.
+  - It includes data already in the repository: uploading the Telenor file (7711 triples) next gives `"8583"`.
   - It includes the triples the ruleset adds: the same FILL file in a fresh `rdfsplus-optimized` repository gives `"1044"`.
-- Non-ASCII text (e.g. "Umeå") is stored and returned correctly.
+- Non-ASCII text (e.g. "Umeå", "Malmö" in the Telenor data) is stored and returned correctly.
 - Both `{"@context", "@graph"}` documents and bare arrays of nodes are accepted.
 - `validation` takes one of three forms:
   - a [validation report](#validation-report);
@@ -318,7 +318,7 @@ Runs a read-only SPARQL query. Send the query either as a file or as text.
 
 ```bash
 # from a file
-curl -X POST http://localhost:5050/query -F repository=FILL -F file=@query_test/machine5-query.sparql
+curl -X POST http://localhost:5050/query -F repository=TELENOR -F file=@query_test/machine5-query.sparql
 
 # inline
 curl -X POST http://localhost:5050/query \
@@ -371,10 +371,10 @@ Errors:
 Runs a SPARQL 1.1 Update (`INSERT DATA`, `DELETE DATA`, `DELETE … INSERT … WHERE`, …) against a repository. The fields are the same as for `/query`: `file` or `query`, plus `repository`. There is no `format`.
 
 ```bash
-curl -X POST http://localhost:5050/update -F repository=FILL -F file=@query_test/query_delete.sparql
+curl -X POST http://localhost:5050/update -F repository=TELENOR -F file=@query_test/query_delete.sparql
 ```
 
-Returns `{"message": "Update operation completed successfully", "query": "…", "repository": "FILL", "status": "success"}`.
+Returns `{"message": "Update operation completed successfully", "query": "…", "repository": "TELENOR", "status": "success"}`.
 
 Errors:
 
@@ -421,7 +421,7 @@ curl -X POST http://localhost:5050/ontology/load "${args[@]}"
   "ontology_files": ["intend-application.jsonld", "…"],
   "shapes_files": ["intend-shapes-application.jsonld", "…"],
   "ontology_triples": 863,
-  "shapes_triples": 755,
+  "shapes_triples": 756,
   "status": "success"
 }
 ```
@@ -433,12 +433,14 @@ curl -X POST http://localhost:5050/ontology/load "${args[@]}"
 | 413 | The files together are larger than 16 MB |
 | 500 | Writing to the store failed |
 
-**Load only the shapes of the domain you check.** The FILL shapes check one fixed node, `FillContinuum`. With them loaded, a KG from another domain gets a violation on that node, because it is not in the file. That violation says nothing about your data. These are the results with the full ontology above:
+**Load only the shapes of the domain you check.** The FILL and Telenor shapes each check one fixed node: `FillContinuum` and `TelenorNordicContinuum`. With both loaded, each of the two KGs gets a violation on the other one's node, because that node is not in the file. That violation says nothing about your data. These are the results with the full ontology above:
 
 | File validated | Triples | Result with all shapes | Violations on |
 |---|---|---|---|
-| `fill-merged-data.jsonld` | 872 | conforms | none |
-| `KG/fillKG.jsonld` (pre-ontology) | 697 | 1 violation | `FillContinuum` |
+| `fill-merged-data.jsonld` | 872 | 1 violation | `TelenorNordicContinuum` |
+| `telenor-network-data.jsonld` | 7711 | 1 violation | `FillContinuum` |
+
+With only the core shapes plus `intend-shapes-telenor-extension.jsonld`, the Telenor file **conforms** (0 violations).
 
 ### `GET /ontology/status`
 
@@ -448,7 +450,7 @@ curl -X POST http://localhost:5050/ontology/load "${args[@]}"
   "ontology_files": ["intend-application.jsonld", "…"],
   "shapes_files": ["intend-shapes-application.jsonld", "…"],
   "ontology_triples": 863,
-  "shapes_triples": 755
+  "shapes_triples": 756
 }
 ```
 
@@ -473,21 +475,21 @@ Validates a KG file against the loaded ontology **without** sending anything to 
 
 ```bash
 curl -X POST http://localhost:5050/validate \
-  -F file=@../../INTEND-ontology/jsonld/examples/fill-merged-data.jsonld
+  -F file=@../../INTEND-ontology/jsonld/examples/telenor-network-data.jsonld
 ```
 
-With the full ontology loaded:
+With the core + Telenor shapes loaded:
 
 ```json
 {
-  "filename": "fill-merged-data.jsonld",
-  "kg_triples": 872,
+  "filename": "telenor-network-data.jsonld",
+  "kg_triples": 7711,
   "validation": { "conforms": true, "violation_count": 0, "violations": [], "report_text": "Validation Report\nConforms: True\n…" },
   "status": "success"
 }
 ```
 
-A file that does not conform gives a report like the one under [Validation report](#validation-report).
+With the full ontology the same file gives the report shown under [Validation report](#validation-report).
 
 | Status | When |
 |---|---|
@@ -497,11 +499,13 @@ A file that does not conform gives a report like the one under [Validation repor
 | 413 | The file is larger than 16 MB |
 | 500 | The validator itself failed |
 
+Validation is fast: about 0.2 s for the Telenor file (7711 triples) on a laptop.
+
 Only the file is validated, together with the loaded TBox. The rest of the repository's content is not taken into account. For FILL, validate [`fill-merged-data.jsonld`](../../INTEND-ontology/jsonld/examples/fill-merged-data.jsonld) (catalog + instances) rather than the two halves separately: the instance file refers to catalog entries it does not contain.
 
 ### Validation report
 
-`/validate` and `/upload` return the same structure. This is the real report for `KG/fillKG.jsonld`, the pre-ontology FILL file, with the full ontology loaded:
+`/validate` and `/upload` return the same structure. This is the real report for `telenor-network-data.jsonld` with the full ontology loaded:
 
 ```json
 {
@@ -550,7 +554,7 @@ How the file is turned into nodes:
 - **Formats:** both `{"@context", "@graph"}` documents (all KGs in this repo) and bare arrays of nodes (the old `KG/*.jsonld` files) are accepted.
 - **Namespace and local name** for the `DELETE` call come from each node's IRI, split at the last `#` or `/`.
   - `https://intendproject.eu/fill/Container6` gives `ns=https://intendproject.eu/fill/` and `Container6`. This is exactly what the original script did.
-  - `…/fill-catalog#Machine1` gives `ns=…/fill-catalog#` and `Machine1`.
+  - `…/telenor-data#EC_3` gives `ns=…/telenor-data#` and `EC_3`.
 - **Blank nodes** are embedded into the node that references them. An example is the expectations and targets of the FILL intents, written `[ … ]` in Turtle. A blank node label only means something inside one document, so a reference to it would not survive a separate request. A blank node that no node references cannot be deleted before re-import, so it is skipped and listed in `skipped`.
 - **Nothing is lost:** for every KG in this repo, the union of the payloads is the same RDF graph as the file.
 
@@ -573,6 +577,7 @@ How the file is turned into nodes:
 | Nodes | Time at 10 s per node |
 |---|---|
 | 126 (FILL, merged file) | ~21 min |
+| 822 (TELENOR) | ~2 h 17 min |
 
 - Jobs are kept in memory only. An app restart stops a running job and forgets all of them. This includes the automatic reload of the Docker dev stack when a `.py` file changes.
 - If Onlim answers `401` or `403`, the job stops at once with state `failed`: the credentials or their permissions are wrong, and every further request would fail the same way.
@@ -731,12 +736,13 @@ E=../../INTEND-ontology/jsonld/examples
 
 curl $API/health
 
-curl -X POST $API/repositories/create -F id=FILL
+for r in FILL TELENOR; do curl -X POST $API/repositories/create -F id=$r; done
 
 # (optional) load the ontology first, so every upload returns a validation report
 # … see POST /ontology/load above …
 
-curl -X POST $API/upload -F repository=FILL -F file=@$E/fill-merged-data.jsonld
+curl -X POST $API/upload -F repository=FILL    -F file=@$E/fill-merged-data.jsonld
+curl -X POST $API/upload -F repository=TELENOR -F file=@$E/telenor-network-data.jsonld
 
 curl -X POST $API/query -F repository=FILL \
   -F 'query=SELECT ?type (COUNT(?s) AS ?n) WHERE { ?s a ?type } GROUP BY ?type ORDER BY DESC(?n)'

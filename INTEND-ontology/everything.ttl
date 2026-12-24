@@ -9,9 +9,10 @@
 #  extensions/ or examples/ imports this file, and nothing should).
 #  It exists purely so you can do File > Open on ONE file and get the
 #  core ontology + all three domain extensions (FILL, Telenor, GATE) +
-#  the FILL example dataset at once, instead of opening several files
-#  separately. The three domains are unrelated — bundling them here is
-#  just Protégé convenience, not a claim that they interoperate.
+#  the FILL and Telenor example datasets at once, instead of opening
+#  several files separately. The three domains are unrelated, sharing
+#  no individuals — bundling them here is just Protégé convenience, not
+#  a claim that they interoperate.
 #
 #
 #################################################################
@@ -22,4 +23,5 @@
                 <https://w3id.org/intend/extensions/fill> ,
                 <https://w3id.org/intend/examples/fill-data> ,
                 <https://w3id.org/intend/extensions/telenor> ,
+                <https://w3id.org/intend/examples/telenor-data> ,
                 <https://w3id.org/intend/extensions/gate> .
