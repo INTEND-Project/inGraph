@@ -49,9 +49,9 @@ jsonld/                            generated JSON-LD copy of all the .ttl files
 
 The three use cases are independent.
 
-The namespace of the ontology is `https://w3id.org/intend/ontology#`, with prefix
-`intend:`. It is a w3id-style placeholder: to use another domain, find and replace
-it in all the `.ttl` files.
+The namespace of the ontology, `https://w3id.org/intend/ontology#`, with prefix
+"intend", is used as a local reference. To use another domain, find and replace it
+in all the `.ttl` files.
 
 ## Opening the ontology in Protégé
 

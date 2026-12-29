@@ -10,7 +10,7 @@
     {
       "@id": "tio-ref:TargetReport",
       "@type": "owl:Class",
-      "rdfs:comment": "Traces the resolution status of one Target. Reconstructed placeholder for the TIO class TargetReport.",
+      "rdfs:comment": "Traces the resolution status of one Target.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Target Report"
@@ -19,7 +19,7 @@
     {
       "@id": "tio-ref:ConditionReport",
       "@type": "owl:Class",
-      "rdfs:comment": "Traces the satisfaction status of one Condition. Reconstructed placeholder for the TIO class ConditionReport.",
+      "rdfs:comment": "Traces the satisfaction status of one Condition.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Condition Report"
@@ -28,7 +28,7 @@
     {
       "@id": "tio-ref:Expectation",
       "@type": "owl:Class",
-      "rdfs:comment": "A desired outcome or state that should be achieved by an Intent. Reconstructed placeholder for the TIO class Expectation.",
+      "rdfs:comment": "A desired outcome or state that should be achieved by an Intent.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Expectation"
@@ -37,7 +37,7 @@
     {
       "@id": "tio-ref:IntentManager",
       "@type": "owl:Class",
-      "rdfs:comment": "An entity that can act as owner (generator) or handler (receiver/processor) of an Intent. Reconstructed placeholder for the TIO intent-management role concept.",
+      "rdfs:comment": "An entity that can act as owner (generator) or handler (receiver/processor) of an Intent.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Intent Manager"
@@ -56,7 +56,7 @@
     {
       "@id": "tio-ref:Target",
       "@type": "owl:Class",
-      "rdfs:comment": "The subject(s) an Intent (or one of its Expectations) applies to. Reconstructed placeholder for the TIO class Target.",
+      "rdfs:comment": "The subject(s) an Intent (or one of its Expectations) applies to.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Target"
@@ -65,7 +65,7 @@
     {
       "@id": "tio-ref:ExpectationReport",
       "@type": "owl:Class",
-      "rdfs:comment": "Traces the fulfillment status of one Expectation. Reconstructed placeholder for the TIO class ExpectationReport.",
+      "rdfs:comment": "Traces the fulfillment status of one Expectation.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Expectation Report"
@@ -74,7 +74,7 @@
     {
       "@id": "tio-ref:Condition",
       "@type": "owl:Class",
-      "rdfs:comment": "A constraint that scopes when/how an Intent (or one of its Expectations) must be fulfilled. Reconstructed placeholder for the TIO class Condition.",
+      "rdfs:comment": "A constraint that scopes when/how an Intent (or one of its Expectations) must be fulfilled.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Condition"
@@ -83,7 +83,7 @@
     {
       "@id": "tio-ref:Intent",
       "@type": "owl:Class",
-      "rdfs:comment": "A statement expressing expectations, including requirements, goals and constraints, without specifying how to achieve them. Reconstructed placeholder for the TIO class Intent as used by TR292.",
+      "rdfs:comment": "A statement expressing expectations, including requirements, goals and constraints, without specifying how to achieve them.",
       "rdfs:label": {
         "@language": "en",
         "@value": "Intent"

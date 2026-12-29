@@ -44,32 +44,32 @@
 
 tio-ref:Intent a owl:Class ;
     rdfs:label "Intent"@en ;
-    rdfs:comment "A statement expressing expectations, including requirements, goals and constraints, without specifying how to achieve them. Reconstructed placeholder for the TIO class Intent as used by TR292." .
+    rdfs:comment "A statement expressing expectations, including requirements, goals and constraints, without specifying how to achieve them." .
 
 tio-ref:IntentManager a owl:Class ;
     rdfs:label "Intent Manager"@en ;
-    rdfs:comment "An entity that can act as owner (generator) or handler (receiver/processor) of an Intent. Reconstructed placeholder for the TIO intent-management role concept." .
+    rdfs:comment "An entity that can act as owner (generator) or handler (receiver/processor) of an Intent." .
 
 tio-ref:Expectation a owl:Class ;
     rdfs:label "Expectation"@en ;
-    rdfs:comment "A desired outcome or state that should be achieved by an Intent. Reconstructed placeholder for the TIO class Expectation." .
+    rdfs:comment "A desired outcome or state that should be achieved by an Intent." .
 
 tio-ref:Target a owl:Class ;
     rdfs:label "Target"@en ;
-    rdfs:comment "The subject(s) an Intent (or one of its Expectations) applies to. Reconstructed placeholder for the TIO class Target." .
+    rdfs:comment "The subject(s) an Intent (or one of its Expectations) applies to." .
 
 tio-ref:Condition a owl:Class ;
     rdfs:label "Condition"@en ;
-    rdfs:comment "A constraint that scopes when/how an Intent (or one of its Expectations) must be fulfilled. Reconstructed placeholder for the TIO class Condition." .
+    rdfs:comment "A constraint that scopes when/how an Intent (or one of its Expectations) must be fulfilled." .
 
 tio-ref:ExpectationReport a owl:Class ;
     rdfs:label "Expectation Report"@en ;
-    rdfs:comment "Traces the fulfillment status of one Expectation. Reconstructed placeholder for the TIO class ExpectationReport." .
+    rdfs:comment "Traces the fulfillment status of one Expectation." .
 
 tio-ref:ConditionReport a owl:Class ;
     rdfs:label "Condition Report"@en ;
-    rdfs:comment "Traces the satisfaction status of one Condition. Reconstructed placeholder for the TIO class ConditionReport." .
+    rdfs:comment "Traces the satisfaction status of one Condition." .
 
 tio-ref:TargetReport a owl:Class ;
     rdfs:label "Target Report"@en ;
-    rdfs:comment "Traces the resolution status of one Target. Reconstructed placeholder for the TIO class TargetReport." .
+    rdfs:comment "Traces the resolution status of one Target." .
