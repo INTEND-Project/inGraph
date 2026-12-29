@@ -8,20 +8,15 @@
 #
 #  TIO REFERENCE MODULE — READ THIS FIRST
 #  ---------------------------------------
-#  The TM Forum Intent Ontology (TIO, TR292) is the intent model that the
-#  INTEND ontology specializes (see Section 4 and 5.1.1 of the INTEND
-#  paper). TM Forum only distributes the authoritative TIO RDF/OWL files
+#  TM Forum only distributes the authoritative TIO RDF/OWL files
 #  to members of the TM Forum Collaboration Community; there is no public,
 #  freely dereferenceable RDF file at a stable namespace that this project
 #  can `owl:imports` the way it can for PROV-O, FOAF, ORG and SOSA.
 #
-#  To keep the INTEND ontology self-contained and usable offline, this
-#  file declares a MINIMAL, BEST-EFFORT reconstruction of the handful of
-#  TIO terms: Intent, IntentManager, Expectation,
-#  Target, Condition, and their three report counterparts.
-#
 #  THIS IS NOT THE OFFICIAL TM FORUM NAMESPACE. The namespace below
 #  (https://w3id.org/intend/external/tio-ref#) is a local placeholder.
+#  To keep the INTEND ontology self-contained and usable offline, use
+#  this file.
 #  If/when you obtain the official TIO v3.6.0 files from TM Forum:
 #    1. Replace this file's namespace and axioms with the official ones.
 #    2. Update the `tio-ref:` prefix binding in every other .ttl file in this
